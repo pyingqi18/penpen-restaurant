@@ -8,7 +8,7 @@
   const PREVIEW_SEASON = SUZHOU_PREVIEW && new URLSearchParams(window.location.search).get('season');
   let gardenMode = false;
   let yardMode = false;
-  const SUZHOU_RELEASE = 'G073';
+  const SUZHOU_RELEASE = 'G074';
   const DAY_LEN = SUZHOU ? 230 : 150; // 每天营业秒数
   const cv = document.getElementById('game');
   let ctx = cv.getContext('2d');
@@ -188,8 +188,13 @@
   const DISH_IMG = {};
   for (const k of ['mapo', 'mian', 'chashao', 'xiajiao', 'gongbao', 'dandan', 'baozai', 'shuizhu', 'qingzheng', 'dirty', 'tea', 'snack', 'water']) DISH_IMG[k] = SUZHOU ? paintImage(k==='water'?'prop':'dish',k==='snack'?'guihua':k) : svgImg(dishSVG(k));
   DISH_IMG.guihua = DISH_IMG.snack;
-  DISH_IMG.yakmian = new Image();
-  DISH_IMG.yakmian.src = 'assets/suzhou/dish_yakmian_g073.webp';
+  const SHALLOW_DISHES=['mapo','mian','chashao','xiajiao','gongbao','dandan','baozai','shuizhu','qingzheng','guihua','dirty','yakmian'];
+  if(SUZHOU){
+    for(const key of SHALLOW_DISHES){const raster=new Image();raster.src='assets/suzhou/dish_'+key+'_g074.webp';DISH_IMG[key]=raster;}
+    DISH_IMG.snack=DISH_IMG.guihua;
+  } else {
+    DISH_IMG.yakmian=svgImg(dishSVG('mian'));
+  }
   const WARE_IMG = {}; for (const k of ['wok', 'pot', 'steamer', 'clay']) WARE_IMG[k] = svgImg(cookwareSVG(k));
   const ING_IMG = {}; for (const k of ['tofu', 'beef', 'pork', 'chili', 'peanut', 'shrimp', 'egg', 'fish', 'rice', 'tealeaf']) ING_IMG[k] = SUZHOU ? paintImage('ing',k) : svgImg(ingSVG(k));
   const ICON_IMG = {}; const icon = (k) => ICON_IMG[k] || (ICON_IMG[k] = svgImg(iconSVG(k)));
@@ -253,8 +258,9 @@
   
   const penImg = (back, blink) => {
     if (SPR.pPaint && SUZHOU) {
-      const pic = gardenArt('s_penpen_empty');
-      if (ok(pic)) { PAINTED.add(pic); return pic; }
+      const pic=penpenSprite(SPR.pLook);
+      if(ok(pic))return pic;
+      const base=penpenSprite(null);if(ok(base))return base;
     } else if (SPR.pPaint && P('s_penpen')) return P('s_penpen');
     return back ? SPR.pB : blink ? SPR.pBlink : SPR.pF;
   };
@@ -266,8 +272,120 @@
     for (const id of save.cards || []) for (let v = 1; v <= 4; v++) if (ART[`snap_${id}_${v}`] && !got.has(id + ':' + v)) out.push({ id, v }); return out; };
   const snapOf = (m) => { const a = String(m || '').split(':'); return a[0] === 'snap' ? { id: a[1], v: +a[2] } : null; };
   const ajuURL = (id) => { const k = 'aju_' + (AJU_AT[id] || 'wave'); return !GREY && ART[k] ? 'assets/' + k + '.webp' : ''; };
+
+  const PENPEN_FURS=[
+    {id:'honey',label:'浅杏',color:'#efcd9f'},
+    {id:'cream',label:'奶油',color:'#efe4cb'}
+  ];
+  const PENPEN_EYES=[
+    {id:'amber',label:'琥珀',color:'#bd832e'},
+    {id:'olive',label:'橄榄绿',color:'#7a8a46',day:3},
+    {id:'blue',label:'雾蓝',color:'#678a9d',day:6}
+  ];
+  const PENPEN_APRONS=[
+    {id:'rose',label:'桃粉围裙',color:'#d59488'},
+    {id:'moss',label:'苔绿围裙',color:'#91a37a',day:3},
+    {id:'indigo',label:'靛蓝围裙',color:'#6a829c',day:6}
+  ];
+  const PENPEN_PAINT_CACHE=new Map();
+  const PAINT_DEFAULT={fur:'honey',eye:'amber',apron:'rose'};
+  const paintChoice=(id,list,day)=>list.some(choice=>choice.id===id&&day>=(choice.day||1))?id:list[0].id;
+  function penpenStyle(look,day){
+    const p=look?.paint;
+    if(!p)return null;
+    return {fur:paintChoice(p.fur,PENPEN_FURS,day),eye:paintChoice(p.eye,PENPEN_EYES,day),apron:paintChoice(p.apron,PENPEN_APRONS,day)};
+  }
+  const PENPEN_IRISES = {
+    stand:[[[142,70,5.6,4.1],[159.5,69,3.2,4.1]]],
+    walk:[[[77,40.2,3.4,2],[86.3,40.2,2.1,2]],[[80,37.3,3.4,2],[89.8,37.1,2.1,2]],[[83,40.2,3.4,2],[92.3,40.1,2.1,2]],[[79,37.9,3.4,2],[88.7,37.9,2.1,2]]]
+  };
+  function penpenSprite(style,pose='stand'){
+    const suffix=pose==='stand'?'':'_'+pose;
+    const source=gardenArt('s_penpen_empty'+suffix);
+    PAINTED.add(source);
+    if(!style||!ok(source)||style.fur==='honey'&&style.eye==='amber'&&style.apron==='rose')return source;
+    const key=[pose,style.fur,style.eye,style.apron].join('/');
+    if(PENPEN_PAINT_CACHE.has(key))return PENPEN_PAINT_CACHE.get(key);
+    const frame=document.createElement('canvas');
+    frame.width=source.naturalWidth;frame.height=source.naturalHeight;
+    const brush=frame.getContext('2d');
+    brush.drawImage(source,0,0);
+    const pixels=brush.getImageData(0,0,frame.width,frame.height),data=pixels.data;
+    const walk=pose==='walk',cell=walk?frame.width/4:frame.width;
+    const iris=PENPEN_IRISES[pose]||[];
+    const coat=PENPEN_APRONS.find(p=>p.id===style.apron);
+    const paint=style.apron==='rose'?null:hex(coat.color);
+    const eye=style.eye==='amber'?null:hex(PENPEN_EYES.find(p=>p.id===style.eye).color);
+    for(let y=0;y<frame.height;y++)for(let x=0;x<frame.width;x++){
+      const at=(y*frame.width+x)*4;
+      if(data[at+3]<20)continue;
+      const red=data[at],green=data[at+1],blue=data[at+2],local=x%cell;
+      const value=red*.299+green*.587+blue*.114, u=local/cell, v=y/frame.height;
+      let color=null,strength=0,shade=0;
+      if(v>.415&&v<.79&&u>.34&&u<.69&&red-green>14&&green-blue<32){
+        if(paint){color=paint;strength=Math.min(.94,(32-(green-blue))/20);shade=style.apron==='indigo'?-21:-8;}
+      }else if(style.fur==='cream'&&green-blue>27&&red>110){
+        color=[218,207,180];strength=.63;
+      }
+      const eyePixel=eye&&value>58&&value<210&&red-blue>25&&iris[Math.floor(x/cell)]?.some(([px,py,rx,ry])=>((local-px)/rx)**2+((y-py)/ry)**2<=1);
+      if(eyePixel){color=eye;strength=.86;shade=0;}
+      if(!color)continue;
+      const target=color[0]*.299+color[1]*.587+color[2]*.114;
+      for(let j=0;j<3;j++)data[at+j]=data[at+j]*(1-strength)+(color[j]+value-target+shade)*strength;
+    }
+    brush.putImageData(pixels,0,0);
+    const result=new Image();
+    result.src=frame.toDataURL('image/png');
+    PAINTED.add(result);
+    PENPEN_PAINT_CACHE.set(key,result);
+    return result;
+  }
+  function openPaintedCreator(profile,thenStart,fromCottage){
+    const box=$('#creator');
+    box.classList.add('painted-creator');
+    const legacyLook=profile.legacyLook||(profile.look&&!profile.look.paint&&!plainLook(profile.look)?profile.look:null);
+    const options=[['fur','毛色',PENPEN_FURS],['eye','眼睛',PENPEN_EYES],['apron','围裙',PENPEN_APRONS]];
+    const look=penpenStyle(profile.look,profile.day)||{...PAINT_DEFAULT};
+    let legacy=Boolean(legacyLook&&!profile.look?.paint);
+    const finish=()=>{
+      const list=loadSaves();
+      const t=list.find(row=>row.id===profile.id)||profile;
+      if(legacyLook)t.legacyLook=legacyLook;
+      t.look=legacy?legacyLook:{...LOOK0,paint:{...look}};
+      t.updated=Date.now();
+      if(!list.some(row=>row.id===t.id))list.push(t);
+      storeSaves(list);
+      if(thenStart){$('#new-name').value='';startSave(t.id);return;}
+      if(save?.id===t.id){save.look=t.look;save.legacyLook=t.legacyLook;buildPlayerSprites(t.look);did('look');}
+      if(fromCottage&&G){openCottage();return;}
+      if(G&&save?.id===t.id){G.paused=false;show('hud-screen');return;}
+      renderSaves();show('title');
+    };
+    const cancel=()=>{
+      if(fromCottage&&G){openCottage();return;}
+      if(G&&save?.id===profile.id){G.paused=false;show('hud-screen');return;}
+      renderSaves();show('title');
+    };
+    const render=()=>{
+      const picture=legacy?dataURL(catSVG({...LOOK0,...legacyLook},'front',{w:400,h:440})):penpenSprite(look).src;
+      box.innerHTML=`<div class="cr-left"><img id="cr-img" src="${picture}" alt="手绘盆盆"><div class="cr-name">${escapeHTML(profile.name)}</div></div>
+        <div class="cr-right"><header><h2>捏脸</h2><button id="cr-cancel" aria-label="返回">‹ 返回</button></header>
+        ${legacyLook?`<button class="pill ${legacy?'on':''}" id="cr-legacy">原来保存的样子</button>`:''}
+        ${options.map(([key,title,list])=>`<div class="paint-row"><b>${title}</b><div class="paint-options">${list.map(o=>{
+          const locked=profile.day<(o.day||1),chosen=!legacy&&look[key]===o.id;
+          const visual=key==='apron'?`<img alt="" src="${gardenArt('penpen_outfit_'+o.id+'_g074','webp').src}">`:`<span class="paint-chip" style="--swatch:${o.color}"></span>`;
+          return `<button type="button" data-k="${key}" data-v="${o.id}" aria-pressed="${chosen}" class="pill" ${locked?'disabled':''}>${visual}<span>${o.label}</span>${locked?`<small>第 ${o.day} 天</small>`:''}</button>`;
+        }).join('')}</div></div>`).join('')}
+        <button class="go" id="cr-done">${thenStart?'确认造型':'换好了'}</button></div>`;
+      box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{look[b.dataset.k]=b.dataset.v;legacy=false;sfx.tap();render();});
+      $('#cr-cancel').onclick=cancel;$('#cr-done').onclick=finish;
+      const old=$('#cr-legacy');if(old)old.onclick=()=>{legacy=true;render();};
+    };
+    render();show('creator');
+  }
   function buildPlayerSprites(look) {
-    SPR.pPaint = plainLook(look); // 没捏过的盆盆用画好的图；捏过的保留自己的样子
+    SPR.pLook=SUZHOU?penpenStyle(look,save?.day||1):null;
+    SPR.pPaint = !!SPR.pLook||plainLook(look); // 没捏过的盆盆用画好的图；捏过的保留自己的样子
     SPR.pF = svgImg(catSVG(look, 'front', BIG));
     SPR.pB = svgImg(catSVG(look, 'back', BIG));
     SPR.pBlink = svgImg(catSVG(look, 'front', { ...BIG, blink: true }));
@@ -492,7 +610,7 @@
   const TICKET_POINT = SPIKE ? { x: SPIKE.x, y: SPIKE.y - (SUZHOU ? 4 : 30) } : PASS_POINT;
   const SINK = { ...(LA('sink') || { x: 410, y: 370 }), spot: LP('sink') || { x: 414, y: 428 } }; // 洗碗池：左上角，紧挨厨房
   const DOOR = LP('door') || LA('door') || { x: 1162, y: 396 }; // 客人进出走门槛内侧的站位（G-003）
-  const ENTRY_STAIRS = {x:1029,y:240};
+  const ENTRY_STAIRS = SUZHOU ? {x:LAYOUT.scene.guestDoor.stairs[0],y:LAYOUT.scene.guestDoor.stairs[1]} : DOOR;
   const QSPOTS = SUZHOU
     ? LAYOUT.items.filter((it) => it.kind === 'queue').map((it) => ({ x: it.anchor[0], y: it.anchor[1], approach: LP(it.id), zone: it.zone }))
     : [1, 2, 3, 4].map((i, j) => LA('queue.' + i) || [{ x: 1192, y: 662 }, { x: 1240, y: 606 }, { x: 1192, y: 550 }, { x: 1240, y: 502 }][j]); // 先来的排在最下面，左右错开
@@ -544,8 +662,11 @@
       const margin = LAYOUT.scene.footClearance;
       const samples = [[0, 0], [-margin, 0], [margin, 0], [0, -margin], [0, margin],
         [-margin, -margin], [-margin, margin], [margin, -margin], [margin, margin]];
-      const blocked = (x, y) => samples.some(([dx, dy]) => !inPoly(x + dx, y + dy, walkArea)
-        || obstacles.some((p) => inPoly(x + dx, y + dy, p)));
+      const blocked=(x,y)=>samples.some(([dx,dy])=>{
+        const px=x+dx,py=y+dy;
+        const outsideJamb=px>=970&&py<doorLine(px)&&(px<1007||px>1147);
+        return outsideJamb||!inPoly(px,py,walkArea)||obstacles.some(p=>inPoly(px,py,p));
+      });
       SHOP_GRID = makeGrid(W / tile, H / tile, blocked, tile);
       SHOP_GRID.blocked = blocked;
       return SHOP_GRID;
@@ -600,7 +721,7 @@
     if (grid === YARD_GRID && (grid.b[g.r][g.c] || grid.blocked(to.x, to.y))) return null;
     const shop = SUZHOU && grid === SHOP_GRID;
     const center = (c, r) => ({ x: (c + 0.5) * tile, y: (r + 0.5) * tile });
-    const clear = (a, b) => [0.25, 0.5, 0.75, 1].every((p) => !grid.blocked(a.x + (b.x - a.x) * p, a.y + (b.y - a.y) * p));
+    const clear = (a,b) => (!shop||crossesGuestDoor(a,b)) && [.25,.5,.75,1].every(p=>!grid.blocked(a.x+(b.x-a.x)*p,a.y+(b.y-a.y)*p));
     if (shop && s.c === g.c && s.r === g.r) return clear(from, to) ? [to] : null;
     if (grid === SHOP_GRID && (grid.b[g.r][g.c] || (grid.blocked && grid.blocked(to.x, to.y)))) return null; // 店里的终点不能在墙里、桌子里（座位另走桌边中转，G-003）
     const key = (c, r) => r * C + c;
@@ -611,8 +732,13 @@
       const cur = open.splice(bi, 1)[0]; const ck = key(cur.c, cur.r);
       if (closed.has(ck)) continue; closed.add(ck);
       if (cur.c === g.c && cur.r === g.r) {
-        const pts = [to]; let k = ck;
-        while (came.has(k)) { k = came.get(k); const c = k % C, r = Math.floor(k / C); if (k !== key(s.c, s.r)) pts.unshift({ x: c * tile + tile / 2, y: r * tile + tile / 2 }); }
+        const pts=[to];
+        let k=ck;
+        if(!shop&&grid!==YARD_GRID&&came.has(k))pts.unshift(center(k%C,Math.floor(k/C)));
+        while(came.has(k)){
+          k=came.get(k);
+          if(k!==key(s.c,s.r))pts.unshift(center(k%C,Math.floor(k/C)));
+        }
         return pts;
       }
       for (let dc = -1; dc <= 1; dc++) for (let dr = -1; dr <= 1; dr++) {
@@ -738,6 +864,7 @@
     if (SUZHOU) {
       for (const id of Object.keys(IDLE_BEATS)) gardenArt('s_' + id + '_idle');
       for (const id of ['kitchen_g068','s_penpen_empty','s_penpen_empty_idle','s_penpen_empty_walk','wall_bamboo_g067','wall_canal','order_spike','tea_set_g066','tea_bowl','tea_bowl_water']) gardenArt(id);
+      gardenArt('serving_tray_g074','webp');
     }
     TEA_IMG = (has('tea') || has('snack')) ? svgImg(teaCartSVG(has('tea'), has('snack'))) : null;
     setSeason(seasonOf(save.day)); G.parts = []; rollTrend();
@@ -1773,6 +1900,7 @@ const stations = {};
     let focus = pend[0][1];
     const available = key => stockOf(key) - [...selections].filter(([i,d])=>i!==focus && DISH[d].ing===key).length;
     const renderOrder = () => {
+      const scroll=panel.querySelector('.garden-order-body')?.scrollTop||0;
       const m=c.members[focus],draft=drafts[focus],d=DISH[draft.dish],budget=m.budget??c.budget;
       const request = m.requested ? DISH[m.requested].n : TAG_WORD[m.want] || '想吃点'+m.want+'的';
       const teaCount = drafts.filter((drink,i)=>i!==focus&&drink&&DRINKS[drink.drink]?.leaf&&c.members[i].dst!=='make'&&c.members[i].dst!=='served').length;
@@ -1783,15 +1911,16 @@ const stations = {};
       const mark = dexOf(c.type.id), badges = [...mark.likes.map(tag=>tagTiny(tag,'good')),...mark.hates.map(tag=>tagTiny(tag,'bad'))].join('');
       const ready = ([member,i])=>drafts[i].dish && drafts[i].drink!==undefined && DISH[drafts[i].dish].tops.every(([name])=>drafts[i].tops[name]!==undefined);
       panel.style.setProperty('--n',1);
-      panel.classList.add('garden-order','show');
+      panel.style.scale='';panel.classList.add('garden-order','show');
       panel.innerHTML = `<button class="oclose" aria-label="稍后点单">✕</button><div class="ohead"><b>${tableNumber(c.table.id)} 号桌 · ${c.followup ? '续单' : c.recovery ? '补单' : '点单'}</b><span>${c.type.n} · 此客最多 ¥${budget}</span></div>
         <div class="order-tabs">${pend.map((item)=>`<button data-person="${item[1]}" class="pill ${item[1]===focus?'on':''}">第 ${item[1]+1} 位${ready(item)?' ✓':''}</button>`).join('')}</div>
         <div class="garden-request"><b class="request-meal">${request}</b>${m.req?`<b class="request-${m.req.t}">${m.req.t==='no'?'不放':'加'}${m.req.top}</b>`:''}
         <b class="request-drink">${m.wishDrink?DRINKS[m.wishDrink].n:'不用饮品'}</b>${badges}</div>
-        <div class="dlist">${choices.map(key=>`<button class="dcard ${draft.dish===key?'on':''}" data-dish="${key}" ${eligible(key)?'':'disabled'}><img class="di" alt="" src="${dishURL(key)}"><span class="dn ${available(DISH[key].ing)<=0?'sold':''}">${DISH[key].n} · ¥${DISH[key].price}</span><span class="dt">${DISH[key].tags.map(t=>tagTiny(t)).join('')}</span></button>`).join('')||'<span>今天没准备这类菜。</span>'}</div>
+        <div class="garden-order-body"><div class="dlist">${choices.map(key=>`<button class="dcard ${draft.dish===key?'on':''}" data-dish="${key}" ${eligible(key)?'':'disabled'}><img class="di" alt="" src="${dishURL(key)}"><span class="dn ${available(DISH[key].ing)<=0?'sold':''}">${DISH[key].n} · ¥${DISH[key].price}</span><span class="dt">${DISH[key].tags.map(t=>tagTiny(t)).join('')}</span></button>`).join('')||'<span>今天没准备这类菜。</span>'}</div>
         ${d?.tops.length?`<div class="garden-tops">${d.tops.map(([top])=>`<div><b>${top}</b> ${[true,false].map(on=>`<button class="tp ${draft.tops[top]===on?'on':''}" data-top="${top}" data-add="${+on}">${on?'放':'不放'}</button>`).join('')}</div>`).join('')}</div>`:''}
         <div class="garden-cups">${preserveDrink?'<span>饮品已交给茶水台</span>':cupChoices.map(key=>`<button class="pill ${draft.drink===key?'on':''}" data-cup="${key||'none'}" ${key&&(DRINKS[key].leaf&&stockOf('tealeaf')<=teaCount||d&&d.price+DRINKS[key].price>budget)?'disabled':''}>${key?DRINKS[key].n+' · ¥'+DRINKS[key].price:'不点饮品'}</button>`).join('')}</div>
-        <div class="garden-actions"><button class="pill order-abandon">${c.recovery||c.followup?'结束加单':'无法接单'}</button><button class="go" ${pend.every(ready)?'':'disabled'}>送出本桌点单</button></div>`;
+        </div><div class="garden-actions"><button class="pill order-abandon">${c.recovery||c.followup?'结束加单':'无法接单'}</button><button class="go" ${pend.every(ready)?'':'disabled'}>送出本桌点单</button></div>`;
+      const body=panel.querySelector('.garden-order-body');body.scrollTop=scroll;
       const close = () => { G.orderOpen=null; panel.classList.remove('show','garden-order'); };
       panel.querySelector('.oclose').onclick=()=>{close();c.state='ordering';sfx.tap();};
       panel.querySelectorAll('[data-person]').forEach(b=>b.onclick=()=>{focus=Number(b.dataset.person);sfx.tap();renderOrder();});
@@ -1949,7 +2078,7 @@ const stations = {};
     box.style.left = Math.max(8, tip.x - 170) + 'px'; box.style.top = 'auto'; box.style.bottom = Math.max(8, UH - tip.y + 14) + 'px';
   }
   function fitPanels() { // 弹窗比屏幕高/宽时整体缩小放进来（不滚动）
-    document.querySelectorAll('#ui .modal.show > *, #plot > *, #choose > *, #order').forEach((el) => {
+    document.querySelectorAll('#ui .modal.show > *, #plot > *, #choose > *, #order:not(.garden-order)').forEach((el) => {
       if (!el.offsetWidth) return;
       const f = Math.min(1, (UH - 16) / el.offsetHeight, (UW - 16) / el.offsetWidth);
       el.style.scale = f < 0.999 ? String(f) : '';
@@ -2491,9 +2620,16 @@ const stations = {};
     const [[x1, y1], [x2, y2]] = LAYOUT.scene.threshold;
     return y1 + (y2 - y1) * (x - x1) / (x2 - x1);
   }
+  function crossesGuestDoor(a,b){
+    const from=a.y-doorLine(a.x),to=b.y-doorLine(b.x);
+    if((from<0)===(to<0))return true;
+    const x=a.x+(b.x-a.x)*from/(from-to);
+    const [middleLeft,middleRight]=LAYOUT.scene.guestDoor.throat;
+    return x<985 || x>=middleLeft&&x<=middleRight;
+  }
   function updateGardenDoor(dt) {
     const crossing = [G.waiter, ...G.customers].some((actor) => actor.path.length
-      && actor.x > 1001 && actor.x < 1186 && Math.abs(actor.y - doorLine(actor.x)) < 49);
+      && actor.x > 1017 && actor.x < 1120 && Math.abs(actor.y - doorLine(actor.x)) < 49);
     if (crossing) G.doorHold = G.t + 0.33;
     const moving = crossing || G.t < (G.doorHold || 0);
     const open = G.doorBlend || 0;
@@ -2963,6 +3099,7 @@ const stations = {};
     const bob = busy.length ? Math.sin(t / (SUZHOU ? 410 : 120)) * 3 : 0;
     const art = ART_ROOM();
     if (SUZHOU) {
+      drawCookware(k,t);
       const [lo, hi] = LI.chef.range.map(([x]) => x);
       const quietTarget = save.day >= 2 && !busy.length && !G.chefWash ? [128,221,291,181][Math.floor((G.ambientTime || 0) / 9) % 4] : cx - 22;
       const target = G.chefWash && !busy.length ? LI.chef.wash[0] : Math.max(lo, Math.min(hi, quietTarget));
@@ -2980,7 +3117,6 @@ const stations = {};
         G.gardenChefX = CHEF_NAP.x;
       }
       if (!acted) drawCat(P('s_laoda') || SPR.chef, G.gardenChefX, LA('chef').y + bob * 0.18, G.chefFace || 1, moving, 1.14, 'laoda', G.chefWalk, idle);
-      drawCookware(k,t);
       drawKitchenPlane('front');
     } else if (ART_B()) { // 主人 11/26：老大待在两条木台围出来的厨房圈里，站在灶台前左右走；洗碗时走到洗碗池旁
       const ch = LI.chef || {}, [lo, hi] = ch.range ? [ch.range[0][0], ch.range[1][0]] : [-60, 110], cy = ch.anchor ? ch.anchor[1] : 548;
@@ -3423,7 +3559,7 @@ const stations = {};
     if (!SUZHOU && c.state === 'toSeat' && c.table) { const sp = c.table.seats[i], f = Math.min(1, Math.hypot(c.x - sp.x, c.y - sp.y) / 200); return { x: sp.x + (c.x - sp.x) * f, y: sp.y + (c.y - sp.y) * f }; }
 
     const n = c.size;
-    if (SUZHOU && inLine(c) && QSPOTS[c.qi]?.zone === 'outside' && c.y < doorLine(c.x)) {
+    if (SUZHOU && c.x>=995&&c.x<=1166&&Math.abs(c.y-doorLine(c.x))<92) {
       const row = Math.floor(i / 2), count = Math.min(2, n - row * 2);
       return { x: c.x + (i % 2 - (count - 1) / 2) * 16 - row * 5, y: c.y - row * 11 + (i % 2) * 3 };
     }
@@ -3753,10 +3889,12 @@ const stations = {};
     const bob = walking ? -Math.abs(Math.sin(t * (SUZHOU ? 5 : 12))) * (SUZHOU ? 1 : 6) : 0;
     const rot = walking && !SUZHOU ? Math.sin(t * 12) * 0.06 : 0;
     ctx.fillStyle = '#00000020'; ctx.beginPath(); ctx.ellipse(x, y, 34 * s, 9 * s, 0, 0, 7); ctx.fill();
-    if (SUZHOU && gait && walking && drawGardenWalk('s_' + gait + '_walk', x, y, 146 * s, face < 0, distance)) return 0;
+    const penpen=gait==='penpen_empty';
+    const steps=penpen?penpenSprite(SPR.pLook,'walk'):gait?'s_'+gait+'_walk':null;
+    if(SUZHOU&&steps&&walking&&drawGardenWalk(steps,x,y,146*s,face<0,distance))return 0;
     ctx.save(); ctx.translate(x, y + bob); ctx.rotate(rot); ctx.scale((face < 0 ? -1 : 1) * s, s);
     if (idle) ctx.transform(1, 0, idle.lean, idle.stretch, 0, 0);
-    const pose = idle?.pose && gait ? gardenArt('s_' + gait + '_idle') : null;
+    const pose=idle?.pose&&gait?(penpen?penpenSprite(SPR.pLook,'idle'):gardenArt('s_'+gait+'_idle')):null;
     if (ok(pose)) ctx.drawImage(pose, -73, -128, 146, 146);
     else if (PAINTED.has(img)) {
       if (ok(img)) {
@@ -3769,11 +3907,16 @@ const stations = {};
   }
   function drawMealTray(meal, x, y, scale) {
     ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
-    ctx.fillStyle = '#b08459'; ctx.strokeStyle = '#725139'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.ellipse(0, 0, 29, 9, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    const slots=meal.length>2?[[-12,-13],[12,-13],[-12,-1],[12,-1]]:meal.length===2?[[-12,-4],[12,-4]]:[[0,-4]];
-    slots.slice(0,meal.length).forEach(([px,py],i)=>drawPlate(px,py,meal[i],meal.length>2?0.47:0.64,false));
-    tableTag(meal[0].table, 24, 5, 13);
+    const art=gardenArt('serving_tray_g074','webp');
+    const width=meal.length>2?76:meal.length===2?71:61;
+    if(ok(art)){
+      const height=width*art.naturalHeight/art.naturalWidth;
+      ctx.drawImage(art,-width/2,8-height,width,height);
+    }
+    const slots=meal.length>2?[[-13,-12],[13,-12],[-13,-3],[13,-3]]:meal.length===2?[[-15,-5],[15,-5]]:[[0,-5]];
+    const size=meal.length===1?.64:meal.length===2?.48:.45;
+    slots.slice(0,meal.length).forEach(([px,py],i)=>drawPlate(px,py,meal[i],size,false));
+    tableTag(meal[0].table,width/2-6,5,13);
     ctx.restore();
   }
   function drawHands(actor, k, bob, staff = false) {
@@ -3784,7 +3927,7 @@ const stations = {};
       if(held.kind==='plate')drawPlate(x,y,null,0.55*k,false);
       else drawMealTray(actor.hands,x,y,0.91*k);
       if(SPR.pPaint){
-        const im=gardenArt('s_penpen_empty'),sc=1.18*k;
+        const im=penImg(false,false),sc=1.18*k;
         if(ok(im)){
           ctx.save();ctx.translate(actor.x,actor.y+bob);ctx.scale(face*sc,sc);
           const px=-73+171*146/256,py=-128+136*146/256;
@@ -4171,9 +4314,9 @@ const stations = {};
     ctx.scale(k, k);
     // 柱与墙脚取自房间原画。厨房合成块只覆盖墙脚以下和柜台。
     ctx.beginPath();
-    [[0,660],[101,568],[126,539],[261,395],[1816,395],[1816,866],[0,866]].forEach(([x,y],i)=>i ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
+    // 一块连续的蒙版包住龙头、盆口和左前台面，避免在盆边叠出第二道板缝。
+    geom.surround.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
     ctx.closePath();
-    ctx.moveTo(254,421);ctx.ellipse(203,421,51,53,0,0,Math.PI*2);
     ctx.clip();
     if (layer) {
       ctx.beginPath();
@@ -4244,7 +4387,7 @@ const stations = {};
         const p = memberPos(c, i);
         const d = () => {
 
-          if (!SUZHOU || p.x < 989 || p.x > 1180 || p.y >= doorLine(p.x)) { drawMember(c, i); return; }
+          if (!SUZHOU || c.x<991 || c.y>=doorLine(c.x)) { drawMember(c,i);return; }
           ctx.save(); ctx.beginPath();
           if (CUR_SE === 'winter' && G.doorBlend < 0.62) {
             ctx.rect(1005, 113, 64, 124);
@@ -4349,7 +4492,7 @@ const stations = {};
       row.querySelector('.play').addEventListener('click', () => startSave(s.id));
       row.querySelector('.look').addEventListener('click', () => openCreator(s, false));
       const av = document.createElement('img'); av.className = 'avatar'; av.alt = '';
-      av.src = SUZHOU && plainLook(s.look) ? gardenArt('s_penpen_empty').src
+      av.src = SUZHOU&&(s.look?.paint||plainLook(s.look))?penpenSprite(penpenStyle(s.look,s.day)).src
         : 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(catSVG({ ...CATS.penpen.look, ...(s.look || {}) }, 'front', { w: 120, h: 132 }));
       row.prepend(av);
       row.querySelector('.del').addEventListener('click', () => {
@@ -4366,6 +4509,7 @@ const stations = {};
     const name = $('#new-name').value.trim() || '盆盆';
     const s = { id: Date.now().toString(36), name: name.slice(0, 12), day: 1, coins: 50, rep: 0, history: [],
       look: { ...CATS.penpen.look }, created: Date.now(), updated: Date.now() };
+    if(SUZHOU){openCreator(s,true);return;}
     storeSaves(loadSaves().concat(s)); $('#new-name').value = ''; renderSaves();
     startSave(s.id); // 直接开始；样子之后照镜子再换
   });
@@ -4458,6 +4602,10 @@ const stations = {};
     if ((add.map || []).includes('mirror')) it.push(tile(MIRROR_IMG.src, '镜子'));
     if(SUZHOU&&save.day===2)it.push(tile(gardenArt('cottage_wardrobe','webp').src,'小屋'));
     if(SUZHOU&&save.day===6)it.push('<div class="nt farm"><b>田边的咪咪</b><small>去农场点咪咪，给它选种植、收成或垂钓。</small></div>');
+    if(SUZHOU&&[3,6].includes(save.day)){
+      const apron=save.day===3?'moss':'indigo';
+      it.push(tile(gardenArt('penpen_outfit_'+apron+'_g074','webp').src,'小屋添了新围裙和眼色'));
+    }
     const MAPN = { tea: ['茶铺', 'tealeaf'], market: ['早市', 'tofu'], plot: ['菜地', 'chili'], pond: ['池塘', 'fish'], coop: ['鸡舍', 'egg'], mail: ['邮筒', null] };
     for (const k of add.map || []) if (MAPN[k]) it.push(tile(MAPN[k][1] ? ingURL(MAPN[k][1]) : iconURL('order'), MAPN[k][0]));
     if (add.plots && !(add.map || []).includes('plot')) it.push(tile(ingURL('chili'), `第 ${add.plots} 块地`));
@@ -4493,6 +4641,7 @@ const stations = {};
   const lockText = (o) => (o.unlock.day ? `第 ${o.unlock.day} 天解锁` : `${o.unlock.stars} 颗星解锁`);
   let creatorFor = null, creatorThen = null;
   function openCreator(s, thenStart, fromCottage=false) {
+    if(SUZHOU){openPaintedCreator(s,thenStart,fromCottage);return;}
     creatorFor = s; creatorThen = thenStart;
     const look = { eye2: 'same', tuft: 'none', pupil: 'normal', ...CATS.penpen.look, ...(s.look || {}) };
     const box = $('#creator');
@@ -5262,6 +5411,7 @@ const stations = {};
   }
   $('#coach .cap').addEventListener('click', followCoach);
   $('#coach .paw').addEventListener('click', followCoach);
+  let lastOrderCue=null;
   function updateCoach() {
     const el = $('#coach'), h = currentHint(); HINT = h;
     if (h && h.wx != null && G.mode === 'day') { // 地图上的新提示：不在画面里就把镜头挪过去
@@ -5270,6 +5420,13 @@ const stations = {};
     }
     if (!h || (h.sel === null)) { el.classList.remove('show'); return; }
     let x, y, w, hh, box = false;
+    if(h.sel!==lastOrderCue){
+      lastOrderCue=h.sel;
+      const body=h.sel?.closest('.garden-order-body');
+      if(body){const card=h.sel.getBoundingClientRect(),inner=body.getBoundingClientRect();
+        if(card.bottom>inner.bottom)body.scrollTop+=(card.bottom-inner.bottom+8)/uiScale;
+        else if(card.top<inner.top)body.scrollTop-=(inner.top-card.top+8)/uiScale;}
+    }
     if (h.sel) { const r = h.sel.getBoundingClientRect(), u = ui.getBoundingClientRect(); x = (r.left - u.left + r.width / 2) / uiScale; y = (r.top - u.top + r.height / 2) / uiScale; w = r.width / uiScale + 18; hh = r.height / uiScale + 18; box = true; }
     else { const k = scale / uiScale, q = toUI(Math.max(70, Math.min(W - 70, h.x)), Math.max(110, Math.min(H - 60, h.y))); x = q.x; y = q.y; w = hh = h.r * 2 * k; }
     const [ring, paw, cap, finger] = el.children;
