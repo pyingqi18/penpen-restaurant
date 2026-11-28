@@ -440,7 +440,7 @@
   #yard-task:not([hidden]) { max-width: min(785px, 97%); padding: 10px 14px; }
   #yard-task-title, #yard-task button { font-size: 22px; }
   #yard-task-progress { display: block; font-size: 17px; color: #795432; }
-  #yard-task-progress:empty { display: none; }
+  #yard-task-progress:empty,#yard-energy-tip:empty{display:none}#yard-energy-tip{display:block;color:#596449;font:600 16px/1.3 system-ui,sans-serif;margin-top:4px}#cottage-step,#cr-instruction{color:#645633;background:#f4e4be;padding:6px 10px;border-radius:7px;font:600 18px system-ui,sans-serif}#cr-instruction{margin:4px 0}
   #yard-task-text { font-size: 19px; line-height: 1.35; }
   #yard-task button { min-height: 48px; padding: 6px 9px; white-space: nowrap; }
   .guide-card { width: 850px; text-align: left; }
@@ -492,7 +492,8 @@
   #order.garden-order .dcard{min-width:154px;width:auto;display:grid;grid-template-columns:43px 1fr;column-gap:6px;text-align:left}
   #order.garden-order .dcard .di{width:39px;height:38px;object-fit:contain;grid-row:span 2}
   .order-tabs,.garden-request,.garden-tops,.garden-cups,.garden-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:8px 0}
-  .garden-request b{padding:5px 10px;border-radius:7px}.request-meal{color:#70442c;background:#f0debf}.request-no{color:#8a332d;background:#f7ddd2}.request-add{color:#36563b;background:#e2ead4}.request-drink{color:#2f5872;background:#dfebf0}
+  .garden-actual-taste{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 0 8px;color:#715c49;font:600 16px system-ui,sans-serif}.garden-actual-taste .tg.meh,.garden-request .tg.meh{color:#844a24;background:#f1dfc6}
+  .garden-request b{padding:5px 10px;border-radius:7px}.garden-request .request-meal,.garden-request .request-drink{display:inline-flex;align-items:center;gap:6px}.garden-request img{display:block;object-fit:contain;width:29px;height:24px}.garden-request .request-drink img{width:21px;height:23px}.request-meal{color:#70442c;background:#f0debf}.request-no{color:#8a332d;background:#f7ddd2}.request-add{color:#36563b;background:#e2ead4}.request-drink{color:#2f5872;background:#dfebf0}
   .garden-tops>div{display:flex;align-items:center;gap:5px}.garden-actions{justify-content:space-between}#order.garden-order .go{margin:0}
   .activity-card{width:min(680px,90%)}.activity-options{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}.activity-options button{font-size:23px;border:1px solid #c9ab8b;padding:9px 16px;border-radius:9px;background:#fff6e5;color:#634631}.activity-options button[aria-pressed=true]{background:#dce5c9;border-color:#9aaf81}
 
@@ -507,6 +508,11 @@
   .title-actions button{background:#fbebd3;color:#5d3829;border:1px solid #be9873;border-radius:22px;font-size:25px;padding:6px 19px}
   #title.garden-title .saves-wrap{display:none}#title.garden-title.show-saves .saves-wrap{display:block;background:#f9efdbe8;padding:14px;border:1px solid #b89b83;border-radius:15px;max-height:85vh;overflow:auto}
   #title.garden-title:not(.has-saves) #title-start,#title.garden-title:not(.has-saves) #saves-toggle{display:none}
+  #mail [hidden]{display:none!important}#mail.letter-book-mode .card{width:min(1010px,96%)!important;padding:12px 19px;background:#cbb698;color:#624533;border:3px solid #aa8b66;border-radius:15px;box-shadow:0 13px 42px #39271869}
+  .letter-book-mode #letter-spread{display:grid;grid-template-columns:1fr 1fr;margin:8px 0;background:radial-gradient(ellipse at 29% 38%,#fff7e6 6%,#f3e2c1 71%,#dac09b 100%);border-radius:12px;box-shadow:inset 0 0 14px #82623d50,0 3px 2px #745a3d6b;min-height:305px}
+  #mail.letter-book-mode #mail-body{display:block;box-shadow:inset -20px 0 25px -30px #553615b9}.letter-book-mode #mail-body,.letter-book-mode #mail-reply{padding:14px 22px;min-width:0;text-align:left}.letter-book-mode #mail-reply{box-shadow:inset 22px 0 26px -30px #553615cc}
+  .letter-book-mode #mail-body.empty-letter{grid-column:1/-1;align-content:center;text-align:center}.letter-book-mode .letter-date{color:#795641;font:19px 'Penpen Album Ink',KaiTi,serif;margin:3px 0 7px}.letter-book-mode .album-print{display:block;height:166px;margin:7px 6px 12px;padding:6px 6px 17px;transform:rotate(-1.4deg)}.letter-book-mode #mail-reply .album-print{transform:rotate(1.4deg)}.letter-book-mode .album-letter{font-size:23px;line-height:1.18}.letter-book-mode .album-letter p{margin:5px 0 8px}
+  .letter-stamp{font:18px 'Penpen Album Ink',KaiTi,serif;border:2px double #a55f52;color:#9c5c4d;float:right;transform:rotate(7deg);border-radius:3px;padding:2px 7px}.reply-stamp{color:#797a51;border-color:#797a51}.reply-blank{height:149px;padding:30px 15px;background:repeating-linear-gradient(0deg,transparent 0 22px,#c4aa846a 23px,transparent 24px);font:22px 'Penpen Album Ink',KaiTi,serif;color:#80694e}.letter-gifts{font:16px system-ui,sans-serif;color:#80523a}.letter-gifts p{margin:4px 0}.reply-choices{display:flex;flex-wrap:wrap;gap:5px 10px;font:16px system-ui,sans-serif}.reply-choices select,.letter-action{font:17px 'Penpen Album Ink',KaiTi,serif;background:#fff5df;color:#664a35;border:1px solid #b4926b;border-radius:5px;padding:3px 5px}.letter-action{min-height:31px;padding:4px 12px;margin-top:6px}.letter-book-mode #mail-ok{margin-left:auto}
   .reply-paper{display:flex;gap:12px;background:#f7eddb;padding:9px;margin:9px 0;align-items:center}.reply-paper img{width:145px;max-height:95px;object-fit:contain;border:5px solid #fffbed;box-shadow:1px 2px 3px #78574466}.reply-paper label{display:block;font-size:17px}.reply-paper select,.reply-paper button{font-size:16px;margin:2px}
   #hud-screen.suzhou #b-letters{min-width:46px;font-size:24px;color:#77513b}#hud-screen.suzhou #b-letters[hidden]{display:none}
 
@@ -514,6 +520,7 @@
   #order.garden-order .dcard .dt{display:flex}
   .garden-tops .tp:not(.on){text-decoration:none;color:#684a38}.garden-tops .tp:not(.on)::before{content:none}
   .garden-tops .tp{min-height:40px}.garden-actions{padding:2px 0 4px}
+  #market-tabs[hidden],#market-next[hidden]{display:none}#market-tabs button[aria-pressed=true]{background:#907155;color:#fff4df}#market-lesson b{color:#8b4e32;margin-right:7px}#market .market-stock{color:#566846}#market .market-short{background:#ecd7ae;color:#7e4d26;border-radius:5px;padding:1px 5px}#market-list[data-lesson=marketStock] .market-stock,#market-list[data-lesson=marketPlan] .market-recipe,#market-list[data-lesson=marketDiscount] .mp{background:#fff1ca;border-radius:4px;color:#654422}#market-next{margin:6px;background:#a77451;color:#fffdf5}
   .mrow.out b{text-decoration:line-through;text-decoration-color:#9d5343;text-decoration-thickness:2px}.prow.zero{opacity:1}.prow.zero>:is(b,.cnt){text-decoration:line-through;text-decoration-color:#9d5343;text-decoration-thickness:2px}
   #dex [hidden],#album-paper[hidden]{display:none!important}
 
@@ -553,10 +560,11 @@
   #hud-screen.note-gated .hud.r button:not(#b-dex2){pointer-events:none;opacity:.65}
   #hud-screen.note-gated #b-dex2{position:relative;background:#ffe7b3;color:#442e23;animation:note-flash 1.4s ease-in-out infinite}
   #hud-screen.note-gated #note-callout{display:block;position:absolute;right:22px;top:56px;background:#fff1ce;color:#5b3b2f;font:700 20px system-ui,sans-serif;padding:9px 13px;border:1px solid #cfa36e;border-radius:10px;white-space:nowrap}
+  #b-dex2.newdot,#b-dex.newdot{animation:note-flash 1.4s ease-in-out infinite}
   #b-dex2.newdot::after,#b-dex.newdot::after{animation:note-new 1.7s ease-in-out infinite}
   @keyframes note-new{50%{box-shadow:0 0 0 4px #ffc66d78}}
   @keyframes note-flash{0%,100%{box-shadow:0 0 0 2px #ffdc8b,0 0 8px #ffcb67}50%{box-shadow:0 0 0 7px #ffc3579a,0 0 21px #ffc357}}
-  @media(prefers-reduced-motion:reduce){#b-dex.newdot::after,#b-dex2.newdot::after{animation:none}#hud-screen.note-gated #b-dex2{animation:none;box-shadow:0 0 0 4px #ffcc79}}
+  @media(prefers-reduced-motion:reduce){#b-dex.newdot,#b-dex2.newdot,#b-dex.newdot::after,#b-dex2.newdot::after{animation:none}#hud-screen.note-gated #b-dex2{animation:none;box-shadow:0 0 0 4px #ffcc79}}
   #dex-lesson{background:#f9e6b9;border:1px solid #c6a475;padding:8px 12px;margin:6px 0;color:#553526;border-radius:8px;font:600 18px system-ui,sans-serif}
   #dex-lesson p{margin:3px 0;color:#634423}#dex-lesson span{font-size:16px}
   #dex:has(#dex-lesson:not([hidden])) .tabs{display:none}
@@ -573,6 +581,21 @@
   #order.garden-order .topping-toggle::before{content:none}
   #order.garden-order .topping-toggle small{font:600 15px system-ui,sans-serif;color:#784731}
   #order.garden-order .topping-toggle[aria-pressed=true]{background:#f7ddd2;border-color:#b86a58;color:#7c362f}
+
+  #guide-step[hidden]{display:none}#guide-step{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:13px;max-width:94%;padding:8px 14px;background:#fff0d9ee;border:1px solid #bc906a;border-radius:11px;color:#533b2f;font:600 17px system-ui,sans-serif;white-space:nowrap;pointer-events:none;z-index:6}
+  #guide-step b{font-size:20px;color:#944a38}
+  #coach.route-hand .tap-finger{width:40px;height:47px;animation:tap-down .96s ease-in-out infinite;transform:rotate(180deg)}
+  @keyframes tap-down{0%,100%{translate:0 -8px}56%,72%{translate:0 5px}}
+  #coach.farm-finger .ring,#coach.visual-only .ring{display:none}
+  #coach.farm-finger .paw,#coach.form-target .paw{pointer-events:auto}
+  #coach.farm-finger .tap-finger{filter:drop-shadow(1px 3px 2px #4a332d88)}
+  #coach.form-target .ring{border:2px solid #ad602e;box-shadow:0 0 0 3px #ffe7ab70}
+  @media(prefers-reduced-motion:reduce){#coach.route-hand .tap-finger{animation:none}}
+
+ #creator.painted-creator.show{grid-template-columns:minmax(150px,.85fr) minmax(0,1.85fr);padding:13px 4%}
+ #creator.painted-creator .cr-right{max-height:100%;overflow:auto;overscroll-behavior:contain}
+ #creator.painted-creator .paint-row{margin:4px 0}
+ #creator.painted-creator .paint-options button{min-height:38px;padding:4px 8px}
 </style>
 </head>
 <body>
@@ -624,8 +647,8 @@
         <button class="hb" id="b-letters" aria-label="书信与收藏" title="书信与收藏" hidden>✉</button><button class="hb" id="b-pause" aria-label="暂停">暂停</button>
       </div>
 
-      <section id="yard-task" class="day-only" hidden>
-        <div aria-live="polite"><small id="yard-task-progress"></small><b id="yard-task-title"></b><div id="yard-task-text"></div></div><button id="yard-task-go"></button><button id="yard-decor-intro" hidden>试试装修</button>
+      <aside id="guide-step" hidden aria-live="polite"><b></b><span></span></aside><section id="yard-task" class="day-only" hidden>
+        <div aria-live="polite"><small id="yard-task-progress"></small><b id="yard-task-title"></b><div id="yard-task-text"></div><small id="yard-energy-tip"></small></div><button id="yard-task-go"></button>
       </section>
       <section id="yard-fishing" class="day-only" hidden>
         <span id="yard-fish-text" aria-live="polite"></span><button id="yard-fish-action">抛竿</button><button id="yard-fish-close">离开钓台</button>
@@ -677,7 +700,7 @@
         <h2>早市</h2>
         <p class="goal" id="market-coins"></p>
         <p class="goal" id="market-lesson" hidden></p>
-        <div id="market-list"></div>
+        <div id="market-tabs" class="activity-options" aria-label="早市分区" hidden></div><div id="market-list"></div><button id="market-next" hidden></button>
         <button class="primary" id="market-ok">买好了</button>
       </div>
     </section>
@@ -692,14 +715,13 @@
 
 
     <section id="mimi-chores" class="screen modal"><div class="card activity-card"><h2>田边的咪咪</h2><p id="mimi-state"></p><progress id="mimi-energy" aria-label="咪咪体力" max="4" value="4"></progress><p>选一件想做的事。每次用咪咪自己的 1 点体力，明早恢复。</p><div id="mimi-options" class="activity-options"></div><button id="mimi-close">回农场</button></div></section>
-    <section id="energy-guide" class="screen modal"><div class="card activity-card"><h2>清晨体力</h2><p id="energy-info"></p><p>教学领取的三格播种免体力。往后，播种、收一畦菜、采茶、收蛋或收一次鱼各用 1 点。逐格点种按格算，整畦播种按次算。走路、逛早市、装修和营业不用体力。</p><p>体力和钓鱼次数每天早上重置。咪咪有自己的 4 点体力，每天最多钓两次鱼。</p><button id="energy-close">明白了</button></div></section>
-    <section id="cottage-room" class="screen modal"><div class="card cottage-card"><h2>小屋</h2><div id="cottage-preview"><button id="cottage-wardrobe" aria-label="打开衣柜换装"><img id="cottage-wardrobe-img" alt="木衣柜"></button><span></span></div><p>点衣柜换装，也可以换一张地毯。</p><div id="cottage-styles" class="activity-options"><button data-style="bamboo">竹垫</button><button data-style="jute">编织毯</button><button data-style="plum">梅花毯</button></div><button id="cottage-close">回农场</button></div></section>
+    <section id="energy-guide" class="screen modal"><div class="card activity-card"><h2>清晨体力</h2><p id="energy-info"></p><b id="energy-jobs"></b><p>教学领取的三格播种免体力。往后，播种、收一畦菜、采茶、收蛋或收一次鱼各用 1 点。逐格点种按格算，整畦播种按次算。走路、逛早市、装修和营业不用体力。</p><p>体力和钓鱼次数每天早上重置。咪咪有自己的 4 点体力，每天最多钓两次鱼。</p><button id="energy-close">明白了</button></div></section>
+    <section id="cottage-room" class="screen modal"><div class="card cottage-card"><h2>小屋</h2><div id="cottage-preview"><button id="cottage-wardrobe" aria-label="打开衣柜换装"><img id="cottage-wardrobe-img" alt="木衣柜"></button><span></span></div><p id="cottage-step"></p><div id="cottage-styles" class="activity-options"><button data-style="bamboo">竹垫</button><button data-style="jute">编织毯</button><button data-style="plum">梅花毯</button></div><button id="cottage-close">回农场</button></div></section>
     <section id="dance-steps" class="screen modal"><div class="card activity-card"><h2>帅老头揽客</h2><p id="dance-instruction"></p><div id="dance-options" class="activity-options"></div><button id="dance-close">稍后再跳</button></div></section>
     <section id="travel-album" class="screen modal" aria-label="旅行相簿">
       <div class="card travel-book">
         <header class="album-bar">
           <h2>旅行相簿</h2>
-          <select id="album-clock" aria-label="收件日期显示方式"><option value="game">店里日历</option><option value="real">现实收件日</option></select>
           <button type="button" id="album-close">合上</button>
         </header>
         <p id="album-empty" hidden>相簿还空着。去邮筒收呆猫寄来的旅途照片。</p>
@@ -776,9 +798,9 @@
 
     <section id="mail" class="screen modal">
       <div class="card" style="width:1000px">
-        <h2>呆猫来信啦</h2>
-        <div id="mail-body"></div><div id="mail-reply" hidden></div>
-        <button class="primary" id="mail-ok">收下</button>
+        <header class="album-bar"><h2 id="mail-heading">呆猫来信啦</h2><button id="letter-close" hidden>合上</button></header>
+        <div id="letter-spread"><div id="mail-body"></div><div id="mail-reply" hidden></div></div>
+        <footer class="album-bar"><div id="letter-nav" class="album-pages" hidden><button id="letter-prev" aria-label="上一封">‹</button><span id="letter-pages"></span><button id="letter-next" aria-label="下一封">›</button></div><button class="primary" id="mail-ok">收下</button></footer>
       </div>
     </section>
 
