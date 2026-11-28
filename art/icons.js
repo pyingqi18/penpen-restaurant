@@ -25,6 +25,16 @@ function iconSVG(key) {
     case 'heart': g.push(`<path d="M 20 34 C 4 24 4 10 12 8 C 16 7 19 10 20 13 C 21 10 24 7 28 8 C 36 10 36 24 20 34 Z" fill="#ef6f7a" filter="url(#${id}wash)"/><ellipse cx="13" cy="15" rx="3" ry="2" fill="#fff" opacity="0.6"/>`); break;
     case 'cross': g.push(W_(ellD(20, 20, 14, 14), '#e0645a') + `<path d="M 14 14 l 12 12 M 26 14 l -12 12" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>`); break;
     case 'meh': g.push(W_(ellD(20, 20, 14, 14), '#e3b36a') + `<path d="M 13 26 q 7 -5 14 0" stroke="${INK}" stroke-width="2" fill="none"/><circle cx="15" cy="16" r="1.8" fill="${INK}"/><circle cx="25" cy="16" r="1.8" fill="${INK}"/>`); break;
+    case 'letter': g.push(W_(rectD(5, 9, 30, 22, 3), '#ead4a8') + box(5, 9, 30, 22, 1.5, 0.8) + line(quadPts(P(6, 10), P(20, 28), P(34, 10)), 1.5, 0.9) + W_(ellD(20, 21, 3.5, 3), '#b95d4f')); break;
+    case 'plant': g.push(W_(ellD(20, 33, 15, 4), '#c19d75') + line(quadPts(P(20, 33), P(23, 22), P(19, 13)), 2.1, 0.9) + W_('M 20 21 Q 7 22 6 9 Q 18 9 20 21 Z', '#81945b') + W_('M 20 17 Q 22 7 34 7 Q 33 18 20 17 Z', '#a6ae75')); break;
+    case 'basket': g.push(line(quadPts(P(10, 21), P(19, 1), P(30, 21)), 2.3, 0.83) + W_('M 4 18 Q 20 14 36 18 L 31 33 Q 20 38 9 33 Z', '#cb9d65') + line(quadPts(P(6, 19), P(20, 24), P(34, 19)), 1.9, 0.83) + [12, 17, 23, 28].map(x => line([P(x, 22), P(x + 1, 32)], 0.8, 0.65)).join('')); break;
+    case 'dance-wave': g.push(W_('M 12 33 Q 7 28 7 20 Q 8 16 12 18 L 15 22 L 16 9 Q 16 5 19 7 L 21 18 L 24 8 Q 26 5 28 9 L 26 19 L 31 13 Q 35 13 33 17 Q 30 34 22 34 Z', '#d5a071') + line(quadPts(P(8, 11), P(7, 6), P(11, 4)), 1.5, .85) + line(quadPts(P(33, 28), P(37, 26), P(37, 21)), 1.5, .85)); break;
+    case 'dance-beat': g.push(W_('M 7 15 Q 20 11 33 15 L 31 32 Q 20 36 9 32 Z', '#a8614e') + W_(ellD(20, 15, 13, 5), '#ecd1a5') + line([P(9, 3), P(22, 13)], 2, .86) + line([P(32, 3), P(24, 12)], 2, .86)); break;
+    case 'dance-turn': g.push(line(sample([segC(P(31, 11), P(2, 2), P(1, 36), P(25, 32)), segQ(P(25, 32), P(34, 31), P(35, 23))], 18), 3.2, .87) + W_('M 28 2 L 35 14 L 21 14 Z', '#a86249')); break;
+    case 'phone': g.push(W_(rectD(10, 4, 20, 32, 4), '#a27054') + W_(rectD(12, 8, 16, 22, 2), '#f5e8c9') + box(10, 4, 20, 32, 1.8, .86) + W_(ellD(20, 33, 2, 1.7), '#e7c6a1')); break;
+    case 'tick': g.push(line([P(8, 20), P(16, 29), P(33, 10)], 3.2, .94)); break;
+    case 'star': g.push(W_('M 20 3 L 25 14 L 37 15 L 28 23 L 31 36 L 20 30 L 9 36 L 12 23 L 3 15 L 15 14 Z', '#d7a34e')); break;
+    case 'note': g.push(line([P(20, 28), P(20, 9), P(31, 6)], 2.8, .9) + W_(ellD(15, 29, 6, 4), '#b87051')); break;
     case 'ask': g.push(W_(ellD(20, 20, 14, 14), '#d9cfc6') + `<text x="20" y="27" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">?</text>`); break;
     default: g.push(W_(ellD(20, 20, 12, 12), '#d9cfc6'));
   }

@@ -119,7 +119,7 @@
   .orow .tops { display: flex; gap: 6px; }
   .tp { font-size: 19px; padding: 6px 12px; border-radius: 14px; min-height: 48px; background: #fbf6ec; border: 3px solid #e0d3c2; color: #9c8673; text-decoration: line-through; }
   .tp.on { background: #e4f1da; border-color: #8fb57c; color: #2f5a28; text-decoration: none; }
-  .tp.on::before { content: '✓ '; } .tp:not(.on)::before { content: '✕ '; }
+
   .orow.oma { grid-template-columns: 56px 1fr; }
   .orow.oma .pref { grid-column: 2; font-size: 17px; color: #6e5a4b; }
   .orow.oma .menu { grid-column: 1 / -1; margin: 4px 0 2px !important; }
@@ -216,8 +216,8 @@
   #order .dishline { font-size: 26px; margin: 10px 0 4px; }
   #order .tags { font-size: 21px; display: flex; flex-direction: column; gap: 6px; margin: 6px 0 10px; }
   .chip { display: inline-block; padding: 3px 12px; border-radius: 12px; margin-right: 6px; font-weight: 700; }
-  .chip.want { background: #dff0d2; color: #2f6b2a; } .chip.want::before { content: '♥ '; }
-  .chip.hate { background: #fbdcd8; color: #a8322a; } .chip.hate::before { content: '✕ '; }
+  .chip.want { background: #dff0d2; color: #2f6b2a; }
+  .chip.hate { background: #fbdcd8; color: #a8322a; }
   .none { color: #9c8673; }
   #order .menu { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 4px 0 12px; }
   .dcard { background: #f3ece2; border: 3px solid #e0d3c2; border-radius: 16px; padding: 6px 4px 8px; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 44px; }
@@ -238,9 +238,9 @@
   .srow .jobs { display: flex; gap: 8px; flex-wrap: wrap; } .srow .pill i { font-style: normal; background: #b04a3c; color: #fff; border-radius: 50%; padding: 0 6px; margin-right: 4px; font-size: 14px; }
   #order .ings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .ing { background: #f3ece2; border: 3px solid #e0d3c2; border-radius: 16px; font-size: 22px; padding: 10px 6px; min-height: 58px; }
-  .ing::before { content: '☐ '; }
+  .ing::before{content:'';display:inline-block;width:.72em;height:.72em;margin-right:.33em;border:1.5px solid #896c55;border-radius:2px;vertical-align:-.02em}
   .ing.on { background: #fff1c9; border-color: #e3a43a; font-weight: 700; }
-  .ing.on::before { content: '☑ '; }
+  .ing.on::before{background:#729065;border-color:#557551;box-shadow:inset 0 0 0 2px #fcf8ea}
   #order .hint { font-size: 16px; color: #8a6a50; margin: 8px 0 4px; }
   #order .go { width: 100%; }
 
@@ -275,7 +275,8 @@
   #toast { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); background: #2c2420e6; color: #fff; font-size: 22px; padding: 10px 22px; border-radius: 16px; opacity: 0; transition: opacity 0.2s; pointer-events: none; }
   #toast.show { opacity: 1; }
   #rotate { position: fixed; inset: 0; background: #f3ead9; display: none; flex-direction: column; align-items: center; justify-content: center; font-size: 26px; z-index: 10; text-align: center; padding: 30px; }
-  #rotate .phone { font-size: 80px; animation: rot 1.6s ease-in-out infinite; }
+  #rotate .phone .ui-icon{width:83px;height:83px}
+  #rotate .phone { animation: rot 1.6s ease-in-out infinite; }
   @keyframes rot { 0%, 30% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
 
   /* 随缘客：字放大，口味一行，菜一行一道 */
@@ -495,6 +496,8 @@
   .garden-actual-taste{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 0 8px;color:#715c49;font:600 16px system-ui,sans-serif}.garden-actual-taste .tg.meh,.garden-request .tg.meh{color:#844a24;background:#f1dfc6}
   .garden-request b{padding:5px 10px;border-radius:7px}.garden-request .request-meal,.garden-request .request-drink{display:inline-flex;align-items:center;gap:6px}.garden-request img{display:block;object-fit:contain;width:29px;height:24px}.garden-request .request-drink img{width:21px;height:23px}.request-meal{color:#70442c;background:#f0debf}.request-no{color:#8a332d;background:#f7ddd2}.request-add{color:#36563b;background:#e2ead4}.request-drink{color:#2f5872;background:#dfebf0}
   .garden-tops>div{display:flex;align-items:center;gap:5px}.garden-actions{justify-content:space-between}#order.garden-order .go{margin:0}
+  .ui-icon{display:inline-block;width:1.18em;height:1.18em;object-fit:contain;vertical-align:middle}.activity-options .ui-icon{width:1.5em;height:1.5em;margin-right:3px}.ph .ui-icon{width:32px;height:32px}.stars .ui-icon{width:1.25em;height:1.25em}.stars .dim .ui-icon{filter:grayscale(1);opacity:.5}.stars .star-text{font-size:.58em;margin-left:5px}#b-letters .ui-icon{width:23px;height:23px}
+  #order .oclose::before,#order .oclose::after{content:'';position:absolute;top:50%;left:50%;width:41%;height:2px;border-radius:2px;background:currentColor;transform:translate(-50%,-50%) rotate(45deg)}#order .oclose::after{transform:translate(-50%,-50%) rotate(-45deg)}
   .activity-card{width:min(680px,90%)}.activity-options{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}.activity-options button{font-size:23px;border:1px solid #c9ab8b;padding:9px 16px;border-radius:9px;background:#fff6e5;color:#634631}.activity-options button[aria-pressed=true]{background:#dce5c9;border-color:#9aaf81}
 
 
@@ -512,7 +515,7 @@
   .letter-book-mode #letter-spread{display:grid;grid-template-columns:1fr 1fr;margin:8px 0;background:radial-gradient(ellipse at 29% 38%,#fff7e6 6%,#f3e2c1 71%,#dac09b 100%);border-radius:12px;box-shadow:inset 0 0 14px #82623d50,0 3px 2px #745a3d6b;min-height:305px}
   #mail.letter-book-mode #mail-body{display:block;box-shadow:inset -20px 0 25px -30px #553615b9}.letter-book-mode #mail-body,.letter-book-mode #mail-reply{padding:14px 22px;min-width:0;text-align:left}.letter-book-mode #mail-reply{box-shadow:inset 22px 0 26px -30px #553615cc}
   .letter-book-mode #mail-body.empty-letter{grid-column:1/-1;align-content:center;text-align:center}.letter-book-mode .letter-date{color:#795641;font:19px 'Penpen Album Ink',KaiTi,serif;margin:3px 0 7px}.letter-book-mode .album-print{display:block;height:166px;margin:7px 6px 12px;padding:6px 6px 17px;transform:rotate(-1.4deg)}.letter-book-mode #mail-reply .album-print{transform:rotate(1.4deg)}.letter-book-mode .album-letter{font-size:23px;line-height:1.18}.letter-book-mode .album-letter p{margin:5px 0 8px}
-  .letter-stamp{font:18px 'Penpen Album Ink',KaiTi,serif;border:2px double #a55f52;color:#9c5c4d;float:right;transform:rotate(7deg);border-radius:3px;padding:2px 7px}.reply-stamp{color:#797a51;border-color:#797a51}.reply-blank{height:149px;padding:30px 15px;background:repeating-linear-gradient(0deg,transparent 0 22px,#c4aa846a 23px,transparent 24px);font:22px 'Penpen Album Ink',KaiTi,serif;color:#80694e}.letter-gifts{font:16px system-ui,sans-serif;color:#80523a}.letter-gifts p{margin:4px 0}.reply-choices{display:flex;flex-wrap:wrap;gap:5px 10px;font:16px system-ui,sans-serif}.reply-choices select,.letter-action{font:17px 'Penpen Album Ink',KaiTi,serif;background:#fff5df;color:#664a35;border:1px solid #b4926b;border-radius:5px;padding:3px 5px}.letter-action{min-height:31px;padding:4px 12px;margin-top:6px}.letter-book-mode #mail-ok{margin-left:auto}
+  .letter-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:36px;padding:0 2px 11px}.letter-stamp{flex:none;font:18px 'Penpen Album Ink',KaiTi,serif;border:2px double #a55f52;color:#9c5c4d;transform:rotate(5deg);border-radius:3px;padding:2px 7px;white-space:nowrap}.reply-stamp{color:#797a51;border-color:#797a51}.reply-blank{height:149px;padding:30px 15px;background:repeating-linear-gradient(0deg,transparent 0 22px,#c4aa846a 23px,transparent 24px);font:22px 'Penpen Album Ink',KaiTi,serif;color:#80694e}.letter-gifts{font:16px system-ui,sans-serif;color:#80523a}.letter-gifts p{margin:4px 0}.reply-choices{display:flex;flex-wrap:wrap;gap:5px 10px;font:16px system-ui,sans-serif}.reply-choices select,.letter-action{font:17px 'Penpen Album Ink',KaiTi,serif;background:#fff5df;color:#664a35;border:1px solid #b4926b;border-radius:5px;padding:3px 5px}.letter-action{min-height:31px;padding:4px 12px;margin-top:6px}.letter-book-mode #mail-ok{margin-left:auto}
   .reply-paper{display:flex;gap:12px;background:#f7eddb;padding:9px;margin:9px 0;align-items:center}.reply-paper img{width:145px;max-height:95px;object-fit:contain;border:5px solid #fffbed;box-shadow:1px 2px 3px #78574466}.reply-paper label{display:block;font-size:17px}.reply-paper select,.reply-paper button{font-size:16px;margin:2px}
   #hud-screen.suzhou #b-letters{min-width:46px;font-size:24px;color:#77513b}#hud-screen.suzhou #b-letters[hidden]{display:none}
 
@@ -644,7 +647,7 @@
         </div>
         <button class="hb day-only" id="b-dex">笔记</button>
         <button class="hb day-only primary" id="b-open">开店营业</button>
-        <button class="hb" id="b-letters" aria-label="书信与收藏" title="书信与收藏" hidden>✉</button><button class="hb" id="b-pause" aria-label="暂停">暂停</button>
+        <button class="hb" id="b-letters" aria-label="书信与收藏" title="书信与收藏" hidden></button><button class="hb" id="b-pause" aria-label="暂停">暂停</button>
       </div>
 
       <aside id="guide-step" hidden aria-live="polite"><b></b><span></span></aside><section id="yard-task" class="day-only" hidden>
@@ -861,7 +864,7 @@
     <div id="toast" role="status"></div>
   </div>
 </div>
-<div id="rotate"><div class="phone">📱</div><p>请把手机横过来玩～</p></div>
+<div id="rotate"><div class="phone" aria-hidden="true"></div><p>请把手机横过来玩～</p></div>
 <script>
 /*CATS_JS*/
 </script>
