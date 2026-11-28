@@ -546,6 +546,33 @@
   #creator .paint-options button:disabled{opacity:.72;background:#eee6d8;color:#674e3d}
   #creator .paint-options img{width:42px;height:54px;object-fit:contain}#creator .paint-options small{font-size:13px}
   #creator.painted-creator .go{min-height:46px;font-size:22px;margin-top:7px}
+
+  #note-scrim,#note-callout{display:none}
+  #hud-screen.note-gated #note-scrim{display:block;position:absolute;inset:0;background:#20152270;pointer-events:auto;z-index:19}
+  #hud-screen.note-gated .hud.r{z-index:20}#hud-screen.note-gated #coach{z-index:21}
+  #hud-screen.note-gated .hud.r button:not(#b-dex2){pointer-events:none;opacity:.65}
+  #hud-screen.note-gated #b-dex2{position:relative;background:#ffe7b3;color:#442e23;animation:note-flash 1.4s ease-in-out infinite}
+  #hud-screen.note-gated #note-callout{display:block;position:absolute;right:22px;top:56px;background:#fff1ce;color:#5b3b2f;font:700 20px system-ui,sans-serif;padding:9px 13px;border:1px solid #cfa36e;border-radius:10px;white-space:nowrap}
+  #b-dex2.newdot::after,#b-dex.newdot::after{animation:note-new 1.7s ease-in-out infinite}
+  @keyframes note-new{50%{box-shadow:0 0 0 4px #ffc66d78}}
+  @keyframes note-flash{0%,100%{box-shadow:0 0 0 2px #ffdc8b,0 0 8px #ffcb67}50%{box-shadow:0 0 0 7px #ffc3579a,0 0 21px #ffc357}}
+  @media(prefers-reduced-motion:reduce){#b-dex.newdot::after,#b-dex2.newdot::after{animation:none}#hud-screen.note-gated #b-dex2{animation:none;box-shadow:0 0 0 4px #ffcc79}}
+  #dex-lesson{background:#f9e6b9;border:1px solid #c6a475;padding:8px 12px;margin:6px 0;color:#553526;border-radius:8px;font:600 18px system-ui,sans-serif}
+  #dex-lesson p{margin:3px 0;color:#634423}#dex-lesson span{font-size:16px}
+  #dex:has(#dex-lesson:not([hidden])) .tabs{display:none}
+  #dex:has(#dex-lesson:not([hidden]))>.card{max-width:760px;padding:17px 22px}
+  #dex:has(#dex-lesson:not([hidden])) #dex-list{display:block;max-height:255px}
+  #dex:has(#dex-lesson:not([hidden])) #dex-list .dx:not(.fresh){display:none}
+  #dex:has(#dex-lesson:not([hidden])) #dex-list .fresh{padding:10px 15px;font:500 20px system-ui,sans-serif}
+  #dex:has(#dex-lesson:not([hidden])) #dex-list .fresh>img{width:76px;height:76px;object-fit:contain}
+  #dex:has(#dex-lesson:not([hidden])) #dex-lesson b{font-size:24px}
+  #dex:has(#dex-lesson:not([hidden])) #dex-lesson span{font-size:18px}
+  #dex #dex-list .fresh{outline:3px solid #b66a44;outline-offset:-3px;background:#fff1d1}
+  .garden-tops .topping-caption{font-size:16px;color:#6d543c}
+  #order.garden-order .topping-toggle{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;text-decoration:none;color:#614b3d}
+  #order.garden-order .topping-toggle::before{content:none}
+  #order.garden-order .topping-toggle small{font:600 15px system-ui,sans-serif;color:#784731}
+  #order.garden-order .topping-toggle[aria-pressed=true]{background:#f7ddd2;border-color:#b86a58;color:#7c362f}
 </style>
 </head>
 <body>
@@ -572,7 +599,7 @@
     <section id="creator" class="screen"></section>
 
     <section id="hud-screen" class="screen">
-      <div class="hud l">
+      <div id="note-scrim" aria-hidden="true"></div><div class="hud l">
         <div class="chipbox" id="h-day"></div>
         <div class="chipbox shop-only" id="h-coin"></div>
         <div class="chipbox shop-only" id="h-rep"></div>
@@ -582,7 +609,7 @@
       </div>
       <div class="hud r">
         <div id="h-timebox" class="shop-only" title="今天剩余营业时间"><div id="h-time"></div></div>
-        <button class="hb shop-only" id="b-dex2">笔记</button>
+        <button class="hb shop-only" id="b-dex2">笔记</button><div id="note-callout" role="status">发现新习惯了，点笔记看看</div>
         <button class="hb shop-only" id="b-dance">帅老头跳舞</button>
         <button class="hb day-only" id="b-help">玩法</button><button class="hb day-only" id="b-mimi" hidden>咪咪</button>
         <button class="hb day-only" id="b-yard-more" aria-expanded="false">备料</button>
@@ -715,7 +742,7 @@
     </section>
     <section id="dex" class="screen modal">
       <div class="card" style="width:1100px;max-height:680px">
-        <h2>盆盆的笔记</h2>
+        <h2>盆盆的笔记</h2><div id="dex-lesson" hidden></div>
         <div class="tabs"><button data-tab="cust">客人</button><button data-tab="dish">菜谱</button><button data-tab="fish">水产图鉴</button><button data-tab="card">明信片</button><button class="suzhou-tab" data-tab="album">旅行相簿</button><button class="suzhou-tab" data-tab="art">艺术品仓库</button><button class="suzhou-tab" data-tab="records">唱片柜</button></div>
         <div id="dex-list"></div>
         <button class="primary" id="dex-ok">关上</button>
