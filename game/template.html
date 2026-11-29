@@ -493,6 +493,7 @@
   #order.garden-order .dcard{min-width:154px;width:auto;display:grid;grid-template-columns:43px 1fr;column-gap:6px;text-align:left}
   #order.garden-order .dcard .di{width:39px;height:38px;object-fit:contain;grid-row:span 2}
   .order-tabs,.garden-request,.garden-tops,.garden-cups,.garden-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:8px 0}
+  .order-taste-group{display:flex;align-items:center;gap:5px;padding:3px 7px;border:2px solid #80975e;border-radius:13px;color:#455936}.order-taste-group.bad{border-color:#aa5a4e;color:#8a3e36}.order-taste-group.meh{border-color:#ba9468;color:#835535}.order-taste-group small{font-size:15px;white-space:nowrap}.omakase-lesson{margin:0;flex:none;border-left:3px solid #a38155;background:#f0e3c7;padding:5px 8px;color:#66503a;font:600 16px/1.3 system-ui,sans-serif}
   .garden-actual-taste{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 0 8px;color:#715c49;font:600 16px system-ui,sans-serif}.garden-actual-taste .tg.meh,.garden-request .tg.meh{color:#844a24;background:#f1dfc6}
   .garden-request b{padding:5px 10px;border-radius:7px}.garden-request .request-meal,.garden-request .request-drink{display:inline-flex;align-items:center;gap:6px}.garden-request img{display:block;object-fit:contain;width:29px;height:24px}.garden-request .request-drink img{width:21px;height:23px}.request-meal{color:#70442c;background:#f0debf}.request-no{color:#8a332d;background:#f7ddd2}.request-add{color:#36563b;background:#e2ead4}.request-drink{color:#2f5872;background:#dfebf0}
   .garden-tops>div{display:flex;align-items:center;gap:5px}.garden-actions{justify-content:space-between}#order.garden-order .go{margin:0}
@@ -505,7 +506,8 @@
 
   #title.garden-title.show{grid-template-columns:minmax(300px,.85fr) minmax(540px,1fr);align-content:center;background:linear-gradient(90deg,#4c3f32c9 0%,#5e563e81 32%,#fff0 68%),url("assets/suzhou/yard_spring.jpg") center / cover no-repeat;padding:36px 64px;gap:38px}
   #title.garden-title .logo{position:relative;z-index:1;text-align:center;align-self:center;justify-self:center;max-height:100%;padding:14px 30px;border-radius:48% 51% 13px 13px;color:#fbefd1;background:#50443165}
-  #title.garden-title .logo h1{font-family:"Penpen Album Ink","Kaiti SC",KaiTi,serif;font-size:76px;line-height:1.05;text-shadow:0 2px 3px #4b372d}
+  @font-face{font-family:"Penpen Title Ink";src:url("assets/suzhou/title-brush-g078.woff2") format("woff2");font-display:swap}
+  #title.garden-title .logo h1{font-family:"Penpen Title Ink","Kaiti SC",KaiTi,serif;font-size:76px;line-height:1.05;text-shadow:0 2px 3px #4b372d}
   #title.garden-title .logo p{color:#fff5d5}#title.garden-title .logo img{order:0;width:148px;height:155px;object-fit:contain;margin:0 auto;display:block;}
   .title-actions{display:none}#title.garden-title .title-actions{display:grid;justify-items:stretch;gap:7px;max-width:242px;margin:10px auto;position:relative;z-index:2}
   .title-actions button{background:#fbebd3;color:#5d3829;border:1px solid #be9873;border-radius:22px;font-size:25px;padding:6px 19px}
@@ -515,7 +517,7 @@
   .letter-book-mode #letter-spread{display:grid;grid-template-columns:1fr 1fr;margin:8px 0;background:radial-gradient(ellipse at 29% 38%,#fff7e6 6%,#f3e2c1 71%,#dac09b 100%);border-radius:12px;box-shadow:inset 0 0 14px #82623d50,0 3px 2px #745a3d6b;min-height:305px}
   #mail.letter-book-mode #mail-body{display:block;box-shadow:inset -20px 0 25px -30px #553615b9}.letter-book-mode #mail-body,.letter-book-mode #mail-reply{padding:14px 22px;min-width:0;text-align:left}.letter-book-mode #mail-reply{box-shadow:inset 22px 0 26px -30px #553615cc}
   .letter-book-mode #mail-body.empty-letter{grid-column:1/-1;align-content:center;text-align:center}.letter-book-mode .letter-date{color:#795641;font:19px 'Penpen Album Ink',KaiTi,serif;margin:3px 0 7px}.letter-book-mode .album-print{display:block;height:166px;margin:7px 6px 12px;padding:6px 6px 17px;transform:rotate(-1.4deg)}.letter-book-mode #mail-reply .album-print{transform:rotate(1.4deg)}.letter-book-mode .album-letter{font-size:23px;line-height:1.18}.letter-book-mode .album-letter p{margin:5px 0 8px}
-  .letter-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:36px;padding:0 2px 11px}.letter-stamp{flex:none;font:18px 'Penpen Album Ink',KaiTi,serif;border:2px double #a55f52;color:#9c5c4d;transform:rotate(5deg);border-radius:3px;padding:2px 7px;white-space:nowrap}.reply-stamp{color:#797a51;border-color:#797a51}.reply-blank{height:149px;padding:30px 15px;background:repeating-linear-gradient(0deg,transparent 0 22px,#c4aa846a 23px,transparent 24px);font:22px 'Penpen Album Ink',KaiTi,serif;color:#80694e}.letter-gifts{font:16px system-ui,sans-serif;color:#80523a}.letter-gifts p{margin:4px 0}.reply-choices{display:flex;flex-wrap:wrap;gap:5px 10px;font:16px system-ui,sans-serif}.reply-choices select,.letter-action{font:17px 'Penpen Album Ink',KaiTi,serif;background:#fff5df;color:#664a35;border:1px solid #b4926b;border-radius:5px;padding:3px 5px}.letter-action{min-height:31px;padding:4px 12px;margin-top:6px}.letter-book-mode #mail-ok{margin-left:auto}
+  .letter-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:36px;padding:0 2px 11px}.letter-stamp{flex:none;font:18px 'Penpen Album Ink',KaiTi,serif;border:2px double #a55f52;color:#9c5c4d;transform:rotate(5deg);border-radius:3px;padding:2px 7px;white-space:nowrap}.letter-parcel{display:flex;gap:7px;align-items:center;margin:5px 0;background:#eedbbb;border:1px solid #c7ab80;border-radius:7px;padding:4px 8px;color:#71533c;font:600 16px system-ui,sans-serif}.letter-parcel img{width:42px;height:30px;object-fit:contain}.parcel-select{flex-basis:100%}.reply-stamp{color:#797a51;border-color:#797a51}.reply-blank{height:149px;padding:30px 15px;background:repeating-linear-gradient(0deg,transparent 0 22px,#c4aa846a 23px,transparent 24px);font:22px 'Penpen Album Ink',KaiTi,serif;color:#80694e}.letter-gifts{font:16px system-ui,sans-serif;color:#80523a}.letter-gifts p{margin:4px 0}.reply-choices{display:flex;flex-wrap:wrap;gap:5px 10px;font:16px system-ui,sans-serif}.reply-choices select,.letter-action{font:17px 'Penpen Album Ink',KaiTi,serif;background:#fff5df;color:#664a35;border:1px solid #b4926b;border-radius:5px;padding:3px 5px}.letter-action{min-height:31px;padding:4px 12px;margin-top:6px}.letter-book-mode #mail-ok{margin-left:auto}
   .reply-paper{display:flex;gap:12px;background:#f7eddb;padding:9px;margin:9px 0;align-items:center}.reply-paper img{width:145px;max-height:95px;object-fit:contain;border:5px solid #fffbed;box-shadow:1px 2px 3px #78574466}.reply-paper label{display:block;font-size:17px}.reply-paper select,.reply-paper button{font-size:16px;margin:2px}
   #hud-screen.suzhou #b-letters{min-width:46px;font-size:24px;color:#77513b}#hud-screen.suzhou #b-letters[hidden]{display:none}
 
@@ -538,6 +540,7 @@
   #order.garden-order .dcard .di{width:50px;height:42px}
   #order.garden-order .dcard .dn,#order.garden-order .garden-tops,#order.garden-order .garden-cups,#order.garden-order .garden-request{font:600 19px system-ui,sans-serif}
   #order.garden-order .dcard .tg{font-size:13px}
+  .garden-request .request-meal{padding:5px 13px 5px 8px;min-height:51px;gap:9px;border:1px solid #c99262;background:#f3e0b9;border-radius:9px}.garden-request .request-meal img{width:56px;height:43px}.request-meal small{display:block;font-size:13px;line-height:1;color:#866246;margin-bottom:4px}.request-meal strong{font-size:22px;color:#674332;line-height:1.15}#order.garden-order .dcard.requested-match:not(.on){border-color:#bd9665;background:#f7ead1}
   #order.garden-order button:is(.pill,.tp){font-family:system-ui,sans-serif !important;min-height:44px}
   #order.garden-order .garden-actions{position:static;flex:none;border-top:1px solid #d6bda7;margin:0;padding:6px 0 0;gap:7px;flex-wrap:nowrap}
   #order.garden-order .garden-actions .go{width:auto;min-width:165px;min-height:47px;padding:5px 16px;font:700 22px system-ui,sans-serif!important}
@@ -569,13 +572,14 @@
   @keyframes note-flash{0%,100%{box-shadow:0 0 0 2px #ffdc8b,0 0 8px #ffcb67}50%{box-shadow:0 0 0 7px #ffc3579a,0 0 21px #ffc357}}
   @media(prefers-reduced-motion:reduce){#b-dex.newdot,#b-dex2.newdot,#b-dex.newdot::after,#b-dex2.newdot::after{animation:none}#hud-screen.note-gated #b-dex2{animation:none;box-shadow:0 0 0 4px #ffcc79}}
   #dex-lesson{background:#f9e6b9;border:1px solid #c6a475;padding:8px 12px;margin:6px 0;color:#553526;border-radius:8px;font:600 18px system-ui,sans-serif}
+  #dex .fresh-tab{box-shadow:inset 0 -3px #b5734d}#dex-list .fresh-taste{outline:2px solid #ae734c;outline-offset:2px;margin:0 7px 2px 1px}#dex-list.rare-list{grid-template-columns:repeat(2,minmax(0,1fr))}#dex-list.rare-list .dx:has(.rare-portrait){display:grid;min-height:170px;grid-template-columns:105px minmax(0,1fr);column-gap:10px;align-content:start}#dex-list.rare-list .rare-portrait{grid-column:1;grid-row:1/span 9;width:103px;height:149px;object-fit:contain;align-self:start}#dex-list.rare-list .dx:has(.rare-portrait)>:not(.rare-portrait){grid-column:2}#dex-list.rare-list .kind{justify-self:start}#dex-list .rare-story{font:17px/1.45 system-ui,sans-serif;color:#74563e;margin:4px 0 6px}#dex-list .rare-story p{margin:2px 0;color:#6f6350}
   #dex-lesson p{margin:3px 0;color:#634423}#dex-lesson span{font-size:16px}
   #dex:has(#dex-lesson:not([hidden])) .tabs{display:none}
   #dex:has(#dex-lesson:not([hidden]))>.card{max-width:760px;padding:17px 22px}
   #dex:has(#dex-lesson:not([hidden])) #dex-list{display:block;max-height:255px}
   #dex:has(#dex-lesson:not([hidden])) #dex-list .dx:not(.fresh){display:none}
   #dex:has(#dex-lesson:not([hidden])) #dex-list .fresh{padding:10px 15px;font:500 20px system-ui,sans-serif}
-  #dex:has(#dex-lesson:not([hidden])) #dex-list .fresh>img{width:76px;height:76px;object-fit:contain}
+  #dex:has(#dex-lesson:not([hidden])) #dex-list .fresh>img:not(.rare-portrait){width:76px;height:76px;object-fit:contain}
   #dex:has(#dex-lesson:not([hidden])) #dex-lesson b{font-size:24px}
   #dex:has(#dex-lesson:not([hidden])) #dex-lesson span{font-size:18px}
   #dex #dex-list .fresh{outline:3px solid #b66a44;outline-offset:-3px;background:#fff1d1}
@@ -587,7 +591,9 @@
 
   #guide-step[hidden]{display:none}#guide-step{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:13px;max-width:94%;padding:8px 14px;background:#fff0d9ee;border:1px solid #bc906a;border-radius:11px;color:#533b2f;font:600 17px system-ui,sans-serif;white-space:nowrap;pointer-events:none;z-index:6}
   #guide-step b{font-size:20px;color:#944a38}
-  #coach.route-hand .tap-finger{width:40px;height:47px;animation:tap-down .96s ease-in-out infinite;transform:rotate(180deg)}
+  #coach.route-hand .ring,#coach.route-hand .paw,#coach.route-hand .cap{display:none!important}
+  #coach.route-hand .tap-finger{pointer-events:auto;cursor:pointer;width:40px;height:47px;animation:tap-down .96s ease-in-out infinite;transform:rotate(180deg)}
+  #coach.route-hand.dock-below .tap-finger{transform:none}
   @keyframes tap-down{0%,100%{translate:0 -8px}56%,72%{translate:0 5px}}
   #coach.farm-finger .ring,#coach.visual-only .ring{display:none}
   #coach.farm-finger .paw,#coach.form-target .paw{pointer-events:auto}
@@ -663,7 +669,7 @@
       </div>
       <div id="order" role="dialog" aria-label="点单"></div>
       <div id="teamenu" role="menu" aria-label="选饮品"></div>
-      <div id="coach"><div class="ring"></div><button type="button" class="paw" aria-label="取菜"><svg aria-hidden="true" viewBox="0 0 60 60"><g fill="#fbf6ec" stroke="#2c2420" stroke-width="3"><ellipse cx="30" cy="38" rx="15" ry="13"/><circle cx="14" cy="20" r="6"/><circle cx="25" cy="12" r="6"/><circle cx="37" cy="12" r="6"/><circle cx="47" cy="20" r="6"/></g><g fill="#f2a9b4"><ellipse cx="30" cy="39" rx="8" ry="6"/><circle cx="14" cy="20" r="2.6"/><circle cx="25" cy="12" r="2.6"/><circle cx="37" cy="12" r="2.6"/><circle cx="47" cy="20" r="2.6"/></g></svg></button><button type="button" class="cap"></button><svg class="tap-finger" aria-hidden="true" viewBox="0 0 48 54"><path d="M8 40c-3-5 1-9 5-6l5 4V11c0-7 9-7 9 0v14c4-3 7-2 9 2 4-1 7 2 7 6v8c0 8-5 12-13 12h-5c-7 0-12-7-17-13Z" fill="#fff3d3" stroke="#7c5032" stroke-width="3" stroke-linejoin="round"/><path d="M15 6l-4-4M31 6l4-4" fill="none" stroke="#a76236" stroke-width="3" stroke-linecap="round"/></svg></div>
+      <div id="coach"><div class="ring"></div><button type="button" class="paw" aria-label="取菜"><svg aria-hidden="true" viewBox="0 0 60 60"><g fill="#fbf6ec" stroke="#2c2420" stroke-width="3"><ellipse cx="30" cy="38" rx="15" ry="13"/><circle cx="14" cy="20" r="6"/><circle cx="25" cy="12" r="6"/><circle cx="37" cy="12" r="6"/><circle cx="47" cy="20" r="6"/></g><g fill="#f2a9b4"><ellipse cx="30" cy="39" rx="8" ry="6"/><circle cx="14" cy="20" r="2.6"/><circle cx="25" cy="12" r="2.6"/><circle cx="37" cy="12" r="2.6"/><circle cx="47" cy="20" r="2.6"/></g></svg></button><button type="button" class="cap"></button><svg class="tap-finger" role="button" tabindex="0" aria-label="按提示操作" viewBox="0 0 48 54"><rect width="48" height="54" fill="transparent"/><path d="M8 40c-3-5 1-9 5-6l5 4V11c0-7 9-7 9 0v14c4-3 7-2 9 2 4-1 7 2 7 6v8c0 8-5 12-13 12h-5c-7 0-12-7-17-13Z" fill="#fff3d3" stroke="#7c5032" stroke-width="3" stroke-linejoin="round"/><path d="M15 6l-4-4M31 6l4-4" fill="none" stroke="#a76236" stroke-width="3" stroke-linecap="round"/></svg></div>
     </section>
 
     <section id="pause" class="screen modal">
@@ -768,7 +774,7 @@
     <section id="dex" class="screen modal">
       <div class="card" style="width:1100px;max-height:680px">
         <h2>盆盆的笔记</h2><div id="dex-lesson" hidden></div>
-        <div class="tabs"><button data-tab="cust">客人</button><button data-tab="dish">菜谱</button><button data-tab="fish">水产图鉴</button><button data-tab="card">明信片</button><button class="suzhou-tab" data-tab="album">旅行相簿</button><button class="suzhou-tab" data-tab="art">艺术品仓库</button><button class="suzhou-tab" data-tab="records">唱片柜</button></div>
+        <div class="tabs"><button data-tab="cust">普通客</button><button data-tab="special">特殊客</button><button data-tab="dish">菜谱</button><button data-tab="fish">水产图鉴</button><button data-tab="card">明信片</button><button class="suzhou-tab" data-tab="album">旅行相簿</button><button class="suzhou-tab" data-tab="art">艺术品仓库</button><button class="suzhou-tab" data-tab="records">唱片柜</button></div>
         <div id="dex-list"></div>
         <button class="primary" id="dex-ok">关上</button>
       </div>
