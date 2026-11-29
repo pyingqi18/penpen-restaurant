@@ -8,7 +8,7 @@
   const PREVIEW_SEASON = SUZHOU_PREVIEW && new URLSearchParams(window.location.search).get('season');
   let gardenMode = false;
   let yardMode = false;
-  const SUZHOU_RELEASE = 'G097';
+  const SUZHOU_RELEASE = 'G098';
   const BASE_SHIFT_SECONDS = 250;
   const DAY_ONE_LIGHT_RATIO = 155 / 230;
   const cv = document.getElementById('game');
@@ -2166,7 +2166,7 @@
     const parties=[];
     if(G.tables.some(table=>table.size>=4))parties.push({type:'bunny',size:4});
     if(!save.did.chefGuide)parties.push({type:'panda',size:1});
-    return {parties,nextAt:G.t+2.5};
+    return {parties,nextAt:G.t+2.5,extraPlates:0};
   }
   function updateOpeningTraining(){
     const training=G.training;
@@ -2187,13 +2187,21 @@
     const party=training.parties[0];
     if(party){
       const plan=party.type==='bunny'?earlyFamilyPlan():anyCookable()?[{}]:null;
-      if(!plan||spawnCustomer({...party,plan})){
+      const guest=plan&&spawnCustomer({...party,plan});
+      if(guest&&party.type==='bunny')training.rabbitTable=guest;
+      if(guest&&party.type==='panda'&&training.rabbitTable&&training.rabbitTable.state!=='leaving'){
+        training.pandaTable=guest;
+        training.extraPlates=Math.max(0,5-startingPlates(G.tables));
+        G.plates.clean+=training.extraPlates;
+      }
+      if(!plan||guest){
         training.parties.shift();
         training.nextAt=G.t+5;
       }
       return;
     }
     if(!canSettleShift())return;
+    G.plates.clean-=training.extraPlates;
     G.training=null;G.spawnT=3;did('openingTraining');persist();
     toast('开张练习完成，正式营业。',2200);
   }
@@ -3010,7 +3018,15 @@
       const preserveDrink = m.dst === 'served' || m.dst === 'make';
       const reserve=c.critic?drafts.reduce((sum,item,i)=>sum+(i===focus?0:priceOfDraft(item)),0):0;
       const eligible=key=>available(DISH[key].ing,focus)>0;
-      const choices=menuNow();
+      const choices=menuNow(),inStock=choices.filter(eligible);
+      const mealBudget=budget-reserve-(DRINKS[draft.drink]?.price||0);
+      const canOrder=inStock.some(key=>DISH[key].price<=budget-reserve);
+      const requestedMissing=m.requested&&(!choices.includes(m.requested)||!eligible(m.requested));
+      const issue=!inStock.length?'这位客人能点的菜已经售罄。':!inStock.some(key=>DISH[key].price<=mealBudget)||d&&d.price>mealBudget
+        ?'这份点单超过了客人的预算。':requestedMissing&&!d?DISH[m.requested].n+'今天供应不了。':'';
+      const firstIssue=Boolean(issue&&!save.did.orderUnavailable);
+      if(firstIssue)form.sawUnavailable=true;
+      const issueGuide=firstIssue?(canOrder?'可以换有库存、又合预算的菜，或者改回免费茶水。实在接不了，再点「无法接单」。':'这桌接不了时，点「无法接单」，先确认再婉拒。'):'';
       const cupChoices=[...new Set([null,...drinkList().filter(k=>k!=='water'),...(m.wishDrink?[m.wishDrink]:[])])];
       const mark=dexOf(c.type.id);
       const activeTags=d?gardenTags(draft.dish,draft.tops):[];
@@ -3024,18 +3040,18 @@
       const noteButton=special?`<button class="pill chef-note" data-note="1" ${tutorial&&step()!==0?'disabled':''}>口味笔记</button>`:'';
       panel.style.setProperty('--n',1);
       panel.style.scale='';panel.classList.add('garden-order','show');
-      panel.innerHTML = `<button class="oclose" aria-label="稍后点单"></button><div class="ohead"><b>${tableNumber(c.table.id)} 号桌 · ${c.followup ? '续单' : c.recovery ? '补单' : special ? '主厨推荐' : '点单'}</b><span>${c.type.id==='panda'?'<em class="guest-seal">国宝</em> ':''}${c.type.n}${special?' · 此客最多 ¥'+budget:''}</span>${noteButton}</div>
+      panel.innerHTML = `<button class="oclose" aria-label="稍后点单"></button><div class="ohead"><b>${tableNumber(c.table.id)} 号桌 · ${c.followup ? '续单' : c.recovery ? '补单' : special ? '主厨推荐' : '点单'}</b><span>${c.type.id==='panda'?'<em class="guest-seal">国宝</em> ':''}${c.type.n}${' · 此客最多 ¥'+budget}</span>${noteButton}</div>
         <div class="order-tabs">${pend.map((item)=>`<button data-person="${item[1]}" data-ready="${ready(item)}" class="pill ${item[1]===focus?'on':''}">第 ${item[1]+1} 位${ready(item)?drawnIcon('tick','已选'):''}</button>`).join('')}</div>
         <div class="garden-request"><div class="request-meal">${requestImage?`<img src="${requestImage}" alt="">`:''}<span><small>${special&&!m.requested?'口味线索':'客人想吃'}</small><strong>${request}</strong></span></div>${m.req?`<b class="request-${m.req.t}">${m.req.t==='no'?'不放':'加'}${m.req.top}</b>${requestToppingIcon(m.req)}`:''}
         <b class="request-drink">${m.wishDrink?`<img src="${gardenCupArt(m.wishDrink).src}" alt="">${DRINKS[m.wishDrink].n}`:`<img src="${gardenCupArt('water').src}" alt="">${c.watered?'已上茶水':'免费茶水'}`}</b>${badges}</div>
-        <div class="garden-order-body"><div class="dlist">${choices.map(key=>`<button class="dcard ${draft.dish===key?'on':''}" data-dish="${key}" ${eligible(key)&&(!tutorial||step()>=1)?'':'disabled'}><img class="di" alt="" src="${dishURL(key)}"><span class="dn ${available(DISH[key].ing,focus)<=0?'sold':''}">${DISH[key].n} · ¥${DISH[key].price}${DISH[key].price+(DRINKS[draft.drink]?.price||0)+reserve>budget?' <small>超预算</small>':''}</span><span class="dt">${DISH[key].tags.map(t=>tagTiny(t,special?shownTaste(t):'')).join('')}</span></button>`).join('')||'<span>今天没准备这类菜。</span>'}</div>
+        <div class="garden-order-body"><div class="dlist">${choices.map(key=>`<button class="dcard ${draft.dish===key?'on':''}" data-dish="${key}" ${eligible(key)&&(!tutorial||step()>=1)?'':'disabled'}><img class="di" alt="" src="${dishURL(key)}"><span class="dn"><span ${eligible(key)?'':'class="sold"'}>${DISH[key].n} · ¥${DISH[key].price}</span>${!eligible(key)?' <small>已售罄</small>':DISH[key].price>mealBudget?' <small>超预算</small>':''}</span><span class="dt">${DISH[key].tags.map(t=>tagTiny(t,special?shownTaste(t):'')).join('')}</span></button>`).join('')||'<span>今天没准备这类菜。</span>'}</div>
         ${d?.tops.length?`<div class="garden-tops"><span class="topping-caption">默认全放</span>${d.tops.map(([top])=>{
           const included=draft.tops[top];
           return `<button type="button" class="tp topping-toggle ${included?'on':''}" aria-pressed="${!!included}" ${tutorial&&step()!==2?'disabled':''} data-top="${top}" data-add="${included?0:1}">${top}<small>${included?'去掉':'加回'}</small></button>`;
         }).join('')}</div>`:''}
         ${d?.tops.length?`<div class="garden-actual-taste"><span>这份口味</span>${activeTags.map(tag=>tagTiny(tag,special?shownTaste(tag):'')).join('')}</div>`:''}
         ${cupChoices.length>1||preserveDrink?`<div class="garden-cups">${preserveDrink?'<span>饮品已交给茶水台</span>':cupChoices.map(key=>`<button class="pill ${draft.drink===key?'on':''}" data-cup="${key||'none'}" ${tutorial&&step()<3||key&&(DRINKS[key].leaf&&stockOf('tealeaf')<=teaCount)?'disabled':''}>${key?DRINKS[key].n+(key==='water'?' · 免费':' · ¥'+DRINKS[key].price):'只喝茶水'}</button>`).join('')}</div>`:''}
-        </div>${lesson?`<p class="omakase-lesson">${lesson}</p>`:c.recovery&&m.requested&&!stockOf(DISH[m.requested].ing)?`<p class="omakase-lesson">缺 ${ING[DISH[m.requested].ing].n}，这份还没补好。</p>`:''}<div class="garden-actions">${c.recovery&&m.requested&&stockOf(DISH[m.requested].ing)>0||tutorial&&step()===0?'':`<button class="pill order-abandon">${c.followup?'结束加单':'无法接单'}</button>`}${tutorial&&step()===2?`<button class="go confirm-toppings">确认配料</button>`:`<button class="go" ${pend.every(ready)&&(!tutorial||step()===3)?'':'disabled'}>送出本桌点单</button>`}</div>`;
+        </div>${issue?`<p class="omakase-lesson order-issue" role="status">${issue}${issueGuide}</p>`:lesson?`<p class="omakase-lesson">${lesson}</p>`:c.recovery&&m.requested&&!stockOf(DISH[m.requested].ing)?`<p class="omakase-lesson">缺 ${ING[DISH[m.requested].ing].n}，这份还没补好。</p>`:''}<div class="garden-actions">${c.recovery&&m.requested&&stockOf(DISH[m.requested].ing)>0||tutorial&&step()===0?'':`<button class="pill order-abandon" ${firstIssue&&!canOrder&&!reserve?'data-decline-cue':''}>${c.followup?'结束加单':'无法接单'}</button>`}${tutorial&&step()===2?`<button class="go confirm-toppings">确认配料</button>`:`<button class="go" ${pend.every(ready)&&(!tutorial||step()===3)?'':'disabled'}>送出本桌点单</button>`}</div>`;
       const body=panel.querySelector('.garden-order-body');body.scrollTop=scroll;
       const close = () => { G.orderOpen=null; panel.classList.remove('show','garden-order'); };
       panel.querySelector('.oclose').onclick=()=>{close();c.state='ordering';sfx.tap();};
@@ -3058,13 +3074,24 @@
         sayGuest(c,message,tone,2.3);
       };
       const abandon=panel.querySelector('.order-abandon');
-      if(abandon)abandon.onclick=()=>decline('那我改天再来。','closing');
+      if(abandon)abandon.onclick=()=>{
+        if(save.did.orderUnavailable){decline('那我改天再来。','closing');return;}
+        const game=G;game.paused=true;
+        ask('缺食材或超过客人预算时，可以换菜，也可以婉拒。这桌要婉拒吗？','婉拒本桌').then(ok=>{
+          if(G!==game)return;
+          game.paused=false;did('orderUnavailable');persist();
+          if(ok)decline('那我改天再来。','closing');else renderOrder();
+        });
+      };
       panel.querySelector('.go').onclick=()=>{
         if(tutorial&&step()===2){c.chefStep=3;renderOrder();return;}
         if (!pend.every(ready)||tutorial&&step()!==3) return;
-        const tooExpensive=c.critic?drafts.reduce((sum,draft)=>sum+priceOfDraft(draft),0)>c.budget
-          :pend.some(([member,i])=>priceOfDraft(drafts[i])>(member.budget??c.budget));
-        if(tooExpensive){decline('这道超预算了。','closing');return;}
+        const overBudget=pend.find(([member,i])=>priceOfDraft(drafts[i])>(member.budget??c.budget));
+        const tooExpensive=c.critic?drafts.reduce((sum,draft)=>sum+priceOfDraft(draft),0)>c.budget:overBudget;
+        if(tooExpensive){
+          if(!c.critic)focus=form.focus=overBudget[1];
+          sfx.bad();renderOrder();return;
+        }
         for (const [member,i] of pend) {
           const next=drafts[i], ordered=member.dst==='served'||member.dst==='make';
           useStock(next.dish);
@@ -3072,6 +3099,7 @@
           Object.assign(member,next,{dst:ordered?member.dst:next.drink?'none':null});
         }
         sendTicket(c,pend);delete c.orderDraft;if(tutorial){did('chefGuide');persist();}did('go');if(pend.some(([item])=>item.req))did('req');if(pend.some(([item])=>item.kind==='omakase')){did('oma');if(coaching)did('omaGuide');}
+        if(form.sawUnavailable&&!save.did.orderUnavailable){did('orderUnavailable');persist();}
         close();c.recovery=false;
       };
     };
@@ -7582,7 +7610,12 @@
     if (w.hands.some((h) => h.kind === 'plate') && w.sinkDrop === undefined && !queued((a) => a.kind === 'sink')) cand.push(P(SINK.x, SINK.y - 30, 50, '放碗', 'sink'));
     if ((G.plates.clean <= 2 || SUZHOU && (G.closing || G.training || !save.did.wash)) && G.plates.dirty > 0 && !w.hands.length && !w.wash && !queued((a) => a.kind === 'sink')) cand.unshift(P(SINK.x, SINK.y - 30, 50, '洗碗', 'wash'));
     if (w.tickets.length && !queued((a) => a.kind === 'pass')) cand.push(P(TICKET_POINT.x, TICKET_POINT.y, 50, SUZHOU ? '插单给老大' : '送单子', 'pass'));
-    const readyIndex = SUZHOU ? readyMeals().findIndex((meal) => meal.every((dish) => !dish.claim && !queued((a) => a.order === dish))) : k.pass.findIndex((dish) => !dish.claim);
+    const rabbit=G.training?.rabbitTable;
+    const waitForRabbit=rabbit&&!['eating','bill','linger','leaving'].includes(rabbit.state);
+    const readyIndex = SUZHOU ? readyMeals().findIndex(meal=>{
+      if(waitForRabbit&&meal[0].cust===G.training.pandaTable)return false;
+      return meal.every(dish=>!dish.claim&&!queued(a=>a.order===dish));
+    }) : k.pass.findIndex((dish) => !dish.claim);
     if (readyIndex >= 0 && w.hands.length < (SUZHOU ? 1 : 2) && !queued((a) => a.kind === 'pass')) {
       const [x, y] = SUZHOU ? PASS.slots[readyIndex] : [PASS_POINT.x, PASS_POINT.y];
       cand.push(P(x,y-4,SUZHOU?34:60,'取菜','pick'));
@@ -7610,6 +7643,8 @@
   function panelHint() {
     const c = G.orderOpen; if (!c) return null;
     if (SUZHOU) {
+      const declineCue=shown('#order [data-decline-cue]');
+      if(declineCue)return {type:'go',sel:declineCue,text:''};
       const forced=shown('#order .chef-note:not(:disabled)');
       if(c.type.id==='panda'&&!save.did.chefGuide){
         const target=c.chefStep===1?null:c.chefStep===2?shown('#order .confirm-toppings'):c.chefStep===3?shown('#order .go:not(:disabled)'):forced;
