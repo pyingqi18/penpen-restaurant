@@ -109,6 +109,7 @@
     padding:11px 12px 13px;background:#f8edd8;border:1px solid #ac8e6a;border-radius:12px;box-shadow:0 5px 18px #4d36284d;
   }
   #hud-screen.mode-day.suzhou .yard-menu-group{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  #hud-screen.mode-day.suzhou #yard-team-group:not(:has(button:not([hidden]))){display:none}
   #hud-screen.mode-day.suzhou .yard-menu-heading{display:block;grid-column:1 / -1;color:#795e4b;font-size:16px;font-weight:700}
   #hud-screen.mode-day.suzhou #yard-more-menu .hb{width:100%;white-space:normal;font-size:18px}
   #hud-screen.mode-day.suzhou .hud.l{max-width:calc(100% - 575px);min-width:0}
@@ -246,6 +247,13 @@
   .dcard .dp { font-size: 14px; color: #8a6a50; }
   .dcard.on { background: #fff1c9; border-color: #e3a43a; box-shadow: 0 0 0 3px #e3a43a55; }
   .go:disabled { background: #d9c7b5; color: #7b6352; }
+  #crew-training .card{width:700px}
+  #crew-training-list{display:grid;gap:7px}
+  .crew-training-row{display:grid;grid-template-columns:58px 1fr auto;gap:10px;align-items:center;text-align:left;background:#f5ebd8;border-radius:10px;padding:6px 12px}
+  .crew-training-row img{width:56px;height:54px;object-fit:contain}
+  .crew-training-row small{display:block;color:#735840;font-size:16px}
+  .crew-training-row button{min-height:43px;border:1px solid #c8aa8c;background:#a65142;color:#fff8eb;border-radius:9px;padding:5px 12px}
+  .crew-training-row button:disabled{background:#e9dcc5;color:#715c46}
   .srow { display: grid; grid-template-columns: 96px 96px 1fr; align-items: center; gap: 12px; background: #f3ead9; border-radius: 18px; padding: 8px 14px; margin: 8px 0; border: 3px solid #e2d2b6; }
   .srow > img { width: 96px; height: 96px; object-fit: contain; }
   #staff .srow .jobs .pill { font-size: 22px; min-height: 54px; padding: 8px 18px; border: 3px solid #cdb894; background: #fffaf0; color: #5a4030; }
@@ -756,9 +764,10 @@
             <button class="hb day-only" id="b-pantry">储藏室</button>
             <button class="hb day-only" id="b-invent" style="display:none">试菜</button>
           </div>
-          <div class="yard-menu-group">
+          <div class="yard-menu-group" id="yard-team-group">
             <span class="yard-menu-heading">茶社</span>
-            <button class="hb day-only" id="b-staff">安排店员</button>
+            <button class="hb day-only" id="b-staff" hidden>安排店员</button>
+            <button class="hb day-only" id="b-train" hidden>培训</button>
             <button class="hb day-only" id="b-mimi" hidden>咪咪</button>
             <button class="hb day-only" id="b-shuai" type="button" hidden>阿福</button>
           </div>
@@ -841,7 +850,7 @@
 
 
     <section id="shuai-yard" class="screen modal"><div class="card activity-card">
-      <h2>石桌小聚</h2><p id="shuai-yard-state"></p><p id="shuai-yard-mood"></p>
+      <h2>石桌小聚</h2><p id="shuai-yard-state"></p><p id="shuai-yard-mood"></p><p id="shuai-practice"></p>
       <div class="activity-options"><button id="shuai-tea" type="button">一起喝茶</button><button id="shuai-dumpling" type="button">一起包饺子</button></div>
       <button id="shuai-yard-close" type="button">回院子</button>
     </div></section>
@@ -973,6 +982,10 @@
         <div id="staff-list"></div>
         <button class="primary big" id="staff-ok">安排好了</button>
       </div>
+    </section>
+
+    <section id="crew-training" class="screen modal">
+      <div class="card"><h2>员工培训</h2><p class="goal" id="crew-training-coins"></p><div id="crew-training-list"></div><button type="button" id="crew-training-close">回院子</button></div>
     </section>
 
     <section id="away" class="screen modal">
