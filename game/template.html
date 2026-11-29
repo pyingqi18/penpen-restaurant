@@ -402,8 +402,8 @@
   #hud-screen.mode-shop.suzhou .chipbox+.chipbox{border-left:1px solid #bfa78d76}
   #hud-screen.mode-shop.suzhou .hud.r{gap:7px}
   #hud-screen.mode-shop.suzhou .hb{background:#fbf2e2;color:#674e3d;border:1px solid #ba997b;border-radius:11px;box-shadow:0 2px 3px #5d442c26;padding:7px 11px;min-height:47px}
-  #hud-screen.mode-shop.suzhou #b-dance:not(:disabled){background:#99725b;color:#fff6e8}
-  #hud-screen.mode-shop.suzhou #h-timebox{width:116px;height:7px;background:#fff4e4b3;box-shadow:0 0 0 1px #85695250;border-radius:4px}
+  #hud-screen.mode-shop.suzhou #b-dance:not(:disabled){background:#9d553c;color:#fff6e8}#hud-screen.mode-shop.suzhou #b-dance{white-space:nowrap}#hud-screen.mode-shop.suzhou #b-dance:disabled{color:#735949;background:#ede0cf}
+  #hud-screen.mode-shop.suzhou #h-timebox{width:clamp(35px,9vw,116px);min-width:25px;height:7px;background:#fff4e4b3;box-shadow:0 0 0 1px #85695250;border-radius:4px}
   #hud-screen.mode-shop.suzhou #h-time{background:#bc8e52;border-radius:4px}
   #hud-screen.suzhou #order{background:#fcf2e0;box-shadow:0 4px 20px #523a3266,0 0 0 1px #a986684c inset;border:1px solid #ac8c6c;border-radius:16px}
   #coach.paper-hint .ring{animation:none;box-shadow:none;border:1.5px solid #bc9671a8;border-radius:11px}
@@ -445,8 +445,9 @@
   .trial-food.dumpling i:nth-of-type(2) { left: 46px; transform: rotate(8deg); }
   .trial-food.dumpling[data-step="2"] i:first-of-type, .trial-food.dumpling[data-step="3"] i:nth-of-type(-n+2) { opacity: 1; }
   #menu-plan { margin: 5px 0 8px; }
+  #menu.course-menu #menu-list{display:grid;grid-template-columns:repeat(2,minmax(0,230px));justify-content:center}#menu.course-menu .mcard.on:disabled{opacity:1}
   #pantry-egg-count{min-height:42px;padding:4px 9px;background:#ffedc8;outline:2px solid #a86d47;border-radius:7px}
-  #menu-ingredient-check:not([hidden]){align-self:center;display:flex;align-items:center;gap:9px;background:#ffedc8;border:2px solid #a86d47;border-radius:9px;padding:5px 12px;min-height:44px}#menu-ingredient-check img{width:37px;height:28px;object-fit:contain}#menu .mcard .need.lesson-focus{outline:2px solid #aa6744;outline-offset:2px;opacity:1;background:#fff0c9}
+  #menu .mcard .need.lesson-focus{outline:2px solid #aa6744;outline-offset:2px;opacity:1;background:#fff0c9}
   #menu-reserve:not([hidden]) { display: flex; align-items: center; gap: 10px; margin: 5px 0 12px; color: #685147; }
   #menu-reserve select, #decor-body select { font: inherit; padding: 5px 7px; border: 1px solid #c7a78b; border-radius: 6px; background: #fff9ee; color: #624739; }
   #decorate .card { width: 1080px; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 9px 26px; text-align: left; }
@@ -574,7 +575,7 @@
   #market-tabs button:disabled{opacity:.53;cursor:default}
   #market-list[data-locked=true][data-lesson=marketDiscount] .buy1:not(:disabled){background:#a14e3c;box-shadow:0 0 0 2px #e6b971}
   #market-list[data-locked=true][data-lesson=marketDiscount] .mrow.out{opacity:1}
-  #market-tabs[hidden],#market-next[hidden],#market-ok[hidden]{display:none}#market-tabs button[aria-pressed=true]{background:#907155;color:#fff4df}#market-lesson b{color:#8b4e32;margin-right:7px}#market .market-stock{color:#566846}#market .market-short{background:#ecd7ae;color:#7e4d26;border-radius:5px;padding:1px 5px}#market-list[data-lesson=marketStock] .market-stock,#market-list[data-lesson=marketPlan] .market-recipe,#market-list[data-lesson=marketDiscount] .mp{background:#fff1ca;border-radius:4px;color:#654422}#market-next{margin:6px;background:#a77451;color:#fffdf5}#market .lesson-focus{margin-inline:3px;padding:4px 6px;min-height:36px;outline:2px solid #a86d47;outline-offset:2px;background:#ffedc8;color:#654422;border-radius:5px}#market-list[data-lesson=day-two] .mrow{margin-top:8px}
+  #market-tabs[hidden],#market-next[hidden],#market-ok[hidden]{display:none}#market-tabs button[aria-pressed=true]{background:#907155;color:#fff4df}#market-lesson b{color:#8b4e32;margin-right:7px}#market .market-stock{color:#566846}#market .market-short{background:#ecd7ae;color:#7e4d26;border-radius:5px;padding:1px 5px}#market-list[data-lesson=marketStock] .market-stock,#market-list[data-lesson=marketPlan] .market-recipe,#market-list[data-lesson=marketDiscount] .mp{background:#fff1ca;border-radius:4px;color:#654422}#market-next{margin:6px;background:#a77451;color:#fffdf5}#market .lesson-focus{margin-inline:3px;padding:4px 6px;min-height:36px;outline:2px solid #a86d47;outline-offset:2px;background:#ffedc8;color:#654422;border-radius:5px}#market-list[data-lesson=day-two] .mrow{margin-top:8px}#market-list .lesson-row{outline:2px solid #bc833d;outline-offset:-2px;background:#fff0d2}
   .mrow.out b{text-decoration:line-through;text-decoration-color:#9d5343;text-decoration-thickness:2px}.prow.zero{opacity:1}.prow.zero>:is(b,.cnt){text-decoration:line-through;text-decoration-color:#9d5343;text-decoration-thickness:2px}
   #dex [hidden],#album-paper[hidden]{display:none!important}
 
@@ -643,11 +644,12 @@
   #coach.route-hand .ring,#coach.route-hand .paw,#coach.route-hand .cap{display:none!important}
   #coach.route-hand .tap-finger{pointer-events:auto;cursor:pointer;width:40px;height:47px;animation:tap-down .96s ease-in-out infinite;transform:rotate(180deg)}
   #coach.route-hand.dock-below .tap-finger{transform:none}
+  #coach .tap-finger:focus{outline:none}#coach .tap-finger:focus-visible{filter:drop-shadow(0 0 3px #a15f36)}
   @keyframes tap-down{0%,100%{translate:0 -8px}56%,72%{translate:0 5px}}
   #coach.farm-finger .ring,#coach.visual-only .ring{display:none}
   #coach.farm-finger .paw,#coach.form-target .paw{pointer-events:auto}
   #coach.farm-finger .tap-finger{filter:drop-shadow(1px 3px 2px #4a332d88)}
-  #coach.form-target .ring{border:2px solid #ad602e;box-shadow:0 0 0 3px #ffe7ab70}
+  #coach.route-hand.form-target.box .ring{display:block!important;border:2px solid #ad602e;box-shadow:0 0 0 3px #ffe7ab70}
   @media(prefers-reduced-motion:reduce){#coach.route-hand .tap-finger{animation:none}}
 
  #creator.painted-creator.show{grid-template-columns:minmax(150px,.85fr) minmax(0,1.85fr);padding:13px 4%}
@@ -753,8 +755,8 @@
       </div>
       <div id="order" role="dialog" aria-label="点单"></div>
       <div id="teamenu" role="menu" aria-label="选饮品"></div>
-      <div id="coach"><div class="ring"></div><button type="button" class="paw" aria-label="取菜"><svg aria-hidden="true" viewBox="0 0 60 60"><g fill="#fbf6ec" stroke="#2c2420" stroke-width="3"><ellipse cx="30" cy="38" rx="15" ry="13"/><circle cx="14" cy="20" r="6"/><circle cx="25" cy="12" r="6"/><circle cx="37" cy="12" r="6"/><circle cx="47" cy="20" r="6"/></g><g fill="#f2a9b4"><ellipse cx="30" cy="39" rx="8" ry="6"/><circle cx="14" cy="20" r="2.6"/><circle cx="25" cy="12" r="2.6"/><circle cx="37" cy="12" r="2.6"/><circle cx="47" cy="20" r="2.6"/></g></svg></button><button type="button" class="cap"></button><svg class="tap-finger" role="button" tabindex="0" aria-label="按提示操作" viewBox="0 0 48 54"><rect width="48" height="54" fill="transparent"/><path d="M8 40c-3-5 1-9 5-6l5 4V11c0-7 9-7 9 0v14c4-3 7-2 9 2 4-1 7 2 7 6v8c0 8-5 12-13 12h-5c-7 0-12-7-17-13Z" fill="#fff3d3" stroke="#7c5032" stroke-width="3" stroke-linejoin="round"/><path d="M15 6l-4-4M31 6l4-4" fill="none" stroke="#a76236" stroke-width="3" stroke-linecap="round"/></svg></div>
     </section>
+    <div id="coach"><div class="ring"></div><button type="button" class="paw" aria-label="取菜"><svg aria-hidden="true" viewBox="0 0 60 60"><g fill="#fbf6ec" stroke="#2c2420" stroke-width="3"><ellipse cx="30" cy="38" rx="15" ry="13"/><circle cx="14" cy="20" r="6"/><circle cx="25" cy="12" r="6"/><circle cx="37" cy="12" r="6"/><circle cx="47" cy="20" r="6"/></g><g fill="#f2a9b4"><ellipse cx="30" cy="39" rx="8" ry="6"/><circle cx="14" cy="20" r="2.6"/><circle cx="25" cy="12" r="2.6"/><circle cx="37" cy="12" r="2.6"/><circle cx="47" cy="20" r="2.6"/></g></svg></button><button type="button" class="cap"></button><svg class="tap-finger" role="button" tabindex="0" aria-label="按提示操作" viewBox="0 0 48 54"><rect width="48" height="54" fill="transparent"/><path d="M8 40c-3-5 1-9 5-6l5 4V11c0-7 9-7 9 0v14c4-3 7-2 9 2 4-1 7 2 7 6v8c0 8-5 12-13 12h-5c-7 0-12-7-17-13Z" fill="#fff3d3" stroke="#7c5032" stroke-width="3" stroke-linejoin="round"/><path d="M15 6l-4-4M31 6l4-4" fill="none" stroke="#a76236" stroke-width="3" stroke-linecap="round"/></svg></div>
 
     <section id="pause" class="screen modal">
       <div class="card">
@@ -814,7 +816,7 @@
       <button id="shuai-yard-close" type="button">回院子</button>
     </div></section>
     <section id="mimi-chores" class="screen modal"><div class="card activity-card"><h2>田边的咪咪</h2><p id="mimi-state"></p><progress id="mimi-energy" aria-label="咪咪体力" max="4" value="4"></progress><p>选一件想做的事。每次用咪咪自己的 1 点体力，明早恢复。</p><div id="mimi-options" class="activity-options"></div><button id="mimi-close">回农场</button></div></section>
-    <section id="energy-guide" class="screen modal"><div class="card activity-card"><h2>清晨体力</h2><p id="energy-info"></p><b id="energy-jobs"></b><p>教学领取的三格播种免体力。往后，播种、收一畦菜、采茶、收蛋或收一次鱼各用 1 点。逐格点种按格算，整畦播种按次算。走路、逛早市、装修和营业不用体力。</p><p>体力和钓鱼次数每天早上重置。咪咪有自己的 4 点体力，每天最多钓两次鱼。</p><button id="energy-close">明白了</button></div></section>
+    <section id="energy-guide" class="screen modal"><div class="card activity-card"><h2>清晨体力</h2><p id="energy-info"></p><b id="energy-jobs"></b><p>播种、收一畦菜、采茶、收蛋或收一次鱼各用 1 点。逐格点种按格算，整畦播种按次算。走路、逛早市、装修和营业不用体力。</p><p>体力和钓鱼次数每天早上重置。咪咪有自己的 4 点体力，每天最多钓两次鱼。</p><button id="energy-close">明白了</button></div></section>
     <section id="cottage-room" class="screen modal"><div class="card cottage-card"><h2>小屋</h2><div id="cottage-preview"><button id="cottage-wardrobe" aria-label="打开衣柜换装"><img id="cottage-wardrobe-img" alt="木衣柜"></button><span></span></div><p id="cottage-step"></p><div id="cottage-styles" class="activity-options"><button data-style="bamboo">竹垫</button><button data-style="jute">编织毯</button><button data-style="plum">梅花毯</button></div><button id="cottage-close">回农场</button></div></section>
     <section id="critic-station" class="screen modal"><div class="card"><h2>分店车站</h2><p id="critic-station-note"></p><button id="critic-book">约明天试菜</button><button id="critic-back">返回</button></div></section>
     <section id="critic-intro" class="screen modal"><div class="card critic-card"><img alt="" src="assets/suzhou/critic_intro_g082.webp"><div><h2>挑剔的美食评论员</h2><p>「……就这儿？」</p><p>本班结算三星<br>评论员这一桌满意</p><button id="critic-ready">开门营业</button></div></div></section>
@@ -877,7 +879,7 @@
       <div class="card" style="width:1180px">
         <h2>今日菜单</h2>
         <p class="goal"><span id="menu-count"></span>　客人只会点菜单上的菜。食材少的菜在地图上会亮起来提醒你去补。</p>
-        <p class="goal" id="menu-plan" aria-live="polite"></p><button type="button" id="menu-ingredient-check" hidden></button>
+        <p class="goal" id="menu-plan" aria-live="polite"></p>
         <div id="menu-offers" class="garden-cups" hidden></div>
         <label id="menu-reserve" hidden>熟客留桌 <select aria-label="四人桌安排"></select></label>
         <div id="menu-list"></div>

@@ -402,8 +402,8 @@
   #hud-screen.mode-shop.suzhou .chipbox+.chipbox{border-left:1px solid #bfa78d76}
   #hud-screen.mode-shop.suzhou .hud.r{gap:7px}
   #hud-screen.mode-shop.suzhou .hb{background:#fbf2e2;color:#674e3d;border:1px solid #ba997b;border-radius:11px;box-shadow:0 2px 3px #5d442c26;padding:7px 11px;min-height:47px}
-  #hud-screen.mode-shop.suzhou #b-dance:not(:disabled){background:#99725b;color:#fff6e8}
-  #hud-screen.mode-shop.suzhou #h-timebox{width:116px;height:7px;background:#fff4e4b3;box-shadow:0 0 0 1px #85695250;border-radius:4px}
+  #hud-screen.mode-shop.suzhou #b-dance:not(:disabled){background:#9d553c;color:#fff6e8}#hud-screen.mode-shop.suzhou #b-dance{white-space:nowrap}#hud-screen.mode-shop.suzhou #b-dance:disabled{color:#735949;background:#ede0cf}
+  #hud-screen.mode-shop.suzhou #h-timebox{width:clamp(35px,9vw,116px);min-width:25px;height:7px;background:#fff4e4b3;box-shadow:0 0 0 1px #85695250;border-radius:4px}
   #hud-screen.mode-shop.suzhou #h-time{background:#bc8e52;border-radius:4px}
   #hud-screen.suzhou #order{background:#fcf2e0;box-shadow:0 4px 20px #523a3266,0 0 0 1px #a986684c inset;border:1px solid #ac8c6c;border-radius:16px}
   #coach.paper-hint .ring{animation:none;box-shadow:none;border:1.5px solid #bc9671a8;border-radius:11px}
@@ -445,8 +445,9 @@
   .trial-food.dumpling i:nth-of-type(2) { left: 46px; transform: rotate(8deg); }
   .trial-food.dumpling[data-step="2"] i:first-of-type, .trial-food.dumpling[data-step="3"] i:nth-of-type(-n+2) { opacity: 1; }
   #menu-plan { margin: 5px 0 8px; }
+  #menu.course-menu #menu-list{display:grid;grid-template-columns:repeat(2,minmax(0,230px));justify-content:center}#menu.course-menu .mcard.on:disabled{opacity:1}
   #pantry-egg-count{min-height:42px;padding:4px 9px;background:#ffedc8;outline:2px solid #a86d47;border-radius:7px}
-  #menu-ingredient-check:not([hidden]){align-self:center;display:flex;align-items:center;gap:9px;background:#ffedc8;border:2px solid #a86d47;border-radius:9px;padding:5px 12px;min-height:44px}#menu-ingredient-check img{width:37px;height:28px;object-fit:contain}#menu .mcard .need.lesson-focus{outline:2px solid #aa6744;outline-offset:2px;opacity:1;background:#fff0c9}
+  #menu .mcard .need.lesson-focus{outline:2px solid #aa6744;outline-offset:2px;opacity:1;background:#fff0c9}
   #menu-reserve:not([hidden]) { display: flex; align-items: center; gap: 10px; margin: 5px 0 12px; color: #685147; }
   #menu-reserve select, #decor-body select { font: inherit; padding: 5px 7px; border: 1px solid #c7a78b; border-radius: 6px; background: #fff9ee; color: #624739; }
   #decorate .card { width: 1080px; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 9px 26px; text-align: left; }
@@ -574,7 +575,7 @@
   #market-tabs button:disabled{opacity:.53;cursor:default}
   #market-list[data-locked=true][data-lesson=marketDiscount] .buy1:not(:disabled){background:#a14e3c;box-shadow:0 0 0 2px #e6b971}
   #market-list[data-locked=true][data-lesson=marketDiscount] .mrow.out{opacity:1}
-  #market-tabs[hidden],#market-next[hidden],#market-ok[hidden]{display:none}#market-tabs button[aria-pressed=true]{background:#907155;color:#fff4df}#market-lesson b{color:#8b4e32;margin-right:7px}#market .market-stock{color:#566846}#market .market-short{background:#ecd7ae;color:#7e4d26;border-radius:5px;padding:1px 5px}#market-list[data-lesson=marketStock] .market-stock,#market-list[data-lesson=marketPlan] .market-recipe,#market-list[data-lesson=marketDiscount] .mp{background:#fff1ca;border-radius:4px;color:#654422}#market-next{margin:6px;background:#a77451;color:#fffdf5}#market .lesson-focus{margin-inline:3px;padding:4px 6px;min-height:36px;outline:2px solid #a86d47;outline-offset:2px;background:#ffedc8;color:#654422;border-radius:5px}#market-list[data-lesson=day-two] .mrow{margin-top:8px}
+  #market-tabs[hidden],#market-next[hidden],#market-ok[hidden]{display:none}#market-tabs button[aria-pressed=true]{background:#907155;color:#fff4df}#market-lesson b{color:#8b4e32;margin-right:7px}#market .market-stock{color:#566846}#market .market-short{background:#ecd7ae;color:#7e4d26;border-radius:5px;padding:1px 5px}#market-list[data-lesson=marketStock] .market-stock,#market-list[data-lesson=marketPlan] .market-recipe,#market-list[data-lesson=marketDiscount] .mp{background:#fff1ca;border-radius:4px;color:#654422}#market-next{margin:6px;background:#a77451;color:#fffdf5}#market .lesson-focus{margin-inline:3px;padding:4px 6px;min-height:36px;outline:2px solid #a86d47;outline-offset:2px;background:#ffedc8;color:#654422;border-radius:5px}#market-list[data-lesson=day-two] .mrow{margin-top:8px}#market-list .lesson-row{outline:2px solid #bc833d;outline-offset:-2px;background:#fff0d2}
   .mrow.out b{text-decoration:line-through;text-decoration-color:#9d5343;text-decoration-thickness:2px}.prow.zero{opacity:1}.prow.zero>:is(b,.cnt){text-decoration:line-through;text-decoration-color:#9d5343;text-decoration-thickness:2px}
   #dex [hidden],#album-paper[hidden]{display:none!important}
 
@@ -643,11 +644,12 @@
   #coach.route-hand .ring,#coach.route-hand .paw,#coach.route-hand .cap{display:none!important}
   #coach.route-hand .tap-finger{pointer-events:auto;cursor:pointer;width:40px;height:47px;animation:tap-down .96s ease-in-out infinite;transform:rotate(180deg)}
   #coach.route-hand.dock-below .tap-finger{transform:none}
+  #coach .tap-finger:focus{outline:none}#coach .tap-finger:focus-visible{filter:drop-shadow(0 0 3px #a15f36)}
   @keyframes tap-down{0%,100%{translate:0 -8px}56%,72%{translate:0 5px}}
   #coach.farm-finger .ring,#coach.visual-only .ring{display:none}
   #coach.farm-finger .paw,#coach.form-target .paw{pointer-events:auto}
   #coach.farm-finger .tap-finger{filter:drop-shadow(1px 3px 2px #4a332d88)}
-  #coach.form-target .ring{border:2px solid #ad602e;box-shadow:0 0 0 3px #ffe7ab70}
+  #coach.route-hand.form-target.box .ring{display:block!important;border:2px solid #ad602e;box-shadow:0 0 0 3px #ffe7ab70}
   @media(prefers-reduced-motion:reduce){#coach.route-hand .tap-finger{animation:none}}
 
  #creator.painted-creator.show{grid-template-columns:minmax(150px,.85fr) minmax(0,1.85fr);padding:13px 4%}
@@ -753,8 +755,8 @@
       </div>
       <div id="order" role="dialog" aria-label="点单"></div>
       <div id="teamenu" role="menu" aria-label="选饮品"></div>
-      <div id="coach"><div class="ring"></div><button type="button" class="paw" aria-label="取菜"><svg aria-hidden="true" viewBox="0 0 60 60"><g fill="#fbf6ec" stroke="#2c2420" stroke-width="3"><ellipse cx="30" cy="38" rx="15" ry="13"/><circle cx="14" cy="20" r="6"/><circle cx="25" cy="12" r="6"/><circle cx="37" cy="12" r="6"/><circle cx="47" cy="20" r="6"/></g><g fill="#f2a9b4"><ellipse cx="30" cy="39" rx="8" ry="6"/><circle cx="14" cy="20" r="2.6"/><circle cx="25" cy="12" r="2.6"/><circle cx="37" cy="12" r="2.6"/><circle cx="47" cy="20" r="2.6"/></g></svg></button><button type="button" class="cap"></button><svg class="tap-finger" role="button" tabindex="0" aria-label="按提示操作" viewBox="0 0 48 54"><rect width="48" height="54" fill="transparent"/><path d="M8 40c-3-5 1-9 5-6l5 4V11c0-7 9-7 9 0v14c4-3 7-2 9 2 4-1 7 2 7 6v8c0 8-5 12-13 12h-5c-7 0-12-7-17-13Z" fill="#fff3d3" stroke="#7c5032" stroke-width="3" stroke-linejoin="round"/><path d="M15 6l-4-4M31 6l4-4" fill="none" stroke="#a76236" stroke-width="3" stroke-linecap="round"/></svg></div>
     </section>
+    <div id="coach"><div class="ring"></div><button type="button" class="paw" aria-label="取菜"><svg aria-hidden="true" viewBox="0 0 60 60"><g fill="#fbf6ec" stroke="#2c2420" stroke-width="3"><ellipse cx="30" cy="38" rx="15" ry="13"/><circle cx="14" cy="20" r="6"/><circle cx="25" cy="12" r="6"/><circle cx="37" cy="12" r="6"/><circle cx="47" cy="20" r="6"/></g><g fill="#f2a9b4"><ellipse cx="30" cy="39" rx="8" ry="6"/><circle cx="14" cy="20" r="2.6"/><circle cx="25" cy="12" r="2.6"/><circle cx="37" cy="12" r="2.6"/><circle cx="47" cy="20" r="2.6"/></g></svg></button><button type="button" class="cap"></button><svg class="tap-finger" role="button" tabindex="0" aria-label="按提示操作" viewBox="0 0 48 54"><rect width="48" height="54" fill="transparent"/><path d="M8 40c-3-5 1-9 5-6l5 4V11c0-7 9-7 9 0v14c4-3 7-2 9 2 4-1 7 2 7 6v8c0 8-5 12-13 12h-5c-7 0-12-7-17-13Z" fill="#fff3d3" stroke="#7c5032" stroke-width="3" stroke-linejoin="round"/><path d="M15 6l-4-4M31 6l4-4" fill="none" stroke="#a76236" stroke-width="3" stroke-linecap="round"/></svg></div>
 
     <section id="pause" class="screen modal">
       <div class="card">
@@ -814,7 +816,7 @@
       <button id="shuai-yard-close" type="button">回院子</button>
     </div></section>
     <section id="mimi-chores" class="screen modal"><div class="card activity-card"><h2>田边的咪咪</h2><p id="mimi-state"></p><progress id="mimi-energy" aria-label="咪咪体力" max="4" value="4"></progress><p>选一件想做的事。每次用咪咪自己的 1 点体力，明早恢复。</p><div id="mimi-options" class="activity-options"></div><button id="mimi-close">回农场</button></div></section>
-    <section id="energy-guide" class="screen modal"><div class="card activity-card"><h2>清晨体力</h2><p id="energy-info"></p><b id="energy-jobs"></b><p>教学领取的三格播种免体力。往后，播种、收一畦菜、采茶、收蛋或收一次鱼各用 1 点。逐格点种按格算，整畦播种按次算。走路、逛早市、装修和营业不用体力。</p><p>体力和钓鱼次数每天早上重置。咪咪有自己的 4 点体力，每天最多钓两次鱼。</p><button id="energy-close">明白了</button></div></section>
+    <section id="energy-guide" class="screen modal"><div class="card activity-card"><h2>清晨体力</h2><p id="energy-info"></p><b id="energy-jobs"></b><p>播种、收一畦菜、采茶、收蛋或收一次鱼各用 1 点。逐格点种按格算，整畦播种按次算。走路、逛早市、装修和营业不用体力。</p><p>体力和钓鱼次数每天早上重置。咪咪有自己的 4 点体力，每天最多钓两次鱼。</p><button id="energy-close">明白了</button></div></section>
     <section id="cottage-room" class="screen modal"><div class="card cottage-card"><h2>小屋</h2><div id="cottage-preview"><button id="cottage-wardrobe" aria-label="打开衣柜换装"><img id="cottage-wardrobe-img" alt="木衣柜"></button><span></span></div><p id="cottage-step"></p><div id="cottage-styles" class="activity-options"><button data-style="bamboo">竹垫</button><button data-style="jute">编织毯</button><button data-style="plum">梅花毯</button></div><button id="cottage-close">回农场</button></div></section>
     <section id="critic-station" class="screen modal"><div class="card"><h2>分店车站</h2><p id="critic-station-note"></p><button id="critic-book">约明天试菜</button><button id="critic-back">返回</button></div></section>
     <section id="critic-intro" class="screen modal"><div class="card critic-card"><img alt="" src="assets/suzhou/critic_intro_g082.webp"><div><h2>挑剔的美食评论员</h2><p>「……就这儿？」</p><p>本班结算三星<br>评论员这一桌满意</p><button id="critic-ready">开门营业</button></div></div></section>
@@ -877,7 +879,7 @@
       <div class="card" style="width:1180px">
         <h2>今日菜单</h2>
         <p class="goal"><span id="menu-count"></span>　客人只会点菜单上的菜。食材少的菜在地图上会亮起来提醒你去补。</p>
-        <p class="goal" id="menu-plan" aria-live="polite"></p><button type="button" id="menu-ingredient-check" hidden></button>
+        <p class="goal" id="menu-plan" aria-live="polite"></p>
         <div id="menu-offers" class="garden-cups" hidden></div>
         <label id="menu-reserve" hidden>熟客留桌 <select aria-label="四人桌安排"></select></label>
         <div id="menu-list"></div>
@@ -2333,7 +2335,7 @@ const PENPEN_SUZHOU_PREVIEW = false;
   const PREVIEW_SEASON = SUZHOU_PREVIEW && new URLSearchParams(window.location.search).get('season');
   let gardenMode = false;
   let yardMode = false;
-  const SUZHOU_RELEASE = 'G084';
+  const SUZHOU_RELEASE = 'G085';
   const DAY_LEN = SUZHOU ? 230 : 150; // 每天营业秒数
   const cv = document.getElementById('game');
   let ctx = cv.getContext('2d');
@@ -2410,9 +2412,9 @@ const PENPEN_SUZHOU_PREVIEW = false;
   };
 
   const SOUND_LOOPS = new Map(), SOUND_FILES = new Map();
-  const EFFECT_FILES={coin:'coin_chime',dance:'recruit_dance',pour:'tea_pour',chat:'table_chat',eat:'table_eat',step0:'stone_step_0',step1:'stone_step_1'};
+  const EFFECT_FILES={coin:'coin_chime',dance:'recruit_dance',chat:'table_chat',eat:'table_eat'};
   const EFFECT_AUDIO=new Map();
-  const REMIX_FILES={guzheng:'courtyard_plucks',simmer:'pot_bubbles',wok:'pan_sizzle'};
+  const REMIX_FILES={guzheng:'courtyard_plucks',wok:'pan_sizzle'};
   function loadGameEffect(key){
     if(!actx||EFFECT_AUDIO.has(key))return;
     EFFECT_AUDIO.set(key,null);
@@ -2430,7 +2432,7 @@ const PENPEN_SUZHOU_PREVIEW = false;
     source.buffer=buffer;gain.gain.value=level;source.connect(gain).connect(actx.destination);source.start();
     return true;
   }
-  let soundReady=false, lastAnimalSound=-Infinity;
+  let soundReady=false;
   const RECORDS = {
     guzheng:{id:'guzheng',title:'石桥春早',msg:'茶社的原创弹拨曲。'},
     farm:{id:'farm',title:'田畦微风',msg:'农场开张时可播。Cal McEachern 的《A Small Fire Will Do》。'},
@@ -2473,20 +2475,7 @@ const PENPEN_SUZHOU_PREVIEW = false;
     const farmRecord = farm && recordEntries().some(r=>r.id===save.farmRecord) ? save.farmRecord : 'farm';
     setSoundLoop('music',audioPreferences.music ? farm?farmRecord:shop?record:null : null,0.48);
     setSoundLoop('outdoors',audioPreferences.effects && farm && !G.paused ? 'birds':null,0.58);
-    setSoundLoop('simmer',audioPreferences.effects && busy && (G.kitchen.wares.pot?.cur || G.kitchen.wares.steamer?.cur) ? 'simmer':null,0.34);
     setSoundLoop('wok',audioPreferences.effects && busy && G.kitchen.wares.wok?.cur ? 'wok':null,0.46);
-  }
-  function playAnimalCall(species) {
-    const now=performance.now();
-    if (!soundReady || !audioPreferences.effects || now-lastAnimalSound<4400 || document.hidden) return;
-    lastAnimalSound=now;
-    if (species==='cat'||species==='shuai'||species==='shiba') {
-      const {media}=sound(species==='shiba'?'dog':'cat',0.68); media.currentTime=0; media.play().catch(()=>{});
-    } else {
-      const pitch = species==='bunny' ? 720 : species==='shiba' ? 255 : 440;
-      beep(pitch,0.12,'triangle',0.02);
-      setTimeout(()=>{if (G?.mode==='shop' && !G.paused)beep(pitch*0.78,0.13,'sine',0.016);},80);
-    }
   }
   function unlockSound() {
     soundReady=true;
@@ -2864,9 +2853,9 @@ const PENPEN_SUZHOU_PREVIEW = false;
   };
   // ---------- 第一周成长节奏：每天只开放一点新东西（之后沿用第 7 天） ----------
   const PROG_ADD = {
-    1: { title: '开张啦', tables: [1, 3], ...(SUZHOU?{map:['market','plot'],plots:1,seeds:['chili'],water:true}:{}), dishes: ['mapo', SUZHOU ? 'dandan' : 'mian'], slots: 2, ings: ['tofu', SUZHOU ? 'peanut' : 'beef'] },
+    1: { title: '开张啦', tables: [1, 3], ...(SUZHOU?{map:['market','plot'],plots:1,seeds:['peanut','chili'],water:true}:{}), dishes: ['mapo', SUZHOU ? 'dandan' : 'mian'], slots: 2, ings: ['tofu', SUZHOU ? 'peanut' : 'beef'] },
     2: { title: SUZHOU?'第一次收成':'种菜', tables: [2], map: SUZHOU?[]:['market','plot','mirror'], plots: 1, seeds: SUZHOU?[]:['chili'], water: true },
-    3: { title:SUZHOU?'收菜 · 新菜':'收菜 · 钓鱼', tables: [4], map:SUZHOU?['mail']:['pond','mail'], plots: 2, seeds: ['peanut'], ings: ['chili', 'peanut'], dishes: ['gongbao'], slots: 3, staff: ['laoer'], dance: true },
+    3: { title:SUZHOU?'收菜 · 新菜':'收菜 · 钓鱼', tables: [4], map:SUZHOU?['mail']:['pond','mail'], plots: 2, seeds: SUZHOU?[]:['peanut'], ings: ['chili', 'peanut'], dishes: ['gongbao'], slots: 3, staff: ['laoer'], dance: true },
     4: { title:SUZHOU?'鲜鱼 · 采茶':'喝茶', plots: 3, map: SUZHOU?['pond','tea','cottage']:['tea'], ings: ['tealeaf'], drinks: ['jasmine'] },
     5: { title: '点心', tables: [5], map: ['coop'], wares: ['steamer'], drinks: ['plum', 'soy'], slots: 4, ings: ['rice', ...(SUZHOU ? ['shrimp'] : [])], dishes: SUZHOU ? ['xiajiao'] : [] },
     6: { title: '田边的咪咪', plots: 4, staff: ['mimi'], drinks: ['puer'], ings: ['pork'] },
@@ -3431,7 +3420,11 @@ const PENPEN_SUZHOU_PREVIEW = false;
     if (staffIds().length && G.staffDay !== save.day) { G.staffDay = save.day; openStaff(true); return; } // 开店前先安排店员
     if (!(save.ck && save.ck.day === save.day)) save.ck = JSON.parse(JSON.stringify({ day: save.day, stock: save.stock, seeds: save.seeds, coins: save.coins, menu: save.menu, menuDay: save.menuDay, drinkMenu:save.drinkMenu, offerDesserts:save.offerDesserts, farm: save.farm, energy: G.D.energy })); // T-03：开店那一刻的存档点
     G.brief = briefNow();
-    if (SUZHOU) G.mischiefPlan = { prefer: save.day === 1 || Math.random() < 0.5 ? 'laoda' : 'laoer', earliest: save.day === 1 ? 66 : 32, deadline: save.day === 1 ? 124 : 67, idle: rand(4, 7) };
+    if(SUZHOU){
+      G.napTimes=save.day===1?[[48,63],[116,139]]:[[33,50],[94,116],...(Math.random()<.58?[[153,175]]:[])];
+      G.nextCrewBreak=0;G.snackAt=save.day>=3?rand(63,80):Infinity;
+      G.hostOutAt=save.day===1?rand(62,74):rand(43,63);
+    }
     if(SUZHOU&&save.criticDay===save.day){
       G.critic??={};
       if(!G.critic.intro&&!G.resuming){
@@ -3439,7 +3432,9 @@ const PENPEN_SUZHOU_PREVIEW = false;
       }
     }
     if (regularDue() && G.tables.some(t=>t.size===4)) G.visit = { look: save.regular.look, table: save.prep?.day === save.day ? save.prep.table : null };
-    buildShopGrid(G.tables); setMode('shop'); G.t = 0; G.spawnT = G.critic ? 12 : 3; G.script = save.day === 1 ? DAY1.map((x) => ({ ...x })) : null; G.omaAt = save.day <= 3 ? rand(50, 90) : null; persist(); did('open');
+    buildShopGrid(G.tables);setMode('shop');G.t=0;G.spawnT=G.critic?12:3;
+    G.script=save.day===1?[...DAY1,...(SUZHOU&&G.tables.some(t=>t.size>=4)?[DAY1_FOUR_TOP]:[])]:null;
+    G.omaAt=save.day<=3?rand(50,90):null;persist();did('open');
   }
 
   // ---------- 白天：大地图 ----------
@@ -3494,12 +3489,12 @@ const PENPEN_SUZHOU_PREVIEW = false;
 
 
   const FARM_LESSON = {
-    'menu-one':{title:'选今天卖的菜',msg:'点食单里的菜，再点圈起来的食材，看看家里有几份。'},
+    'menu-one':{title:'选择今日菜单',msg:'点「今日菜单」。先选要卖的菜，再看每道菜需要什么。'},
     'menu-two':{title:'先定食单',msg:'先选今天的菜，再查看两道菜各需要什么食材。'},
     'market-two':{site:'market',title:'对着食单买菜',msg:'种子买好了。接着看库存、还差多少和固定特价。'},
-    seed: { site: 'market', title: '领一包种子', msg: '去早市，用教学券领三颗辣椒种子。' },
-    'market-intro':{site:'market',title:'学会采买',msg:'先看食单和库存，再买固定特价豆腐和普通花生。'},
-    plant: { site: 'plot', title: '种三格辣椒', msg: '到第一畦，把三颗种子种进空地，明早就能收。' },
+    seed:{site:'market',title:'去早市买种子',msg:'担担面要用花生。先去种子摊买花生种子。'},
+    'market-intro':{site:'market',title:'去菜摊补货',msg:'看看豆腐和花生的库存，再把今天要用的食材买好。'},
+    plant:{site:'plot',title:'把种子种下去',msg:'到第一畦播种。每种一格用 1 点体力，花生明早成熟。'},
     harvest: { site: 'plot', title: '收昨天种的菜', msg: '先到第一畦收菜，收获会进储藏室。' },
     'seed-shop': {site:'market',title:'补一包种子',msg:'去早市的种子摊，买一包辣椒种子。'},
     replant: {site:'plot',title:'把空畦补种',msg:'点辣椒种子，再点一格空地。'},
@@ -3512,6 +3507,7 @@ const PENPEN_SUZHOU_PREVIEW = false;
   };
   const farmPhase=()=>SUZHOU?save.farmLesson:'done';
   const teachingFarm = () => FARM_LESSON[farmPhase()];
+  const firstMarketClosed=()=>SUZHOU&&save.day===1&&(save.did.dayOneMarketDone||['plant','wait'].includes(farmPhase()));
   function setFarmPhase(next) {
     save.farmLesson = next;
     persist();
@@ -3532,6 +3528,8 @@ const PENPEN_SUZHOU_PREVIEW = false;
   }
   function farmGate(h) {
     const lesson = teachingFarm();
+    if(h.id==='market'&&firstMarketClosed()){toast('今天的采购练习已完成，明早再来。',1900);return true;}
+    if(h.id==='door'&&save.day===1&&!lesson){toast('点右上角「开店营业」。',1700);return true;}
     if (!lesson || !['door','market','plot','pond','coop','tea'].includes(h.id)) return false;
     if (h.id === lesson.site && (h.id !== 'plot' || h.i === 0 || farmPhase()==='harvest-three'&&plotReady(h.i))) return false;
     sfx.bad();return true;
@@ -3539,7 +3537,7 @@ const PENPEN_SUZHOU_PREVIEW = false;
   function yardGoal() {
     const phase = farmPhase(), step = teachingFarm();
     if(step){const bed=phase==='harvest-three'?save.farm.findIndex((_,i)=>plotReady(i)):0;return {...step,key:phase,place:step.site?yardPlace(step.site,Math.max(0,bed)):null};}
-    if(save.day===1)return {key:'day-one-ready',title:'准备开张',msg:'辣椒种下了。现在可以去茶社迎客。',place:yardPlace('door')};
+    if(save.day===1)return {key:'open-one',title:'准备开张',msg:'种子已种下。点右上角「开店营业」。',action:'open'};
     const betweenLessons=phase==='wait'||phase==='pond-wait';
     if(betweenLessons&&!save.decorTaught)return {key:'decor-guide',title:'布置茶社',msg:'先试铺一块免费桌布，保存后就能开门。',action:'decorate'};
     if(betweenLessons&&!save.did.energy)return {key:'energy-guide',title:'认识清晨体力',msg:'先看看哪些农活要用体力，经营餐厅不扣体力。',action:'energy'};
@@ -4022,7 +4020,8 @@ const PENPEN_SUZHOU_PREVIEW = false;
     const earlyPhase=SUZHOU&&['menu-one','menu-two'].includes(farmPhase())?farmPhase():null;
     const lookedAt=new Set();let inspectDish=null;
     const earlyDishes=earlyPhase?dishList().filter(k=>!DISH[k].dessert&&onMenu(k)).slice(0,2):[];
-    $('#menu-ok').textContent = confirmingOpening ? '确认菜单并营业' : '定好了';
+    $('#menu').classList.toggle('course-menu',Boolean(earlyPhase));
+    $('#menu-ok').textContent=confirmingOpening?'确认菜单并营业':earlyPhase?'确认菜单':'定好了';
     const pick = new Set(earlyPhase?[]:mains(menuNow()));
     const sizes = G.tables.filter((t) => t.size === 4);
     const res = $('#menu-reserve');
@@ -4048,9 +4047,9 @@ const PENPEN_SUZHOU_PREVIEW = false;
       if(!offers.hidden&&dessertsNow().length){const key=dessertsNow()[0],b=chip(DISH[key].n+' · ¥'+DISH[key].price,key,offer,()=>{offer=!offer;while(pick.size>maxMains())pick.delete([...pick].at(-1));});if(!stockOf(DISH[key].ing))b.classList.add('sold');}
       box.innerHTML = dishList().filter(k=>!DISH[k].dessert&&(!SUZHOU||onMenu(k))).map((k) => {
         const d = DISH[k], ok = onMenu(k), st = stockOf(d.ing), nw = isNewDish(k), tr = trendOf(k);
-        const enabled=ok&&(!earlyPhase||!inspectDish&&!lookedAt.has(k));
+        const enabled=ok&&(!earlyPhase||inspectDish===k||!inspectDish&&!lookedAt.has(k));
         return `<button class="mcard ${pick.has(k) ? 'on' : ''}" data-k="${k}" ${enabled ? '' : 'disabled'}>${nw ? '<i class="newb">新</i>' : ''}${tr ? `<i class="trb ${tr}">${tr === 'hot' ? '流行' : '冷门'}</i>` : ''}${d.dessert ? '<i class="desb">甜品</i>' : ''}<img alt="" src="${dishURL(k)}"><b class="${SUZHOU&&!st?'sold':''}">${d.n}</b><span class="dt">${d.tags.map((t) => tagTiny(t)).join('')}</span>
-          <span class="need ${st < 3 ? 'low' : ''} ${inspectDish===k?'lesson-focus':''}"><img alt="" src="${ingURL(d.ing)}">${ING[d.ing].n} × ${st}</span><small>${ok ? `${WARES[d.ware].n} · ¥${d.price}` : `要先买${WARES[d.ware].n}`}</small></button>`;
+          <span class="need ${st < 3 ? 'low' : ''} ${inspectDish===k?'lesson-focus':''}" ${inspectDish===k?'data-lesson-ing':''}><img alt="" src="${ingURL(d.ing)}">${ING[d.ing].n} × ${st}</span><small>${ok ? `${WARES[d.ware].n} · ¥${d.price}` : `要先买${WARES[d.ware].n}`}</small></button>`;
       }).join('');
 const stations = {};
       const ingredients = {};
@@ -4062,13 +4061,6 @@ const stations = {};
       const lines = Object.entries(stations).map(([w, n]) => WARES[w].n + ' ' + n + ' 道');
       const low = Object.keys(ingredients).filter((ing) => stockOf(ing) < 3 * ingredients[ing]).map((ing) => ING[ing].n);
       const recipeSeen=!newRecipeLesson||Boolean(save.did.gongbaoIngredients);
-      const check=$('#menu-ingredient-check');
-      check.hidden=!inspectDish;
-      if(inspectDish){
-        const ing=DISH[inspectDish].ing;
-        check.innerHTML=`${uiIcon(ingURL(ing))}<b>${ING[ing].n}</b><span>家里有 ${stockOf(ing)} 份</span>`;
-        check.onclick=()=>{lookedAt.add(inspectDish);inspectDish=null;sfx.tap();render();};
-      }
       $('#menu-ok').disabled=!recipeSeen||Boolean(earlyPhase&&lookedAt.size<earlyDishes.length)||teaLesson&&!drinkPick.has('jasmine');
       $('#menu-plan').textContent = !recipeSeen?'先点宫保鸡丁，看看它要什么食材。':[dailyNote(), lines.length && '分工 ' + lines.join(' · '),
         Object.entries(stations).some(([, n]) => n > 1) && '同一炊具一次做一道。',
@@ -4079,7 +4071,11 @@ const stations = {};
       $('#menu-count').textContent = `已选 ${pick.size} / ${maxMains()} 道`;
       box.querySelectorAll('.mcard').forEach((b) => b.addEventListener('click', () => {
         const k = b.dataset.k;
-        if(earlyPhase){if(!inspectDish&&!lookedAt.has(k)){pick.add(k);inspectDish=k;sfx.tap();render();}return;}
+        if(earlyPhase){
+          if(inspectDish===k){lookedAt.add(k);inspectDish=null;sfx.tap();render();}
+          else if(!inspectDish&&!lookedAt.has(k)){pick.add(k);inspectDish=k;sfx.tap();render();}
+          return;
+        }
         if(newRecipeLesson&&!save.did.gongbaoIngredients){
           if(k==='gongbao'){did('gongbaoIngredients');persist();sfx.tap();render();}
           return;
@@ -4123,14 +4119,20 @@ const stations = {};
   const special = () => { if(SUZHOU)return MARKET_DISCOUNT_ITEM;const ks=marketIngs();return ks[(save.day*7+3)%ks.length]; };
   const dayHash = (k) => { let x = save.day * 131 + [...k].reduce((a, c) => a * 31 + c.charCodeAt(0), 7); x = Math.imul(x ^ (x >>> 13), 1274126177); return Math.abs(x ^ (x >>> 16)) % 1000; };
   const priceRate = (k) => [0.8, 0.9, 1, 1, 1.1, 1.3][dayHash(k) % 6]; // 每天价钱有涨有跌
-  const priceOf = (k) => (k === special() ? Math.ceil(ING[k].price / 2) : Math.max(1, Math.round(ING[k].price*(SUZHOU?1.5:priceRate(k)))));
+  const marketBase=k=>Math.max(1,Math.round(ING[k].price*(SUZHOU?1.5:1)));
+  const priceOf=k=>k===special()?Math.ceil(ING[k].price/2):Math.max(1,Math.round(marketBase(k)*(SUZHOU&&save.day===1&&k==='peanut'?1.17:priceRate(k))));
+  const marketOrder=(a,b)=>Number(priceOf(b)<marketBase(b))-Number(priceOf(a)<marketBase(a));
   function mktLeft(k) { // 每样今天只有这么多
     if (!save.mkt || save.mkt.day !== save.day) save.mkt = { day: save.day, left: {} };
     if (save.mkt.left[k] == null) save.mkt.left[k] = k.endsWith('_seed') ? 12 + dayHash(k) % 10 : 8 + dayHash(k) % 9;
     return save.mkt.left[k];
   }
   function openMarket() {
-    if(SUZHOU){openGardenMarket();return;}
+    if(SUZHOU){
+      if(firstMarketClosed()){toast('今天的采购练习已完成，明早再来。',1900);return;}
+      if(save.day===1&&['seed','market-intro'].includes(farmPhase())){openFirstDayMarket();return;}
+      openGardenMarket();return;
+    }
     G.paused = true;
     const sp = special();
     const box = $('#market-list');
@@ -4168,85 +4170,125 @@ const stations = {};
     show('market');
   }
 
+  function openFirstDayMarket(){
+    G.paused=true;
+    const seed='peanut',seedCount=3,seedCost=seedCount*SEED_PRICE[seed];
+    const step=farmPhase()==='seed'?0:save.dayOneMarketStep||1;
+    const seeds=step<2,discount=step===2||step===3;
+    const focus=discount?'tofu':'peanut';
+    const copy=[
+      '担担面用花生。买齐 3 颗花生种子，回去能种三格。',
+      '种子买齐了。点「菜摊」，再买麻婆豆腐和担担面要用的食材。',
+      '豆腐今天打折，排在菜摊前面。先点「家里有」，看看库存。',
+      '划掉的是平常售价。点「买 1 份」，把特价豆腐收进储藏室。',
+      '还要给担担面备花生，点花生这一行。',
+      '点花生的「家里有」。今天它比平常贵，早市价格每天会浮动。',
+      '点「买 1 份」备花生。买齐就回去播种，明早再逛早市。'
+    ];
+    const advance=()=>{
+      save.dayOneMarketStep=step+1;
+      if(step===0)setFarmPhase('market-intro');else persist();
+      openFirstDayMarket();
+    };
+    const box=$('#market-list'),tabs=$('#market-tabs');
+    box.dataset.lesson='day-one';box.dataset.locked='true';
+    $('#market-coins').textContent='存款 ¥'+save.coins;
+    const tip=$('#market-lesson');tip.hidden=false;tip.textContent=(step+1)+' / 7 · '+copy[step];
+    $('#market-next').hidden=true;$('#market-ok').hidden=true;
+    tabs.hidden=step===0;
+    tabs.innerHTML=`<button type="button" aria-pressed="${seeds}" disabled>种子摊</button><button type="button" data-stall="food" aria-pressed="${!seeds}" ${step===1?'data-first-market':'disabled'}>菜摊</button>`;
+    if(step===1)tabs.querySelector('[data-first-market]').onclick=()=>{sfx.tap();advance();};
+    if(seeds){
+      const left=mktLeft(seed+'_seed'),finished=step===1;
+      box.innerHTML=`<div class="mrow seed ${finished?'':'lesson-row'}"><img alt="" src="${ingURL(seed)}"><div><b>花生种子</b><small>手上 ${save.seeds[seed]||0} 颗 · 摊上 ${left} 颗</small></div><span class="mp">¥${SEED_PRICE[seed]}/颗</span><button type="button" class="buy1" data-seed="1" ${finished?'disabled':'data-first-market'}>${finished?'已买齐':'买齐 3 颗 · ¥'+seedCost}</button></div>`;
+      if(!finished)box.querySelector('[data-first-market]').onclick=()=>{
+        if(save.coins<seedCost||left<seedCount){toast('存款或种子数量不足。');return;}
+        save.coins-=seedCost;save.mkt.left[seed+'_seed']-=seedCount;save.seeds[seed]=(save.seeds[seed]||0)+seedCount;
+        save.dayOneSeed=seed;save.farmLessonSown=0;did('seed');sfx.coin();advance();
+      };
+    }else{
+      const rows=[...new Set(marketIngs())].sort((a,b)=>marketOrder(a,b)||Number(b===special())-Number(a===special()));
+      box.innerHTML=rows.map(key=>{
+        const price=priceOf(key),base=marketBase(key),left=mktLeft(key),active=key===focus;
+        const read=active&&(step===2||step===5),choose=active&&step===4,buy=active&&(step===3||step===6);
+        const tags=price<base?'<span class="tag-sp">今日折扣</span>':price>base?'<span class="tag-up">今日偏贵</span>':'';
+        const count='家里有 '+stockOf(key)+' 份';
+        const name=choose?`<button type="button" class="lesson-focus" data-first-market>${ING[key].n}</button>`:`<b>${ING[key].n}</b>`;
+        const own=read?`<button type="button" class="market-stock lesson-focus" data-first-market>${count}</button>`:`<b class="market-stock">${count}</b>`;
+        const sale=mains(menuNow()).filter(k=>DISH[k].ing===key).map(k=>DISH[k].n).join('、');
+        return `<div class="mrow ${active?'lesson-row':''} ${price<base?'sp':''}" data-food="${key}"><img alt="" src="${ingURL(key)}"><div>${name}${tags}<small>${own} · 摊上 ${left} 份${sale?' · 做 '+sale:''}</small></div><span class="mp">¥${price}${price<base?'<s>¥'+base+'</s>':''}</span><button type="button" class="buy1" ${buy?'data-first-market':'disabled'}>买 1 份</button></div>`;
+      }).join('');
+      box.querySelector('[data-first-market]').onclick=()=>{
+        if(step!==3&&step!==6){sfx.tap();advance();return;}
+        const price=priceOf(focus);
+        if(save.coins<price||!mktLeft(focus)){toast('存款或摊上库存不足。');return;}
+        save.coins-=price;save.mkt.left[focus]--;save.stock[focus]=stockOf(focus)+1;
+        did('buy');sfx.coin();
+        if(step===3){did('marketDiscount');advance();return;}
+        for(const flag of ['marketStock','marketPlan','marketOrdinary','dayOneMarketDone'])did(flag);
+        delete save.dayOneMarketStep;setFarmPhase('plant');closeActivity();
+      };
+    }
+    show('market');fitPanels();
+    const active=box.querySelector('.lesson-row');
+    box.scrollTop=active?active.offsetTop-box.offsetTop:0;
+  }
+
   function openGardenMarket(section) {
-    const phase=farmPhase(),coupon=phase==='seed',intro=phase==='market-intro',seedLesson=phase==='seed-shop',stockLesson=phase==='shop-three';
+    const phase=farmPhase(),seedLesson=phase==='seed-shop',stockLesson=phase==='shop-three';
     if(phase==='market-two'){openSecondDayMarket();return;}
     const tour=[
       {key:'marketStock',tab:'food',title:'1 / 3 看库存',body:'「家里有」是储藏室存量，「摊上」是今天还能买的数量。',next:'看哪道菜要用'},
       {key:'marketPlan',tab:'food',title:'2 / 3 对照菜单',body:'看每样食材能做哪道菜。「还差」已扣掉家中存量，别的食材也可以买来备用。',next:'看固定特价'},
-      {key:'marketDiscount',tab:'deal',title:'3 / 3 认折扣',body:'划线是普通价格。豆腐是这里的固定特价。',next:'开始采购'},
+      {key:'marketDiscount',tab:'food',title:'3 / 3 认折扣',body:'划线是普通价格。豆腐是这里的固定特价。',next:'开始采购'},
     ];
-    const regular={key:'marketOrdinary',tab:'food',title:'补一份花生',body:'花生用来做担担面。'};
-    const stage=intro?[{...tour[1],title:'看看今天做什么',body:'看菜品需要的食材和家里还剩多少。',next:'去看特价'},tour[2],regular]:tour;
-    const step=!coupon&&!seedLesson&&!stockLesson&&(intro||save.day>=3)?stage.find(item=>!save.did[item.key]):null;
-    if(intro&&!step){setFarmPhase('plant');closeActivity();return;}
-    const locked=coupon||intro||seedLesson;
-    const tradeStep=intro&&['marketDiscount','marketOrdinary'].includes(step?.key);
-    const tab=coupon||seedLesson?'seeds':stockLesson?'food':intro?step.tab:section||step?.tab||'food';
-    const modes=[['seeds','种子摊'],['food','菜摊'],['deal','固定特价']];
+    const step=!seedLesson&&!stockLesson&&save.day>=3?tour.find(item=>!save.did[item.key]):null;
+    const tab=seedLesson?'seeds':stockLesson?'food':section||step?.tab||'food';
+    const modes=[['seeds','种子摊'],['food','菜摊']];
     const short=farmShortages(),goals=farmMarketTargets(),deal=special();
-    const target=step?.key==='marketOrdinary'?'peanut':deal;
     const marketPrice=priceOf;
-    const trainingVoucher=tradeStep&&(save.coins<marketPrice(target)||!mktLeft(target));
     G.paused=true;
     $('#toast').classList.remove('show');
     const tabs=$('#market-tabs');
-    tabs.hidden=coupon||seedLesson||stockLesson;
+    tabs.hidden=seedLesson||stockLesson;
     tabs.replaceChildren(...modes.map(([k,name])=>{
       const button=document.createElement('button');button.textContent=name;button.dataset.stall=k;
-      button.setAttribute('aria-pressed',String(k===tab));button.disabled=intro&&k!==tab;button.onclick=()=>openGardenMarket(k);return button;
+      button.setAttribute('aria-pressed',String(k===tab));button.onclick=()=>openGardenMarket(k);return button;
     }));
     const lesson=$('#market-lesson'),next=$('#market-next');
     lesson.hidden=false;
-    lesson.innerHTML=coupon?'<b>种子摊</b> 教学券可领三颗。每颗种一格，成熟后收成才能拿去做菜。'
-      :tradeStep?`<b>${step.title}</b> ${target===deal?'画线的是平时售价。':'花生用来做担担面。'}${trainingVoucher?'用练习券领 1 份':'买 1 份'}${ING[target].n}。`:step&&tab===step.tab?`<b>${step.title}</b> ${step.body}`:tab==='seeds'?'<b>种子摊</b> 看手上还有几颗，按空地数量买种。'
-      :tab==='deal'?'划线是普通价格。豆腐是固定特价。':'按菜单补货，也可以买其他食材备用。';
-    next.hidden=!step||tab!==step.tab||tradeStep;next.textContent=step?.next||'';
-    next.onclick=()=>{if(step&&!tradeStep){did(step.key);if(intro&&step.key==='marketPlan')did('marketStock');persist();openGardenMarket();}};
+    lesson.innerHTML=step&&tab===step.tab?`<b>${step.title}</b> ${step.body}`:tab==='seeds'?'<b>种子摊</b> 看手上还有几颗，按空地数量买种。'
+      :'按菜单补货。固定特价和其他食材在同一栏。';
+    next.hidden=!step||tab!==step.tab;next.textContent=step?.next||'';
+    next.onclick=()=>{if(step){did(step.key);persist();openGardenMarket();}};
     $('#market-coins').textContent='存款 ¥'+save.coins;
-    const button=(k,n,label,left,cost,seed=false)=>`<button class="buy1" data-k="${k}" data-n="${n}" ${seed?'data-seed="1"':''} ${n>0&&left>=n&&save.coins>=n*cost&&(!intro||tradeStep&&k===target&&n===1)?'':'disabled'}>${label}</button>`;
+    const button=(k,n,label,left,cost,seed=false)=>`<button class="buy1" data-k="${k}" data-n="${n}" ${seed?'data-seed="1"':''} ${n>0&&left>=n&&save.coins>=n*cost?'':'disabled'}>${label}</button>`;
     const seedLine=k=>{
       const left=mktLeft(k+'_seed'), cost=SEED_PRICE[k];
-      const info=coupon?'一颗一格 · 明天收成':seedLesson?'先买一包，再回第一畦补种。':'手上 '+(save.seeds[k]||0)+' 颗 · 摊上 '+left+' 颗';
+      const info=seedLesson?'先买一包，再回第一畦补种。':'手上 '+(save.seeds[k]||0)+' 颗 · 摊上 '+left+' 颗';
       return `<div class="mrow seed"><img alt="" src="${ingURL(k)}"><div><b>${ING[k].n}种子</b><small>${info}</small></div>
-        ${coupon?button(k,3,'领 3 颗',3,0,true):seedLesson?button(k,3,save.coins<3||left<3?'领补种包':'买一包 · ¥3',Math.max(left,3),save.coins<3||left<3?0:cost,true):`<span class="mp">¥${cost}/颗</span>${button(k,3,'买 3',left,cost,true)}${button(k,9,'买 9',left,cost,true)}`}</div>`;
+        ${seedLesson?button(k,3,save.coins<3||left<3?'领补种包':'买一包 · ¥3',Math.max(left,3),save.coins<3||left<3?0:cost,true):`<span class="mp">¥${cost}/颗</span>${button(k,3,'买 3',left,cost,true)}${button(k,9,'买 9',left,cost,true)}`}</div>`;
     };
     const foodLine=k=>{
       const p=marketPrice(k),left=mktLeft(k),wanted=goals[k]||0,missing=short[k]||0;
       const recipes=menuNow().filter(d=>DISH[d].ing===k).map(d=>DISH[d].n);
-      const amount=Math.min(missing,left,Math.floor(save.coins/p)), standard=Math.max(1,Math.round(ING[k].price*1.5));
+      const amount=Math.min(missing,left,Math.floor(save.coins/p)),standard=marketBase(k);
       const low=missing?` <b class="market-short">还差 ${missing} 份</b>`:'';
-      return `<div class="mrow ${k===deal?'sp':''} ${!left?'out':''}"><img alt="" src="${ingURL(k)}"><div><b>${ING[k].n}</b>${k===deal?'<span class="tag-sp">固定特价</span>':''}
+      return `<div class="mrow ${k===deal?'sp':''} ${!left?'out':''}"><img alt="" src="${ingURL(k)}"><div><b>${ING[k].n}</b>${p<standard?'<span class="tag-sp">'+(k===deal?'固定特价':'今日折扣')+'</span>':p>standard?'<span class="tag-up">今日偏贵</span>':''}
         <small><b class="market-stock">家里有 ${stockOf(k)} 份</b> · 摊上 ${left} 份${low}</small><small class="market-recipe">${recipes.length?'今日做 '+recipes.join('、')+(wanted?' · 备 '+wanted+' 份':''):k==='tealeaf'?'可泡茶':'今天菜单没用到 · 可备用'}</small></div>
-        <span class="mp">¥${p}${k===deal?`<s>¥${standard}</s>`:''}</span>${tradeStep?button(k,1,trainingVoucher?'用练习券领 1 份':'买 1 份',trainingVoucher?Math.max(1,left):left,trainingVoucher?0:p):button(k,1,'买 1',left,p)+(amount>1?button(k,amount,'补 '+amount,left,p):button(k,5,'买 5',left,p))}</div>`;
+        <span class="mp">¥${p}${p<standard?`<s>¥${standard}</s>`:''}</span>${button(k,1,'买 1',left,p)+(amount>1?button(k,amount,'补 '+amount,left,p):button(k,5,'买 5',left,p))}</div>`;
     };
-    const foods=tradeStep?[target]:tab==='deal'?[deal].filter(Boolean):[...new Set(marketIngs())].sort((a,b)=>Number(Boolean(short[b]))-Number(Boolean(short[a])));
+    const foods=[...new Set(marketIngs())].sort((a,b)=>marketOrder(a,b)||Number(Boolean(short[b]))-Number(Boolean(short[a])));
     const box=$('#market-list');
     box.dataset.lesson=step&&tab===step.tab?step.key:'';
-    box.dataset.locked=String(intro);
-    box.innerHTML=tab==='seeds'?prog().seeds.map(seedLine).join(''):foods.map(foodLine).join('');
+    box.dataset.locked=String(seedLesson);
+    box.innerHTML=tab==='seeds'?(seedLesson?['chili']:prog().seeds).map(seedLine).join(''):foods.map(foodLine).join('');
     box.querySelectorAll('.buy1').forEach(choice=>choice.onclick=()=>{
       const {k}=choice.dataset,n=Number(choice.dataset.n),seed=Boolean(choice.dataset.seed),stockKey=seed?k+'_seed':k;
-      if(coupon){save.seeds[k]=(save.seeds[k]||0)+n;save.farmLessonSown=0;did('seed');sfx.coin();
-        if(!save.did.marketDiscount&&save.day===1){setFarmPhase('market-intro');openGardenMarket();}
-        else{setFarmPhase('plant');closeActivity();}
-        return;
-      }
       if(seedLesson&&seed){
         const left=mktLeft(stockKey),price=left>=n&&save.coins>=n*SEED_PRICE[k]?n*SEED_PRICE[k]:0;
         if(price){save.mkt.left[stockKey]-=n;save.coins-=price;}
         save.seeds[k]=(save.seeds[k]||0)+n;did('buySeedLesson');setFarmPhase('market-two');sfx.coin();openGardenMarket();return;
-      }
-      if(intro&&(!tradeStep||seed||k!==target||n!==1))return;
-      if(tradeStep){
-        const cost=trainingVoucher?0:marketPrice(k),left=mktLeft(stockKey);
-        if(!trainingVoucher&&(save.coins<cost||left<1))return;
-        if(left>0)save.mkt.left[stockKey]--;
-        save.coins-=cost;save.stock[k]=stockOf(k)+1;
-        did('buy');did(step.key);sfx.coin();
-        if(step.key==='marketOrdinary'){setFarmPhase('plant');closeActivity();}
-        else{persist();openGardenMarket();}
-        return;
       }
       const cost=(seed?SEED_PRICE[k]:priceOf(k))*n;
       if(save.coins<cost||mktLeft(stockKey)<n)return;
@@ -4255,9 +4297,9 @@ const stations = {};
       else{save.stock[k]=stockOf(k)+n;did('buy');}
       persist();sfx.coin();openGardenMarket(tab);
     });
-    $('#market-ok').textContent=coupon?'先回农场':stockLesson||phase==='buy'?'备料完毕':'离开早市';
-    $('#market-ok').disabled=locked||stockLesson&&Object.keys(short).some(k=>mktLeft(k)>0&&save.coins>=priceOf(k));
-    $('#market-ok').hidden=locked;
+    $('#market-ok').textContent=stockLesson||phase==='buy'?'备料完毕':'离开早市';
+    $('#market-ok').disabled=seedLesson||stockLesson&&Object.keys(short).some(k=>mktLeft(k)>0&&save.coins>=priceOf(k));
+    $('#market-ok').hidden=seedLesson;
     $('#market-ok').onclick=stockLesson?()=>{save.prepThreeDone=true;setFarmPhase('done');closeActivity();}:null;
     show('market');
   }
@@ -4271,7 +4313,7 @@ const stations = {};
     const missing=short[target]||0,price=priceOf(target),left=mktLeft(target);
     const quantity=step===4?Math.max(1,Math.min(missing||1,left,Math.floor(save.coins/price))):1;
     const voucher=step>=3&&(left<quantity||save.coins<price*quantity);
-    const ordinary=Math.max(1,Math.round(ING[target].price*1.5));
+    const ordinary=marketBase(target);
     const recipes=mains(menuNow()).filter(key=>DISH[key].ing===target).map(key=>DISH[key].n);
     const instructions=[
       '点「家里有」，这里数的是储藏室里的食材。刚收的菜也会记进去。',
@@ -4288,11 +4330,12 @@ const stations = {};
     const status=(key,label,isTarget)=>isTarget
       ? `<button type="button" class="${key} lesson-focus" data-market-read>${label}</button>`
       : `<b class="${key}">${label}</b>`;
-    box.innerHTML=`<div class="mrow ${target===deal?'sp':''}"><img alt="" src="${ingURL(target)}"><div><b>${ING[target].n}</b>${target===deal?status('tag-sp','固定特价',step===2):''}
+    box.innerHTML=`<div class="mrow lesson-row ${target===deal?'sp':''}"><img alt="" src="${ingURL(target)}"><div><b>${ING[target].n}</b>${target===deal?status('tag-sp','固定特价',step===2):''}
       <small>${status('market-stock','家里有 '+stockOf(target)+' 份',step===0)} · 摊上 ${left} 份 ${status('market-short','还差 '+missing+' 份',step===1)}</small>
       <small class="market-recipe">今日做 ${recipes.join('、')||'备用'}</small></div>
       <span class="mp">¥${price}${target===deal?'<s>¥'+ordinary+'</s>':''}</span>
-      <button type="button" class="buy1" data-k="${target}" data-n="${quantity}" ${step<3?'disabled':''}>${voucher?'用练习券领 ':'买 '}${quantity} 份</button></div>`;
+      <button type="button" class="buy1" data-k="${target}" data-n="${quantity}" ${step<3?'disabled':''}>${voucher?'用练习券领 ':'买 '}${quantity} 份</button></div>`+
+      [...new Set(marketIngs())].filter(key=>key!==target).map(key=>`<div class="mrow ${key===deal?'sp':''}"><img alt="" src="${ingURL(key)}"><div><b>${ING[key].n}</b>${key===deal?'<span class="tag-sp">固定特价</span>':''}<small>家里有 ${stockOf(key)} 份 · 摊上 ${mktLeft(key)} 份</small></div><span class="mp">¥${priceOf(key)}</span><button type="button" class="buy1" disabled>买 1 份</button></div>`).join('');
     const advance=()=>{save.marketTwoStep=step+1;persist();openSecondDayMarket();};
     const field=box.querySelector('[data-market-read]');
     if(field)field.onclick=()=>{sfx.tap();advance();};
@@ -4329,12 +4372,28 @@ const stations = {};
     { type: 'bunny', size: 1, plan: [{dish:REGULAR_DISH,...(SUZHOU?{req:{t:'no',top:'辣油'}}:{})}], when: 'prevFed', arrival: 47 },
     { type: 'panda', size: 1, plan: [{ want: '面' }], when: 'empty', arrival: 75 },
   ];
+  const DAY1_FOUR_TOP={type:'shiba',size:4,arrival:109,family:true};
+  function earlyFamilyPlan(){
+    const stock=Object.fromEntries(mains(menuNow()).map(k=>[k,stockOf(DISH[k].ing)]));
+    const available=mains(menuNow()).filter(canCook);
+    const choices=[];
+    for(let i=0;i<4;i++){
+      const prefer=i%2===0?'mapo':REGULAR_DISH;
+      const dish=stock[prefer]>0?prefer:available.find(k=>stock[k]>0);
+      if(!dish)return null;
+      choices.push({dish});stock[dish]--;
+    }
+    return choices;
+  }
   function scriptSpawn() {
     const sc = G.script; if (!sc.length) return;
     const nx = sc[0], last = G.lastScripted, since = G.t - (G.lastSpawnT || 0);
     if (SUZHOU) {
-      if(sc.length===DAY1.length-1&&!save.did.wash&&(G.customers.some(c=>c.id===1)||G.tables.some(t=>t.dirty)||G.plates.dirty||G.waiter.hands.some(h=>h.kind==='plate')))return;
-      if (G.t >= nx.arrival && spawnCustomer(nx)) sc.shift();
+      if(nx===DAY1[1]&&!save.did.wash&&(G.customers.some(c=>c.id===1)||G.tables.some(t=>t.dirty)||G.plates.dirty||G.waiter.hands.some(h=>h.kind==='plate')))return;
+      if(G.t<nx.arrival)return;
+      const plan=nx.family?earlyFamilyPlan():nx.plan;
+      if(nx.family&&!plan){sc.shift();return;}
+      if(spawnCustomer(nx.family?{...nx,plan}:nx))sc.shift();
       return;
     }
     const ok = nx.when === 'start' ? G.t > 1.5
@@ -4354,8 +4413,14 @@ const stations = {};
   function spawnCustomer(sc) {
     if (G.customers.filter(c=>inLine(c)||c.state==='approach'||c.state==='checkingMenu').length >= QSPOTS.length) return null;
     const type = sc ? sc.type==='critic'?CRITIC:EASTER_BY_ID[sc.type]||CT.find((t) => t.id === sc.type) : chooseType();
-    let size = sc ? sc.size : pick(type.sizes); if (!sc && save.day <= 3) size = Math.min(size, 2);
-    if(!sc&&SUZHOU)size=Math.min(size,Math.max(...G.tables.map(t=>t.size)));
+    let size=sc?sc.size:pick(type.sizes);
+    if(!sc&&SUZHOU){
+      const capacity=Math.max(...G.tables.map(t=>t.size));
+      const family=capacity>=4&&type.kind==='menu'&&G.t>22&&!G.customers.some(c=>c.size===4&&(inLine(c)||c.state==='approach'||c.state==='checkingMenu'));
+      if(family&&(!G.largePartySeen||Math.random()<(G.burstGuests>0?.45:.28)))size=4;
+      else if(size>=4&&!family)size=pick(type.sizes.filter(n=>n<4));
+      size=Math.min(size,capacity);
+    }else if(!sc&&save.day<=3)size=Math.min(size,2);
     const start=SUZHOU?ENTRY_STAIRS:DOOR;
     const budgets=Array.from({length:size},()=>type.budget??(type===CRITIC?84:sc?44:Math.round(rand(...GUEST_BUDGETS[type.id]))));
     const c = { id: G.nextId++, type, size, state: 'enter', x: start.x, y: start.y, path: [], hearts: 5, timer: 0, table: null, script: sc ? sc.plan : null,
@@ -4370,6 +4435,7 @@ const stations = {};
     if(SUZHOU){
       c.state='approach';c.path=findPath(c,ENTRY_MENU);
       if(!c.path){G.customers.pop();noWay('食单前',ENTRY_MENU);return null;}
+      if(c.size===4)G.largePartySeen=true;
       return c;
     }
     if (!wouldEat(c)) { c.state='browse';c.timer=3.2;return c; }
@@ -4513,7 +4579,7 @@ const stations = {};
     for (let i = c.members.length; i < (c.critic?2:c.size); i++) c.members.push(makeOrder(c));
     c.members = c.members.filter(Boolean);
     if (!c.members.length) { c.say = '没有想吃的……下次再来。'; c.sayT = 2.4; const t = c.table; leave(c, false); if (t) t.dirty = 0; return; }
-    c.state = 'ordering'; speak(c, 'order'); sfx.ding();
+    c.state = 'ordering'; speak(c, 'order'); if(!SUZHOU)sfx.ding();
   }
   function giveWater(c) {
     c.watered=true;addHeart(c,1);did('water');
@@ -4607,7 +4673,7 @@ const stations = {};
       w.hands.push({ kind: act.kind }); G.coins -= cf.cost; float(TEA.cx, TEA.cy - 120, `-¥${cf.cost}`, '#8a6a50'); sfx.tap();
       return;
     }
-    if (act.kind === 'water') { if (full()) return; w.hands.push({ kind: 'water' }); if(!playGameEffect('pour',.48))sfx.tap(); return; }
+    if (act.kind === 'water') { if (full()) return; w.hands.push({ kind: 'water' }); return; }
     if (act.kind === 'dump') { const wi = w.hands.findIndex((h) => h.kind === 'water'); if (wi >= 0) { w.hands.splice(wi, 1); float(WATER.x, WATER.y - 40, '把水倒掉了', '#4a7fb5'); sfx.tap(); } return; }
     if (act.kind === 'pour') { // 泡一杯客人点的饮品：站在茶水台等几秒
       if (full()) return;
@@ -4914,7 +4980,8 @@ const stations = {};
     const allowance=c.budgets?.[index]??c.budget, choices=gardenChoices(c,false,allowance);
     const preferred=choices.filter(key=>DISH[key].tags.some(tag=>taste.likes?.includes(tag)));
     if (!plan && !choices.length) return null;
-    const requested = plan?.dish || (!plan && type.kind === 'menu' ? (c.regular && choices.includes(REGULAR_DISH) ? REGULAR_DISH : pick(preferred.length?preferred:choices)) : null);
+    const houseSpecial=save.day<=2&&['shiba','raccoon','neko'].includes(type.id)&&choices.includes('mapo')&&Math.random()<.72;
+    const requested=plan?.dish||(!plan&&type.kind==='menu'?(c.regular&&choices.includes(REGULAR_DISH)?REGULAR_DISH:houseSpecial?'mapo':pick(preferred.length?preferred:choices)):null);
     const opt = requested && DISH[requested].tops.find(([name,on]) => on ? type.no?.includes(name) : type.add?.includes(name));
     const req = plan?.req || (!plan && opt && Math.random() < type.picky ? {t:opt[1] ? 'no' : 'add',top:opt[0]} : null);
     const want = type.id==='panda'?null:plan?.want || (requested ? null : type.id === 'panda' && choices.some(key=>DISH[key].tags.includes('面')) ? '面'
@@ -5235,7 +5302,7 @@ const stations = {};
   }
   function closeTea() { $('#teamenu').classList.remove('show'); if (G) G.teaOpen = false; }
   function tapCrew(p,mode) {
-    const list=mode==='shop'?[['penpen',G.waiter],...G.staff.map(a=>[a.id,a]),['laoda',{x:G.gardenChefX??LA('chef').x,y:LA('chef').y}],...(save.day>=2&&!G.dancer&&G.greeter.outing?.phase!=='away'?[['shuai',G.greeter]]:[])]:[['penpen',G.D],...Object.entries(G.D.companions||{})];
+    const list=mode==='shop'?[['penpen',G.waiter],...G.staff.map(a=>[a.id,a]),['laoda',{x:G.gardenChefX??LA('chef').x,y:LA('chef').y}],...(!G.dancer&&G.greeter.outing?.phase!=='away'?[['shuai',G.greeter]]:[])]:[['penpen',G.D],...Object.entries(G.D.companions||{})];
     const hit=list.find(([,a])=>Math.abs(p.x-a.x)<24 && a.y-p.y>24 && a.y-p.y<93);
     if(!hit)return false;
     const [id,a]=hit; G.crewTaps ||= {};G.crewTaps[id]=(G.ambientTime||0)+1.55;
@@ -5411,7 +5478,12 @@ const stations = {};
   }
   function staffArrive(sf) {
     const tk = sf.task, home = resting(sf.id) ? STAFF_DEF[sf.id].rest : STAFF_DEF[sf.id].home;
-    if (tk.kind === 'sample') { G.mischief = { who: 'laoer', actor: sf, at: G.t }; G.mischiefPlan=null; sf.task = null; return; }
+    if(tk.kind==='sample'){
+      sf.task=null;
+      if(!G.mischief){G.mischief={who:'laoer',actor:sf,at:G.t};G.snackAt=Infinity;}
+      else G.snackAt=G.t+20;
+      return;
+    }
     const goHome = () => { const pth = findPath(sf, home); if (pth) { sf.task = { kind: 'home' }; sf.path = pth; } else { noWay(STAFF_DEF[sf.id].name, home); sf.task = null; sf.path = []; sf.blockT = G.t + 2; } };
     const alive = (c) => c && c.table && c.state !== 'leaving';
     if (tk.kind === 'pickDish') {
@@ -5484,7 +5556,7 @@ const stations = {};
   const hostBusy=()=>Boolean(G.greeter.outing||G.greeter.seatJob||G.greeter.returning||G.greeter.patrol||Math.hypot(G.greeter.x-HOST_POST.x,G.greeter.y-HOST_POST.y)>12);
   const callingHost=()=>G.waiter.queue.some(task=>task.kind==='call-host');
   function startHostOuting(){
-    if(save.day<3||G.hostWentOut||G.greeter.seatJob||G.closing)return false;
+    if(G.hostWentOut||G.greeter.seatJob||G.closing)return false;
     const host=G.greeter,path=findPath(host,ENTRY_STAIRS);
     if(!path?.length)return false;
     G.hostWentOut=true;
@@ -5538,7 +5610,6 @@ const stations = {};
   }
   function updateSeatGuide(dt){
     const guide=G.greeter;
-    if(save.day<2)return;
     if(guide.outing){updateHostOuting(dt);return;}
     if(G.dancer){
       if(G.dancer.stepsOut&&G.dancer.t<=2.05)startHostOuting();
@@ -5546,7 +5617,8 @@ const stations = {};
     }
     const waiting=G.customers.some(c=>inLine(c)||c.state==='approach'||c.state==='checkingMenu');
     guide.freeSince=waiting||guide.seatJob||G.danceRequested?G.t:guide.freeSince??G.t;
-    if(!G.danceRequested&&!waiting&&!guide.seatJob&&G.t-guide.freeSince>=30&&G.t<DAY_LEN-33&&startHostOuting())return;
+    const timeToWalk=G.hostOutAt??52;
+    if(!G.danceRequested&&!guide.seatJob&&(G.t>=timeToWalk+22||G.t>=timeToWalk&&!waiting&&G.t-guide.freeSince>=9)&&G.t<DAY_LEN-26&&startHostOuting())return;
     if(!guide.seatJob&&!G.danceRequested){
       const job=nextSeatGuideJob();
       if(job){
@@ -5608,7 +5680,6 @@ const stations = {};
     const step = speed * dt;
     if(SUZHOU){
       const last=e.walkDistance||0,advanced=last+Math.min(d,step);
-      if((e===G.waiter||e===G.D)&&Math.floor(last/44)!==Math.floor(advanced/44))playGameEffect('step'+(Math.floor(advanced/44)%2),.24);
       e.walkDistance=advanced%528;
     }
     if (d <= step) { e.x = tgt.x; e.y = tgt.y; e.path.shift(); }
@@ -5627,28 +5698,26 @@ const stations = {};
   function updateMischief(dt, kitchenIdle) {
     const m = G.mischief;
     if (m) {
-      if (m.caught && G.t - m.caught >= 0.8) { G.mischief = null; return; }
+      if(m.caught&&G.t-m.caught>=.8){G.mischief=null;G.nextCrewBreak=G.t+17;return;}
       if (!m.caught && !m.hint && G.t - m.at >= 7) {
         m.hint = true;
         // 角色保留动作引导，抓包反馈使用惊叹号。
       }
       return;
     }
-    if (!G.mischiefPlan) return;
-    const plan=G.mischiefPlan;
-    const lastChance=G.soldOut || G.t>=plan.deadline || (G.script?!G.script.length:G.t>=DAY_LEN)&&!G.customers.length;
-    if (G.t<plan.earliest&&!lastChance) return;
+    if(G.t<(G.nextCrewBreak||0)||G.closing)return;
+    const [earliest,deadline]=G.napTimes?.[0]||[Infinity,Infinity];
     const worker=G.staff.find(sf=>sf.id==='laoer'&&!resting(sf.id));
-    if (worker?.task?.kind==='sample') return;
-    const workerFree=worker&&!worker.task&&!worker.hands.length&&!drinkWants().length&&!readyMeals().length;
+    if(worker?.task?.kind==='sample')return;
     const chefFree=kitchenIdle&&!G.plates.dirty&&!G.waiter.tickets.length;
-    plan.calm=(chefFree||workerFree)?(plan.calm||0)+dt:0;
-    if (!lastChance && plan.calm<plan.idle) return;
-    if (!lastChance && workerFree && plan.prefer==='laoer') {
-      const path=findPath(worker,SNACK_SPOT);
-      if(path){worker.task={kind:'sample'};worker.path=path;return;}
+    G.chefCalm=chefFree?(G.chefCalm||0)+dt:0;
+    if(G.t>=earliest&&(G.chefCalm>=4||G.t>=deadline)){
+      G.napTimes.shift();G.chefCalm=0;G.mischief={who:'laoda',at:G.t};return;
     }
-    G.mischief={who:'laoda',at:G.t};G.mischiefPlan=null;
+    if(G.t>=G.snackAt&&worker&&!worker.task&&!worker.hands.length&&!drinkWants().length&&!readyMeals().length){
+      const path=findPath(worker,SNACK_SPOT);
+      if(path){worker.task={kind:'sample'};worker.path=path;}else G.snackAt=G.t+20;
+    }
   }
   function update(dt) {
     if (!G || G.paused || G.over) return;
@@ -5661,20 +5730,24 @@ const stations = {};
     if (G.script) scriptSpawn();
     if (G.t < DAY_LEN && !G.soldOut) {
       G.spawnT -= dt;
-      if (G.script) G.spawnT = 99;
+      if (G.script&&!(G.burstGuests>0)) G.spawnT=99;
       if (G.spawnT <= 0) {
         if (!anyCookable()) { G.soldOut = true; toast('主菜售罄，招待完这几桌就打烊'); }
         else {
           const critic=G.critic&&!G.critic.spawned&&G.t>=12;
           const visit = !critic&&G.visit && !G.visit.spawned && G.t >= 15;
           const easter=SUZHOU&&!critic&&!visit&&easterParty();
-          const customer=spawnCustomer(critic?criticParty():visit?{type:'raccoon',size:4,regular:true}:easter||undefined);
+          const earlyMapo=SUZHOU&&save.day===2&&!G.earlyMapo&&menuNow().includes('mapo')&&canCook('mapo');
+          const secondDish=stockOf('tofu')>1?'mapo':canCook(REGULAR_DISH)?REGULAR_DISH:null;
+          const houseParty=earlyMapo?{type:'shiba',size:secondDish?2:1,plan:[{dish:'mapo'},...(secondDish?[{dish:secondDish}]:[])]}:null;
+          const customer=spawnCustomer(critic?criticParty():visit?{type:'raccoon',size:4,regular:true}:easter||houseParty||undefined);
+          if(customer&&houseParty&&!critic&&!visit&&!easter)G.earlyMapo=true;
           if(customer&&easter)G.easterToday=true;
           if(critic&&customer)G.critic.spawned=true;
           if (visit && customer) G.visit.spawned = customer;
           if (SUZHOU && G.burstGuests>0) {
-            if(customer){G.burstGuests--;customer.welcomeUntil=G.t+14;}
-            G.spawnT=G.burstGuests>0?rand(3.6,5.1):rand(13,19);
+            if(customer){G.burstGuests--;customer.welcomeUntil=G.t+20;}
+            G.spawnT=G.burstGuests>0?(customer?rand(1.65,2.65):.8):rand(12,17);
           } else G.spawnT = SUZHOU ? (customer ? Math.max(9,rand(25,31)-Math.min(9,(save.day-2)*1.9)-G.t/39) : 4) : rand(18, 25) - Math.min(4, G.t / 40);
         }
       }
@@ -5684,8 +5757,10 @@ const stations = {};
     for (const c of G.customers.slice()) {
       c.bob += dt * 3; if (c.sayT > 0) c.sayT -= dt;
       if(SUZHOU&&['eating','linger'].includes(c.state)&&G.t>=(c.tableAudioAt||0)&&G.t>=(G.tableAudioAt||0)){
-        c.tableAudioAt=G.t+rand(3.9,7.6);G.tableAudioAt=G.t+1.8;
-        playGameEffect(c.state==='eating'?'eat':'chat',c.state==='eating'?.26:.31);
+        const eating=c.state==='eating';
+        const played=playGameEffect(eating?'eat':'chat',eating?.26:.31);
+        c.tableAudioAt=G.t+(played?rand(3.9,7.6):.45);
+        if(played)G.tableAudioAt=G.t+1.8;
       }
       if(c.state==='approach') {
         if(moveAlong(c,146,dt)){c.state='checkingMenu';c.timer=.85;c.face=1;}
@@ -5824,15 +5899,18 @@ const stations = {};
       }
       if (sf.task || sf.hands.length) leaveStroll(sf);
     }
-    if(SUZHOU&&G.danceRequested&&!hostBusy()&&!G.closing){G.danceRequested=false;openDance();}
+    if(SUZHOU&&G.danceRequested&&(G.t>DAY_LEN-18||G.soldOut||G.closing))G.danceRequested=false;
+    if(SUZHOU&&G.danceRequested&&!hostBusy()){G.danceRequested=false;openDance();}
     if(SUZHOU&&!G.paused)updateSeatGuide(dt);
     G.floats = G.floats.filter((f) => (f.t += dt) < (f.life || 1.6));
     if (G.dancer) { G.dancer.t -= dt; if (G.dancer.t <= 0) G.dancer = null; }
-    if (!G.mischief && (G.script ? !G.script.length : (G.t >= DAY_LEN || G.soldOut)) && G.customers.length === 0 && !G.orderOpen) {
+    if (!G.mischief && (G.script ? !G.script.length&&!(G.burstGuests>0&&!G.soldOut&&G.t<DAY_LEN) : (G.t >= DAY_LEN || G.soldOut)) && G.customers.length === 0 && !G.orderOpen) {
       const cleanup = SUZHOU && (pl.dirty > 0 || G.tables.some((t) => t.dirty)
         || w.hands.some((h) => h.kind === 'plate') || G.staff.some((sf) => sf.hands.some((h) => h.kind === 'plate')));
-      if (!cleanup) endDay();
-      else if (!G.closing) { G.closing = true; toast('收工前，把剩下的盘子洗完。', 3300); }
+      if(SUZHOU&&!G.hostWentOut&&!G.greeter.seatJob)startHostOuting();
+      const steppingOut=SUZHOU&&G.greeter.outing?.phase==='out';
+      if (!cleanup&&!steppingOut) endDay();
+      else if(cleanup&&!G.closing){G.closing=true;toast('收工前，把剩下的盘子洗完。',3300);}
     }
     hud();
   }
@@ -6205,8 +6283,9 @@ const stations = {};
     G.paused = true; PLOT.i = i; PLOT.msg = '';
     const phase=farmPhase();
     PLOT.lesson=['plant','harvest','harvest-three','replant'].includes(phase)?phase:null;PLOT.seedChosen=false;PLOT.energyRead=Boolean(save.did.energyTrain);
-    if(phase==='replant'){
-      const minimum=Math.min(3-(save.farmLessonReplanted||0),save.farm[i].cells.filter(cell=>!cell).length);
+    if(phase==='plant'||phase==='replant'){
+      const already=phase==='plant'?save.farmLessonSown||0:save.farmLessonReplanted||0;
+      const minimum=Math.min(3-already,save.farm[i].cells.filter(cell=>!cell).length);
       if(G.D.energy<minimum){G.D.energy=minimum;save.energyDay=save.day;save.energy=minimum;persist();}
     }
     if (!(save.seeds[PLOT.seed] > 0)) PLOT.seed = prog().seeds.find((k) => save.seeds[k] > 0) || null;
@@ -6215,8 +6294,8 @@ const stations = {};
   function plantCell(j) {
     const f = save.farm[PLOT.i], k = PLOT.seed;
     if (f.cells[j] || !k || !(save.seeds[k] > 0)) return false;
-    if(PLOT.lesson&&(!['plant','replant'].includes(PLOT.lesson)||farmPhase()!==PLOT.lesson||!PLOT.seedChosen||PLOT.lesson==='replant'&&!PLOT.energyRead))return false;
-    if(SUZHOU&&!PLOT.bulk&&farmPhase()!=='plant'&&!spend())return false;
+    if(PLOT.lesson&&(!['plant','replant'].includes(PLOT.lesson)||farmPhase()!==PLOT.lesson||!PLOT.seedChosen||!PLOT.energyRead))return false;
+    if(SUZHOU&&!PLOT.bulk&&!spend())return false;
     save.seeds[k]--; f.cells[j] = { k, ready: save.day + 1 }; did('plant');
     if(farmPhase()==='replant'){
       save.farmLessonReplanted=(save.farmLessonReplanted||0)+1;
@@ -6235,25 +6314,25 @@ const stations = {};
     const planting=PLOT.lesson==='plant'||PLOT.lesson==='replant';
     const harvesting=PLOT.lesson==='harvest'||PLOT.lesson==='harvest-three';
     const finished=Boolean(PLOT.lesson&&farmPhase()!==PLOT.lesson);
-    const energy=$('#plot-energy-intro');energy.hidden=PLOT.lesson!=='replant'||PLOT.energyRead;
+    const energy=$('#plot-energy-intro');energy.hidden=!planting||PLOT.energyRead;
     energy.onclick=()=>{PLOT.energyRead=true;did('energyTrain');did('energy');persist();sfx.tap();renderPlot();};
-    const canPlant=!PLOT.lesson||planting&&!finished&&PLOT.seedChosen&&(PLOT.lesson!=='replant'||PLOT.energyRead);
+    const canPlant=!PLOT.lesson||planting&&!finished&&PLOT.seedChosen&&PLOT.energyRead;
     $('#plot-grid').innerHTML = f.cells.map((c, j) => {
       if (!c) return `<button class="pc empty" data-j="${j}" ${canPlant?'':'disabled'}>${PLOT.seed ? `<img class="ghost" alt="" src="${ingURL(PLOT.seed)}">` : ''}</button>`;
       const r = cellRipe(c);
       return `<button class="pc ${r ? 'ripe' : 'grow'}" data-j="${j}"><img alt="" src="${cropURL(c.k, r)}"><small>${r ? ING[c.k].n + ' 熟了' : '明天熟'}</small></button>`;
     }).join('');
-    $('#plot-seeds').innerHTML = prog().seeds.map((k) => `<button class="sd ${PLOT.seed === k ? 'on' : ''}" data-k="${k}" ${save.seeds[k] > 0&&(!PLOT.lesson||planting&&!finished&&(PLOT.lesson!=='replant'||PLOT.energyRead)) ? '' : 'disabled'}><img alt="" src="${ingURL(k)}"><b>${ING[k].n}种子</b><i>×${save.seeds[k] || 0}</i></button>`).join('');
+    $('#plot-seeds').innerHTML = prog().seeds.map((k) => `<button class="sd ${PLOT.seed === k ? 'on' : ''}" data-k="${k}" ${save.seeds[k] > 0&&(!PLOT.lesson||planting&&!finished&&PLOT.energyRead&&(PLOT.lesson!=='plant'||!save.dayOneSeed||k===save.dayOneSeed)) ? '' : 'disabled'}><img alt="" src="${ingURL(k)}"><b>${ING[k].n}种子</b><i>×${save.seeds[k] || 0}</i></button>`).join('');
     const hb = $('#plot-harvest'), fb = $('#plot-fill');
     const done=$('#plot-ok');done.disabled=Boolean(PLOT.lesson&&!finished);
     hb.disabled = !ripeN||Boolean(PLOT.lesson&&(!harvesting||finished)); hb.textContent = ripeN ? `收菜 ${ripeN} 格（用 1 体力）` : '还没熟';
     fb.hidden=Boolean(PLOT.lesson);
     fb.disabled = !emptyN || !PLOT.seed||Boolean(PLOT.lesson); fb.textContent = PLOT.seed && emptyN ? `空地全种${ING[PLOT.seed].n}` : '种满';
     const firstSowingDone=SUZHOU&&save.day===1&&farmPhase()==='wait'&&PLOT.i===0;
-    $('#plot-tip').textContent = farmPhase() === 'plant' ? '辣椒已种 ' + (save.farmLessonSown || 0) + ' / 3，明早一起收。' : firstSowingDone?'三格都种下了，明早来收。':PLOT.msg || (ripeN ? '熟了！点「收菜」一起收' : emptyN && PLOT.seed ? '先选种子，再点空地种下' : emptyN ? '没有种子了，去早市买' : '都种上了，明天来收');
+    $('#plot-tip').textContent = farmPhase() === 'plant' ? (ING[save.dayOneSeed||PLOT.seed]?.n||'种子')+'已种 '+(save.farmLessonSown||0) + ' / 3，明早一起收。' : firstSowingDone?'三格都种下了，明早来收。':PLOT.msg || (ripeN ? '熟了！点「收菜」一起收' : emptyN && PLOT.seed ? '先选种子，再点空地种下' : emptyN ? '没有种子了，去早市买' : '都种上了，明天来收');
     if(PLOT.lesson&&!finished&&planting){
       const count=PLOT.lesson==='plant'?save.farmLessonSown||0:save.farmLessonReplanted||0;
-      $('#plot-tip').textContent=!energy.hidden?'点体力牌，看看种田要花多少体力。':!PLOT.seedChosen?'先点辣椒种子。收一畦用 1 点，手种一格用 1 点，体力每天回满。':'点空地播种 · '+count+' / 3'+(PLOT.lesson==='replant'?' · 还剩 '+G.D.energy+' 点体力':' · 首次练习免体力');
+      $('#plot-tip').textContent=!energy.hidden?'点体力牌，看看种田要花多少体力。':!PLOT.seedChosen?'先选刚买的种子。点种一格用 1 点体力，种下后第二天成熟。':'点空地播种 · '+count+' / 3 · 还剩 '+G.D.energy+' 点体力';
     }
     $('#plot-grid').querySelectorAll('.pc').forEach((b) => { b.onclick = () => {
       if(b.disabled)return;
@@ -6276,7 +6355,7 @@ const stations = {};
   }
   $('#plot-harvest').addEventListener('click', plotHarvest);
   $('#plot-fill').addEventListener('click', () => { let n = 0; const teaching=farmPhase()==='plant',limit=teaching ? 3-(save.farmLessonSown||0):Infinity;
-  if(SUZHOU&&!teaching&&!spend())return;PLOT.bulk=true;save.farm[PLOT.i].cells.forEach((c,j)=>{if(n<limit&&plantCell(j))n++;});PLOT.bulk=false; PLOT.msg = n ? `种下 ${n} 格` : ''; if (n) sfx.ding(); renderPlot(); });
+  if(SUZHOU&&!spend())return;PLOT.bulk=true;save.farm[PLOT.i].cells.forEach((c,j)=>{if(n<limit&&plantCell(j))n++;});PLOT.bulk=false; PLOT.msg = n ? `种下 ${n} 格` : ''; if (n) sfx.ding(); renderPlot(); });
   $('#plot-ok').addEventListener('click', () => { $('#plot').classList.remove('show'); did('plotok'); persist(); if (G) G.paused = false; });
   // 多个按钮的选择框（比如种什么）
   function choose(title, opts) {
@@ -7076,7 +7155,7 @@ const stations = {};
   function positionServiceLabels() {
     const ink=[];
     const protect=(x,y,w,h)=>ink.push({x:x-w/2,y:y-h,w,h});
-    if(save.day>=2&&G.greeter.outing?.phase!=='away')protect(G.greeter.x,G.greeter.y,49,82);
+    if(G.greeter.outing?.phase!=='away')protect(G.greeter.x,G.greeter.y,49,82);
     for(const sf of G.staff)protect(sf.x,sf.y,47*K(sf.y),86*K(sf.y));
     protect(G.gardenChefX??LA('chef').x,LA('chef').y-35,53,53);
     for(const c of G.customers){
@@ -7776,7 +7855,8 @@ const stations = {};
     const button = $('#yard-task-go');
     const travel = goal.place && G.D.task === goal.place && G.D.path.length > 0;
     button.disabled = Boolean(travel);
-    button.textContent=travel?'正在前往':goal.place?'去'+goal.place.name:goal.action==='decorate'?'试试装修':goal.action==='energy'?'看体力':goal.action==='visit'?'找老赤':'看食单';
+    button.hidden=goal.action==='open';
+    button.textContent=travel?'正在前往':goal.place?'去'+goal.place.name:goal.action==='decorate'?'试试装修':goal.action==='energy'?'看体力':goal.action==='visit'?'找老赤':'今日菜单';
     const jobs=['wait','pond-wait','free'].includes(goal.key)?farmEnergyJobs():[];
     const energy=$('#yard-energy-tip'), tip=jobs.length?'体力还剩 '+G.D.energy+' 点 · 还能'+jobs.join('、'):'';
     if(energy.textContent!==tip)energy.textContent=tip;
@@ -7943,7 +8023,7 @@ const stations = {};
   function gardenLight(){
     if(G?.mode!=='shop')return {dusk:0,night:0};
     const progress=G.t/(save.day===1?155:DAY_LEN);
-    return {dusk:Math.min(1,Math.max(0,(progress-.32)/.28)),night:Math.min(1,Math.max(0,(progress-.51)/.30))};
+    return {dusk:Math.min(1,Math.max(0,(progress-.30)/.20)),night:Math.min(1,Math.max(0,(progress-.51)/.30))};
   }
   function traceGardenDoor(open){
     if(!open){
@@ -7957,7 +8037,12 @@ const stations = {};
   }
   function paintGardenAmbient(paint,w,h,{dusk,night}) {
     if(!dusk)return;
-    paint.fillStyle='rgba(190,104,56,'+(dusk*.14*(1-night))+')';paint.fillRect(0,0,w,h);
+    const warm=dusk*(1-night)**1.6;
+    const light=paint.createLinearGradient(w*.74,0,w*.22,h);
+    light.addColorStop(0,'rgba(255,193,83,'+(warm*.39)+')');
+    light.addColorStop(.52,'rgba(242,142,66,'+(warm*.31)+')');
+    light.addColorStop(1,'rgba(198,86,53,'+(warm*.26)+')');
+    paint.fillStyle=light;paint.fillRect(0,0,w,h);
     if(!night)return;
     paint.fillStyle='rgba(44,49,83,'+(night*.28)+')';paint.fillRect(0,0,w,h);
   }
@@ -8073,6 +8158,15 @@ const stations = {};
     }
     paint.restore();
   }
+  function drawNapLetters(nap){
+    ctx.save();
+    for(let i=0;i<3;i++){
+      const phase=((G.t-nap.at)*.48+i*.24)%1;
+      ctx.globalAlpha=Math.sin(phase*Math.PI)*.96;
+      label(i?'z':'Z',CHEF_NAP.x+31+phase*35,CHEF_NAP.y-67-phase*42,23+phase*13,'#fff2cf','#60483f',3.6);
+    }
+    ctx.restore();
+  }
   function drawShopScene() {
     if (GREY) drawGreyBase(); else { drawRoom(); if (!SUZHOU && !ART_B()) sideFill(); } // B 背景自带两侧延伸；旧图才镜像
 
@@ -8101,7 +8195,7 @@ const stations = {};
     });
     if (SUZHOU) {
       if (G.staff.some((sf) => sf.id === 'laoer')) items.push({ y: 555, d: () => spr('d_catbed', 441, 564, 63) });
-      if(save.day>=2&&!G.dancer&&G.greeter.outing?.phase!=='away')items.push({y:G.greeter.y,d:drawHost});
+      if(!G.dancer&&G.greeter.outing?.phase!=='away')items.push({y:G.greeter.y,d:drawHost});
       else crewIdle('shuai', false);
     }
     else if (ART_ROOM() && !GREY) {
@@ -8158,6 +8252,7 @@ const stations = {};
     if (G.mischief) {
       const m = G.mischief, p = m.who === 'laoda' ? CHEF_NAP : m.actor;
       const x=p.x+(m.who==='laoda'?65:32),y=p.y-(m.who==='laoda'?105:111);
+      if(SUZHOU&&m.who==='laoda'&&!m.caught)drawNapLetters(m);
       if(m.caught&&(!SUZHOU||reserveInk({x:x-28,y:y-14,w:56,h:28})))label('！',x,y,26,'#fff0cf','#8c5546');
       if (m.caught && m.who === 'laoer') {
         ctx.fillStyle = '#cda05e'; const t = (G.t - m.caught) / 0.8;
@@ -8195,7 +8290,7 @@ const stations = {};
     $('#b-letters').hidden=!SUZHOU||save.day<3;
     $('#b-critic').hidden=!SUZHOU||G.mode!=='day'||!save.invite;
     $('#b-letters').classList.toggle('newdot',Boolean(save.mail));
-    $('#b-staff').style.display = staffIds().length ? '' : 'none'; $('#b-invent').style.display = G.mode === 'day' && (ideaNow() || practiceDishes().length) ? '' : 'none'; $('#b-invent').classList.toggle('newdot', !!ideaNow()); $('#b-menu').classList.toggle('newdot', !!save.menuNew && G.mode === 'day'); $('#b-dance').style.display = prog().dance ? '' : 'none';
+    $('#b-staff').style.display = staffIds().length ? '' : 'none'; $('#b-invent').style.display = G.mode === 'day' && (ideaNow() || practiceDishes().length) ? '' : 'none'; $('#b-invent').classList.toggle('newdot', !!ideaNow()); $('#b-menu').classList.toggle('newdot', !!save.menuNew && G.mode === 'day'); $('#b-dance').style.display = SUZHOU||prog().dance ? '' : 'none';
 
     if (G.mode === 'day') {
       if (YARD) refreshYardTask();
@@ -8209,7 +8304,7 @@ const stations = {};
     }
     $('#h-coin').textContent = `¥ ${G.coins}`;
     $('#h-rep').textContent = `口碑 ${G.rep >= 0 ? '+' : ''}${G.rep}`;
-    $('#h-time').style.width = `${G.script ? (G.script.length + G.customers.length) / (DAY1.length + 1) * 100 : Math.max(0, 1 - G.t / DAY_LEN) * 100}%`;
+    $('#h-time').style.width = `${G.script ? Math.min(100,(G.script.length+G.customers.length)/(DAY1.length+1)*100) : Math.max(0,1-G.t/DAY_LEN)*100}%`;
     $('#h-q').textContent = `动作 ${G.waiter.queue.length}/${MAXQ}`;
     const bell=$('#b-host-call'), outing=G.greeter.outing;
     bell.hidden=!SUZHOU||outing?.phase!=='away';
@@ -8218,8 +8313,10 @@ const stations = {};
       bell.style.left=pos.x+'px';bell.style.top=pos.y+'px';bell.disabled=callingHost();
     }
     const db = $('#b-dance');
-    db.disabled = G.danceCD > 0 || Boolean(G.danceRequested)||G.closing;
-    db.textContent = G.danceRequested?'等老赤开舞':G.danceCD > 0 ? `跳舞 ${Math.ceil(G.danceCD)}s` : '揽客舞';
+    const danceReady=danceUnlocked();
+    db.disabled=!danceReady||G.danceCD>0||Boolean(G.danceRequested)||G.closing||G.soldOut||G.t>DAY_LEN-18;
+    db.title=danceReady?'招来一波客人并增加耐心':'洗完第一桌的碗，就能请老赤跳舞。';
+    db.textContent=!danceReady&&SUZHOU?'跳舞 · 洗碗后':G.danceRequested?'等老赤开舞':G.danceCD>0?`跳舞 ${Math.ceil(G.danceCD)}s`:'跳舞揽客';
   }
   function show(id) {
     if(id!=='hud-screen')setYardMenu(false);
@@ -8679,6 +8776,7 @@ const stations = {};
     if(G?.mode!=='day')return;
     const lesson=YARD&&teachingFarm();
     if(lesson&&save.ck?.day!==save.day){toast(lesson.msg,2900);return;}
+    if(SUZHOU&&save.day===1){openShop();return;}
     ask(farmOpeningQuestion(),'开店').then(ok=>ok&&openShop());
   });
   $('#b-pantry').addEventListener('click', openPantry);
@@ -9107,12 +9205,13 @@ const stations = {};
   $('#p-resume').addEventListener('click', () => { G.paused = false; show('hud-screen'); });
   $('#p-look').style.display = 'none'; // 换样子改成在地图上照镜子
   $('#p-quit').addEventListener('click', () => { ask('回到存档列表？今天的进度不会保存。', '回去').then((ok) => { if (ok) { G = null; renderSaves(); show('title'); } }); });
+  const danceUnlocked=()=>SUZHOU?(save.day>=2||Boolean(save.did.wash)):prog().dance;
   function finishDance(){
-    G.dancer={t:4,stepsOut:SUZHOU&&save.day>=3&&!G.hostWentOut&&G.t<DAY_LEN-33&&Math.random()<.30};G.danceCD=42;sfx.dance();
-    if(SUZHOU){G.burstGuests=5;G.spawnT=1;G.danceTaught=true;G.rep++;toast('人气 +1');did('dance');}
+    G.dancer={t:4,stepsOut:SUZHOU&&!G.hostWentOut&&G.t<DAY_LEN-26&&(G.t>=(G.hostOutAt||52)||Math.random()<.30)};G.danceCD=42;sfx.dance();
+    if(SUZHOU){G.burstGuests=8;G.spawnT=.65;G.danceTaught=true;G.rep++;toast('人气 +1 · 客人正往茶社走');did('dance');}
     for(const c of G.customers.filter(inLine)){
       addHeart(c);
-      if(SUZHOU)c.welcomeUntil=Math.max(c.welcomeUntil||0,G.t+14);
+      if(SUZHOU)c.welcomeUntil=Math.max(c.welcomeUntil||0,G.t+20);
       const a=anchor(c);float(a.x,a.y-20,'耐心回升','#bd6677','heart',1.7);
     }
   }
@@ -9136,7 +9235,7 @@ const stations = {};
     }
   };
   $('#b-dance').addEventListener('click', () => {
-    if(!G||G.mode!=='shop'||G.danceCD>0||G.paused||G.closing)return;
+    if(!G||G.mode!=='shop'||!danceUnlocked()||G.danceCD>0||G.paused||G.closing||G.soldOut||G.t>DAY_LEN-18)return;
     if(SUZHOU){if(hostBusy()){G.danceRequested=true;if(G.greeter.outing&&!callingHost())enqueue({kind:'call-host'});hud();return;}openDance();return;}
     finishDance();
   });
@@ -9267,7 +9366,7 @@ const stations = {};
   const LIM = 2;
   const DBG = { all: false, speed: 1 }; // 测试用：总是提示、加速
   const need = (k, lim = LIM) => DBG.all || (save.did[k] || 0) < lim || (G && G.idle > 8);
-  const shown = (sel) => { const e = document.querySelector(sel); return e && e.offsetParent !== null ? e : null; };
+  const shown=sel=>{const e=document.querySelector(sel);return e&&!e.hidden&&!e.closest('[inert]')&&e.offsetParent!==null?e:null;};
   function shopHint() {
     const w = G.waiter, k = G.kitchen;
     const queued = (f) => w.queue.some(f) || (w.busyAct && f(w.busyAct));
@@ -9285,7 +9384,7 @@ const stations = {};
     if (G.teaOpen) { const b = shown('#teamenu .topt.want') || shown('#teamenu .topt:not([disabled])'); return b && need('drink') ? { type: 'drink', sel: b, text: '选这个' } : null; }
     const cand = [];
     if(SUZHOU&&G.greeter.outing?.phase==='away'&&!callingHost()&&(G.idle>=8||G.t-G.greeter.outing.at>=8)&&shown('#b-host-call'))cand.push({type:'host-call',sel:shown('#b-host-call'),text:''});
-    if(SUZHOU&&prog().dance&&G.t>18&&G.danceCD<=0&&!G.danceRequested&&!G.closing&&(!save.did.dance||G.idle>=8)&&shown('#b-dance'))cand.push({type:'dance',sel:shown('#b-dance'),text:''});
+    if(SUZHOU&&danceUnlocked()&&G.t>18&&(!save.did.dance||G.idle>=8)&&shown('#b-dance:not(:disabled)'))cand.push({type:'dance',sel:shown('#b-dance:not(:disabled)'),text:''});
     for(const c of G.customers)if(c.state==='bill'&&!qT(c.table)){
       if(!SUZHOU)cand.push(T(c.table,'收钱','pay'));
       else if(save.day===1||!save.did.pay||G.idle>=8)cand.push(requestCue(c.table,'结账','pay'));
@@ -9363,6 +9462,7 @@ const stations = {};
       if (f && f.stage!=='cast') return {type:f.stage==='bite'?'reel':'cast',sel:shown('#yard-fish-action'),text:''};
       if(f||G.D.path.length||shown('#yard-catch-note:not([hidden])'))return null;
       const goal=yardGoal();
+      if(goal?.key==='open-one')return {type:'open',sel:shown('#b-open'),text:''};
       if(!teachingFarm()&&!goal?.key.endsWith('-guide'))return null;
       if(!goal.place)return {type:goal.key,sel:shown('#yard-task-go'),text:''};
       const {r,sign}=goal.place;
@@ -9414,12 +9514,14 @@ const stations = {};
     if (shown('#result.show')) return need('next') ? { type: 'next', sel: shown('#b-next'), text: '下一天' } : null;
     if(shown('#menu.show')){
       if(G.D.teaFirstPending&&!save.did.teaMenu)return {type:'menu',sel:shown('#menu [data-offer=jasmine]:not(.on)')||shown('#menu-ok:not(:disabled)'),text:''};
-      if(SUZHOU&&['menu-one','menu-two'].includes(farmPhase()))return {type:'menu',sel:shown('#menu-ingredient-check:not([hidden])')||shown('#menu .mcard:not(:disabled)')||shown('#menu-ok:not(:disabled)'),text:''};
+      if(SUZHOU&&['menu-one','menu-two'].includes(farmPhase()))return {type:'menu',sel:shown('#menu [data-lesson-ing]')||shown('#menu .mcard:not(:disabled)')||shown('#menu-ok:not(:disabled)'),text:''};
       if(SUZHOU&&farmPhase()==='menu-three'&&!save.did.gongbaoIngredients)return {type:'menu',sel:shown('#menu [data-k="gongbao"]'),text:''};
       return need('menu')?{type:'menu',sel:shown('#menu-ok'),text:''}:null;
     }
 
     if (shown('#market.show')) {
+      const first=shown('#market [data-first-market]');
+      if(first)return {type:'buy',sel:first,text:''};
       if(SUZHOU&&shown('#market-next'))return {type:'market-lesson',sel:shown('#market-next'),text:''};
       if (farmPhase() === 'seed') return { type: 'seed', sel: shown('#market .buy1[data-seed]'), text: '领种子' };
       if(farmPhase()==='market-two')return {type:'buy',sel:shown('#market [data-market-read]')||shown('#market .buy1:not(:disabled)'),text:''};
@@ -9512,7 +9614,7 @@ const stations = {};
     if(teaching&&step.dataset.type!==stepType){step.dataset.type=stepType;step.firstElementChild.textContent=info[0];step.lastElementChild.textContent=info[1];}
     el.classList.toggle('farm-finger',Boolean(h?.farmTarget));
     el.classList.toggle('visual-only',Boolean(h?.type==='catch'));
-    el.classList.toggle('form-target',Boolean(h?.sel&&['wardrobe','decor-save','decor-try'].includes(h.type)));
+    el.classList.toggle('form-target',Boolean(h?.sel&&!h.sel.classList.contains('lesson-focus')&&['menu','buy','market-lesson','seed','plot','harvest','wardrobe','decor-save','decor-try'].includes(h.type)));
     if (h && h.wx != null && G.mode === 'day') { // 地图上的新提示：不在画面里就把镜头挪过去
       const key = h.type + h.wx + ',' + h.wy;
       if (key !== lastDayHint) { lastDayHint = key; if (h.x < 80 || h.x > W - 80 || h.y < 110 || h.y > H - 60) { const D = G.D; D.manual = true; D.camGoal = { x: Math.max(0, Math.min(WORLD_W - W, h.wx - W / 2)), y: Math.max(0, Math.min(WORLD_H - H, h.wy - H / 2)) }; } }
@@ -9521,7 +9623,7 @@ const stations = {};
     let x, y, w, hh, box = false;
     if(h.sel!==lastOrderCue){
       lastOrderCue=h.sel;
-      const body=h.sel?.closest('.garden-order-body');
+      const body=h.sel?.closest('.garden-order-body, #market-list, #menu-list, .cr-right');
       if(body){const card=h.sel.getBoundingClientRect(),inner=body.getBoundingClientRect();
         if(card.bottom>inner.bottom)body.scrollTop+=(card.bottom-inner.bottom+8)/uiScale;
         else if(card.top<inner.top)body.scrollTop-=(inner.top-card.top+8)/uiScale;}
