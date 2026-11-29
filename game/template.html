@@ -376,7 +376,7 @@
   #plot-tip { margin: 2px 0; font-size: 20px; color: #3f5a2c; min-height: 28px; }
   #plot-fill, #plot-harvest, #plot-ok { font-size: 22px; min-height: 54px; border-radius: 16px; border: 0; }
   #plot-fill { background: #e2f3d6; color: #2c4a1c; } #plot-harvest { background: #f2c94c; color: #4a3010; } #plot-ok { background: #e0d3c2; }
-  #plot-fill:disabled, #plot-harvest:disabled { opacity: .45; }
+  #plot-fill:disabled, #plot-harvest:disabled, #plot-ok:disabled{opacity:.45}#plot-energy-intro:not([hidden]){background:#f4d493;border:1px solid #9d845c;border-radius:9px;min-height:46px;padding:5px 12px;color:#6f5133}
   .tiph { margin-top: 4px; font-size: 16px; color: #8a5a10; }
   .stk { display: inline-flex; align-items: center; gap: 2px; } .stk img { width: 28px; height: 28px; vertical-align: middle; }
   .wg { display: block; font-size: 15px; color: #8a5a10; font-weight: normal; } .wg img { width: 20px; height: 20px; vertical-align: middle; }
@@ -445,6 +445,8 @@
   .trial-food.dumpling i:nth-of-type(2) { left: 46px; transform: rotate(8deg); }
   .trial-food.dumpling[data-step="2"] i:first-of-type, .trial-food.dumpling[data-step="3"] i:nth-of-type(-n+2) { opacity: 1; }
   #menu-plan { margin: 5px 0 8px; }
+  #pantry-egg-count{min-height:42px;padding:4px 9px;background:#ffedc8;outline:2px solid #a86d47;border-radius:7px}
+  #menu-ingredient-check:not([hidden]){align-self:center;display:flex;align-items:center;gap:9px;background:#ffedc8;border:2px solid #a86d47;border-radius:9px;padding:5px 12px;min-height:44px}#menu-ingredient-check img{width:37px;height:28px;object-fit:contain}#menu .mcard .need.lesson-focus{outline:2px solid #aa6744;outline-offset:2px;opacity:1;background:#fff0c9}
   #menu-reserve:not([hidden]) { display: flex; align-items: center; gap: 10px; margin: 5px 0 12px; color: #685147; }
   #menu-reserve select, #decor-body select { font: inherit; padding: 5px 7px; border: 1px solid #c7a78b; border-radius: 6px; background: #fff9ee; color: #624739; }
   #decorate .card { width: 1080px; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 9px 26px; text-align: left; }
@@ -572,7 +574,7 @@
   #market-tabs button:disabled{opacity:.53;cursor:default}
   #market-list[data-locked=true][data-lesson=marketDiscount] .buy1:not(:disabled){background:#a14e3c;box-shadow:0 0 0 2px #e6b971}
   #market-list[data-locked=true][data-lesson=marketDiscount] .mrow.out{opacity:1}
-  #market-tabs[hidden],#market-next[hidden],#market-ok[hidden]{display:none}#market-tabs button[aria-pressed=true]{background:#907155;color:#fff4df}#market-lesson b{color:#8b4e32;margin-right:7px}#market .market-stock{color:#566846}#market .market-short{background:#ecd7ae;color:#7e4d26;border-radius:5px;padding:1px 5px}#market-list[data-lesson=marketStock] .market-stock,#market-list[data-lesson=marketPlan] .market-recipe,#market-list[data-lesson=marketDiscount] .mp{background:#fff1ca;border-radius:4px;color:#654422}#market-next{margin:6px;background:#a77451;color:#fffdf5}
+  #market-tabs[hidden],#market-next[hidden],#market-ok[hidden]{display:none}#market-tabs button[aria-pressed=true]{background:#907155;color:#fff4df}#market-lesson b{color:#8b4e32;margin-right:7px}#market .market-stock{color:#566846}#market .market-short{background:#ecd7ae;color:#7e4d26;border-radius:5px;padding:1px 5px}#market-list[data-lesson=marketStock] .market-stock,#market-list[data-lesson=marketPlan] .market-recipe,#market-list[data-lesson=marketDiscount] .mp{background:#fff1ca;border-radius:4px;color:#654422}#market-next{margin:6px;background:#a77451;color:#fffdf5}#market .lesson-focus{margin-inline:3px;padding:4px 6px;min-height:36px;outline:2px solid #a86d47;outline-offset:2px;background:#ffedc8;color:#654422;border-radius:5px}#market-list[data-lesson=day-two] .mrow{margin-top:8px}
   .mrow.out b{text-decoration:line-through;text-decoration-color:#9d5343;text-decoration-thickness:2px}.prow.zero{opacity:1}.prow.zero>:is(b,.cnt){text-decoration:line-through;text-decoration-color:#9d5343;text-decoration-thickness:2px}
   #dex [hidden],#album-paper[hidden]{display:none!important}
 
@@ -614,7 +616,12 @@
   @keyframes note-flash{0%,100%{box-shadow:0 0 0 2px #ffdc8b,0 0 8px #ffcb67}50%{box-shadow:0 0 0 7px #ffc3579a,0 0 21px #ffc357}}
   @media(prefers-reduced-motion:reduce){#b-dex.newdot,#b-dex2.newdot,#b-dex.newdot::after,#b-dex2.newdot::after{animation:none}}
   #dex-lesson{background:#f9e6b9;border:1px solid #c6a475;padding:8px 12px;margin:6px 0;color:#553526;border-radius:8px;font:600 18px system-ui,sans-serif}
-  #dex .fresh-tab{box-shadow:inset 0 -3px #b5734d}#dex-list .fresh-taste{outline:2px solid #ae734c;outline-offset:2px;margin:0 7px 2px 1px}#dex-list.rare-list{grid-template-columns:repeat(2,minmax(0,1fr))}#dex-list.rare-list .dx:has(.rare-portrait){display:grid;min-height:170px;grid-template-columns:105px minmax(0,1fr);column-gap:10px;align-content:start}#dex-list.rare-list .rare-portrait{grid-column:1;grid-row:1/span 9;width:103px;height:149px;object-fit:contain;align-self:start}#dex-list.rare-list .dx:has(.rare-portrait)>:not(.rare-portrait){grid-column:2}#dex-list.rare-list .kind{justify-self:start}#dex-list .rare-story{font:17px/1.45 system-ui,sans-serif;color:#74563e;margin:4px 0 6px}#dex-list .rare-story p{margin:2px 0;color:#6f6350}
+  #b-dex2.required-read{outline:2px solid #ad6645;outline-offset:1px;animation:required-note-pulse 1.2s ease-in-out infinite alternate}@keyframes required-note-pulse{from{box-shadow:0 0 0 1px #f5c27890}to{box-shadow:0 0 0 5px #f5c27880}}@media(prefers-reduced-motion:reduce){#b-dex2.required-read{animation:none}}
+  #dex .fresh-tab{box-shadow:inset 0 -3px #b5734d}#dex-list .fresh-taste{outline:2px solid #ae734c;outline-offset:2px;margin:0 7px 2px 1px}#dex>.card{max-height:min(680px,calc(100% - 24px))!important;min-width:0;width:min(1100px,95%)!important;gap:10px;padding:16px 24px}#dex>.card h2{margin:0}#dex .tabs button{min-width:0;padding-inline:14px}#dex-list{min-height:0;position:relative}
+  #dex-list.rare-list{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:max-content}
+  #dex-list.rare-list .dx:has(.rare-portrait){display:grid;min-height:170px;grid-template-columns:120px minmax(0,1fr);column-gap:12px;align-items:start}
+  #dex-list.rare-list .rare-portrait{width:120px;height:157px;object-fit:contain}
+  #dex-list .rare-note{display:flex;flex-direction:column;gap:4px;min-width:0;padding-right:6px}#dex-list .rare-note b,#dex-list .rare-note small{text-align:left}#dex-list .rare-note .kind{align-self:start}#dex-list .rare-story{font:17px/1.45 system-ui,sans-serif;color:#74563e;margin:4px 0 6px}#dex-list .rare-story p{margin:2px 0;color:#6f6350}
   #dex-lesson p{margin:3px 0;color:#634423}#dex-lesson span{font-size:16px}
   #dex:has(#dex-lesson:not([hidden])) .tabs{display:none}
   #dex:has(#dex-lesson:not([hidden]))>.card{max-width:760px;padding:17px 22px}
@@ -656,7 +663,8 @@
   #title.garden-title .title-actions #title-start{background:#995241;color:#fff6df}
   .critic-card{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr;gap:18px;align-items:center}.critic-card img{width:100%;max-height:280px;object-fit:contain;border-radius:8px}
   #b-critic[hidden]{display:none}
-  #host-choice.show{align-items:center;justify-content:center}#host-choice .host-choice-card{display:grid!important;grid-template-columns:122px minmax(0,1fr);align-items:center;gap:16px;width:min(730px,92%);padding:16px 22px}.host-choice-card img{width:122px;height:164px;object-fit:contain;transform:scale(1.35)}.host-choice-card h2{margin:0 0 8px;text-align:left}.host-modes{display:flex;gap:8px}.host-modes button{text-align:left;flex:1;margin:0;padding:8px 10px}.host-modes b,.host-modes small{display:block}.host-modes small{font:500 16px/1.3 system-ui,sans-serif;color:#685144;margin-top:3px}
+  #host-choice.show{align-items:center;justify-content:center}#host-choice .host-choice-card{display:grid!important;grid-template-columns:122px minmax(0,1fr);align-items:center;gap:16px;width:min(730px,92%);padding:16px 22px}.host-choice-card img{width:122px;height:164px;object-fit:contain;transform:scale(1.35)}.host-choice-card h2{margin:0 0 8px;text-align:left}.host-modes{display:flex;gap:8px}.host-modes button{text-align:left;flex:1;margin:0;padding:8px 10px} #host-choice-back{margin:9px 0 0}.host-modes button[aria-pressed=true]{border:2px solid #97604b;background:#f7e2c4}.host-modes b,.host-modes small{display:block}.host-modes small{font:500 16px/1.3 system-ui,sans-serif;color:#685144;margin-top:3px}
+  #b-host-call{position:absolute;transform:translate(-50%,-50%);z-index:3;pointer-events:auto;display:flex;align-items:center;gap:5px;min-height:42px;padding:5px 10px;background:#fff4d9;border:1px solid #b99568;box-shadow:0 2px 6px #5e422b38;color:#714c36;font-size:17px}#b-host-call[hidden]{display:none}#b-host-call img{width:22px;height:22px}#b-host-call:disabled{opacity:.64}
   @media(max-width:700px){.host-choice-card img{width:72px;height:105px}.host-modes small{font-size:14px}}
   #order .topping-exclusion{position:relative;display:inline-grid;place-items:center;width:32px;height:30px;border-radius:6px;background:#faecd9}
   #order .topping-exclusion img{width:25px;height:22px;object-fit:contain}
@@ -731,6 +739,7 @@
         <button class="hb" id="b-critic" hidden>去分店</button><button class="hb" id="b-letters" aria-label="书信与收藏" title="书信与收藏" hidden></button><button class="hb" id="b-pause" aria-label="暂停">暂停</button>
       </div>
 
+      <button type="button" id="b-host-call" class="shop-only" hidden aria-label="摇铃叫老赤"></button>
       <aside id="guide-step" hidden aria-live="polite"><b></b><span></span></aside><section id="yard-task" class="day-only" hidden>
         <div aria-live="polite"><small id="yard-task-progress"></small><b id="yard-task-title"></b><div id="yard-task-text"></div><small id="yard-energy-tip"></small></div><button id="yard-task-go"></button>
       </section>
@@ -756,7 +765,7 @@
         <button id="p-fullscreen">全屏</button>
         <button id="p-help">玩法指引</button>
         <button id="p-audio">声音</button>
-        <button id="p-seat-mode" type="button" aria-pressed="true">带位 · 老赤协助</button>
+        <button id="p-seat-mode" type="button" aria-pressed="true">老赤 · 带位</button>
         <button id="p-look">捏脸 / 换衣服</button>
         <button id="p-quit">回到存档列表</button>
       </div>
@@ -793,7 +802,7 @@
       <div class="card" style="width:900px">
         <h2>储藏室</h2>
         <p class="goal">一份食材做一道菜。没有食材的菜客人不会点，也选不了。</p>
-        <div id="pantry-list"></div>
+        <p id="pantry-lesson" hidden>点亮框里的鸡蛋数量。鸡蛋记在储藏室，学会煲仔饭后就能用。</p><div id="pantry-list"></div>
         <button class="primary" id="pantry-ok">关上</button>
       </div>
     </section>
@@ -809,7 +818,7 @@
     <section id="cottage-room" class="screen modal"><div class="card cottage-card"><h2>小屋</h2><div id="cottage-preview"><button id="cottage-wardrobe" aria-label="打开衣柜换装"><img id="cottage-wardrobe-img" alt="木衣柜"></button><span></span></div><p id="cottage-step"></p><div id="cottage-styles" class="activity-options"><button data-style="bamboo">竹垫</button><button data-style="jute">编织毯</button><button data-style="plum">梅花毯</button></div><button id="cottage-close">回农场</button></div></section>
     <section id="critic-station" class="screen modal"><div class="card"><h2>分店车站</h2><p id="critic-station-note"></p><button id="critic-book">约明天试菜</button><button id="critic-back">返回</button></div></section>
     <section id="critic-intro" class="screen modal"><div class="card critic-card"><img alt="" src="assets/suzhou/critic_intro_g082.webp"><div><h2>挑剔的美食评论员</h2><p>「……就这儿？」</p><p>本班结算三星<br>评论员这一桌满意</p><button id="critic-ready">开门营业</button></div></div></section>
-    <section id="host-choice" class="screen modal"><div class="card host-choice-card"><img alt="" src="assets/s_shuai.webp"><div><h2>老赤 · 分工</h2><div class="host-modes"><button data-mode="manual"><b>迎客 · 挑战</b><small>老赤招来更多客人，盆盆亲手带位。</small></button><button data-mode="assisted"><b>带位 · 休闲</b><small>客流照常，老赤替你安排空桌。</small></button></div></div></div></section>
+    <section id="host-choice" class="screen modal"><div class="card host-choice-card"><img alt="" src="assets/s_shuai.webp"><div><h2>老赤 · 分工</h2><div class="host-modes"><button data-mode="manual"><b>揽客 · 挑战</b><small>老赤帮你招客，增加人气，多赚营业额。盆盆亲自带位，忙起来更有挑战。</small></button><button data-mode="assisted"><b>带位 · 休闲</b><small>老赤帮客人安排空桌，盆盆可以慢慢招待，玩起来更休闲。</small></button></div><button type="button" id="host-choice-back" hidden>返回</button></div></div></section>
     <section id="dance-steps" class="screen modal"><div class="card activity-card"><h2>老赤揽客</h2><p id="dance-instruction"></p><div id="dance-options" class="activity-options"></div><button id="dance-close">稍后再跳</button></div></section>
     <section id="travel-album" class="screen modal" aria-label="旅行相簿">
       <div class="card travel-book">
@@ -868,7 +877,7 @@
       <div class="card" style="width:1180px">
         <h2>今日菜单</h2>
         <p class="goal"><span id="menu-count"></span>　客人只会点菜单上的菜。食材少的菜在地图上会亮起来提醒你去补。</p>
-        <p class="goal" id="menu-plan" aria-live="polite"></p>
+        <p class="goal" id="menu-plan" aria-live="polite"></p><button type="button" id="menu-ingredient-check" hidden></button>
         <div id="menu-offers" class="garden-cups" hidden></div>
         <label id="menu-reserve" hidden>熟客留桌 <select aria-label="四人桌安排"></select></label>
         <div id="menu-list"></div>
@@ -945,7 +954,7 @@
       </div>
     </section>
 
-    <div id="plot" class="modal" role="dialog" aria-modal="true" aria-label="菜地"><div class="pbox"><h3>菜地 <small id="plot-no"></small></h3><div class="pmain"><div id="plot-grid"></div><div class="pside"><p class="plbl">选种子</p><div id="plot-seeds"></div><p id="plot-tip"></p><button id="plot-fill">种满</button><button id="plot-harvest">收菜</button><button id="plot-ok">好了</button></div></div></div></div>
+    <div id="plot" class="modal" role="dialog" aria-modal="true" aria-label="菜地"><div class="pbox"><h3>菜地 <small id="plot-no"></small></h3><div class="pmain"><div id="plot-grid"></div><div class="pside"><p class="plbl">选种子</p><div id="plot-seeds"></div><p id="plot-tip"></p><button type="button" id="plot-energy-intro" hidden>看看体力</button><button id="plot-fill">种满</button><button id="plot-harvest">收菜</button><button id="plot-ok">好了</button></div></div></div></div>
     <div id="choose" class="modal" role="dialog" aria-modal="true"><div class="cbox"><h3></h3><div class="opts"></div><button class="no">算了</button></div></div>
     <div id="ask" class="modal" role="alertdialog" aria-modal="true">
       <div class="card"><p style="font-size:24px;margin:0;text-align:center;line-height:1.5"></p>
