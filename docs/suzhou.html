@@ -2340,7 +2340,7 @@ const PENPEN_SUZHOU_PREVIEW = true;
   const PREVIEW_SEASON = SUZHOU_PREVIEW && new URLSearchParams(window.location.search).get('season');
   let gardenMode = false;
   let yardMode = false;
-  const SUZHOU_RELEASE = 'G088';
+  const SUZHOU_RELEASE = 'G089';
   const BASE_SHIFT_SECONDS = 230;
   const cv = document.getElementById('game');
   let ctx = cv.getContext('2d');
@@ -3459,8 +3459,8 @@ const PENPEN_SUZHOU_PREVIEW = true;
     }
     if (regularDue() && G.tables.some(t=>t.size===4)) G.visit = { look: save.regular.look, table: save.prep?.day === save.day ? save.prep.table : null };
     buildShopGrid(G.tables);G.shiftLength=shiftSeconds(G.tables);setMode('shop');G.t=0;G.spawnT=G.critic?12:3;
-    G.script=save.day===1?[...DAY1,...(SUZHOU&&G.tables.some(t=>t.size>=4)?[DAY1_FOUR_TOP]:[])]:null;
-    G.omaAt=save.day<=3?rand(50,90):null;persist();did('open');
+    G.script=save.day===1?(SUZHOU?firstDayGuests():[...DAY1]):null;
+    G.omaAt=save.day<=3&&(!SUZHOU||save.day>1)?rand(50,90):null;persist();did('open');
   }
 
   // ---------- 白天：大地图 ----------
@@ -4399,14 +4399,34 @@ const stations = {};
   }
 
   // ---------- 顾客（一桌一伙人，1–4 位，每人各点各的） ----------
-  // 首日保留四组教学客人。苏州使用营业时刻安排到店，空桌只影响入座。
+  // 旧版首日脚本。苏州根据营业时刻安排随机客流。
   const DAY1 = [
     { type: 'shiba', size: 1, plan: [{ dish: 'mapo' }], when: 'start', arrival: 2.5 },
     { type: 'raccoon', size: 2, plan: [{ dish: REGULAR_DISH, req: { t: 'no', top: SUZHOU ? '辣油' : '香菜' } }, { dish: 'mapo' }], when: 'prevFed', arrival: 23 },
     { type: 'bunny', size: 1, plan: [{dish:REGULAR_DISH,...(SUZHOU?{req:{t:'no',top:'辣油'}}:{})}], when: 'prevFed', arrival: 47 },
     { type: 'panda', size: 1, plan: [{ want: '面' }], when: 'empty', arrival: 75 },
   ];
-  const DAY1_FOUR_TOP={type:'shiba',size:4,arrival:109,family:true};
+  function firstDayGuests(){
+    const regulars=CT.filter(type=>type.kind==='menu');
+    const available=mains(menuNow()).filter(canCook);
+    const firstDish=available.includes('mapo')?'mapo':available[0];
+    const firstType=pickW(regulars.filter(type=>!firstDish||GUEST_BUDGETS[type.id][1]>=DISH[firstDish].price));
+    const opener={type:firstType.id,size:1,plan:firstDish?[{dish:firstDish}]:undefined};
+    const practice=pickW(regulars.filter(type=>type.no?.includes('辣油')));
+    const casual=pickW(regulars);
+    const capacity=Math.max(...G.tables.map(table=>table.size));
+    const parties=[
+      {type:practice.id,size:1,plan:[{dish:REGULAR_DISH,req:{t:'no',top:'辣油'}}]},
+      {type:'panda',size:1,plan:[{}]},
+      {type:casual.id,size:pick(casual.sizes.filter(size=>size<=Math.min(3,capacity)))},
+    ];
+    if(capacity>=4)parties.push({type:pickW(regulars).id,size:4,family:true});
+    let arrival=rand(2.4,3.8);
+    return [opener,...shuffle(parties)].map((party,index)=>{
+      if(index)arrival+=rand(19,28);
+      return {...party,arrival};
+    });
+  }
   function earlyFamilyPlan(){
     const stock=Object.fromEntries(mains(menuNow()).map(k=>[k,stockOf(DISH[k].ing)]));
     const available=mains(menuNow()).filter(canCook);
@@ -4423,11 +4443,12 @@ const stations = {};
     const sc = G.script; if (!sc.length) return;
     const nx = sc[0], last = G.lastScripted, since = G.t - (G.lastSpawnT || 0);
     if (SUZHOU) {
-      if(nx===DAY1[1]&&!save.did.wash&&(G.customers.some(c=>c.id===1)||G.tables.some(t=>t.dirty)||G.plates.dirty||G.waiter.hands.some(h=>h.kind==='plate')))return;
       if(G.t<nx.arrival)return;
       const plan=nx.family?earlyFamilyPlan():nx.plan;
-      if(nx.family&&!plan){sc.shift();return;}
-      if(spawnCustomer(nx.family?{...nx,plan}:nx))sc.shift();
+      if(nx.family&&!plan||spawnCustomer({...nx,plan})){
+        sc.shift();
+        if(!sc.length)G.spawnT=rand(18,26);
+      }
       return;
     }
     const ok = nx.when === 'start' ? G.t > 1.5
@@ -4456,7 +4477,7 @@ const stations = {};
       size=Math.min(size,capacity);
     }else if(!sc&&save.day<=3)size=Math.min(size,2);
     const start=SUZHOU?ENTRY_STAIRS:DOOR;
-    const budgets=Array.from({length:size},()=>type.budget??(type===CRITIC?84:sc?44:Math.round(rand(...GUEST_BUDGETS[type.id]))));
+    const budgets=Array.from({length:size},()=>type.budget??(type===CRITIC?84:sc?.plan||sc?.regular?44:Math.round(rand(...GUEST_BUDGETS[type.id]))));
     const c = { id: G.nextId++, type, size, state: 'enter', x: start.x, y: start.y, path: [], hearts: 5, timer: 0, table: null, script: sc ? sc.plan : null,
       budget:Math.min(...budgets),budgets,members: [], say: '', sayT: 0, bob: Math.random() * 6, upset: false, watered: false, wantsWater: false,
       looks: Array.from({ length: size }, () => { const n = (GUEST_ART[type.id] || CUSTOMER_VARIANTS[type.id] || [0]).length; return n > 1 ? `${type.id}#${Math.floor(Math.random() * n)}` : type.id; }) };
@@ -5816,18 +5837,14 @@ const stations = {};
     if (G.script&&!G.closing) scriptSpawn();
     if (G.t < G.shiftLength && !G.soldOut) {
       G.spawnT -= dt;
-      if (G.script&&!(G.burstGuests>0)) G.spawnT=99;
+      if ((SUZHOU?G.script?.length:G.script)&&!(G.burstGuests>0)) G.spawnT=99;
       if (G.spawnT <= 0) {
         if (!anyCookable()) { G.soldOut = true; toast(SUZHOU?'主菜售罄，招待好店里的客人。':'主菜售罄，招待完这几桌就打烊'); }
         else {
           const critic=G.critic&&!G.critic.spawned&&G.t>=12;
           const visit = !critic&&G.visit && !G.visit.spawned && G.t >= 15;
           const easter=SUZHOU&&!critic&&!visit&&easterParty();
-          const earlyMapo=SUZHOU&&save.day===2&&!G.earlyMapo&&menuNow().includes('mapo')&&canCook('mapo');
-          const secondDish=stockOf('tofu')>1?'mapo':canCook(REGULAR_DISH)?REGULAR_DISH:null;
-          const houseParty=earlyMapo?{type:'shiba',size:secondDish?2:1,plan:[{dish:'mapo'},...(secondDish?[{dish:secondDish}]:[])]}:null;
-          const customer=spawnCustomer(critic?criticParty():visit?{type:'raccoon',size:4,regular:true}:easter||houseParty||undefined);
-          if(customer&&houseParty&&!critic&&!visit&&!easter)G.earlyMapo=true;
+          const customer=spawnCustomer(critic?criticParty():visit?{type:'raccoon',size:4,regular:true}:easter||undefined);
           if(customer&&easter)G.easterToday=true;
           if(critic&&customer)G.critic.spawned=true;
           if (visit && customer) G.visit.spawned = customer;
