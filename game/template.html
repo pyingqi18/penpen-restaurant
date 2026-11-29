@@ -268,6 +268,17 @@
   .card h2 { margin: 0; font-size: 34px; text-align: center; }
   .card button { font-size: 24px; padding: 12px; border-radius: 18px; min-height: 60px; background: #f3dcc0; font-weight: 700; }
   .card button.primary { background: #b04a3c; color: #fff; }
+  #pause .card{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;
+    width:min(570px,94%);min-width:0;max-height:calc(100% - 20px);overflow:auto;overscroll-behavior:contain;
+    padding:18px 24px;border-radius:18px;
+  }
+  #pause :is(h2,#play-build,#p-resume,#p-seat-mode,#p-quit){grid-column:1 / -1}
+  #pause h2{font-size:29px}
+  #pause #play-build{margin:0;text-align:center}
+  #pause .card button{padding:7px 11px;min-height:44px;border-radius:11px;font-size:20px}
+  #p-seat-mode[aria-pressed=true]{background:#e5ead4;color:#52633e}
+
   .stars { font-size: 64px; color: #f2b134; text-align: center; letter-spacing: 6px; }
   .stars .dim { color: #e3d6c6; }
   .card table { font-size: 22px; width: 100%; border-collapse: collapse; }
@@ -534,8 +545,14 @@
   #title.garden-title.show{grid-template-columns:minmax(300px,.85fr) minmax(540px,1fr);align-content:center;background:linear-gradient(90deg,#4c3f32c9 0%,#5e563e81 32%,#fff0 68%),url("assets/suzhou/yard_spring.jpg") center / cover no-repeat;padding:36px 64px;gap:38px}
   #title.garden-title .logo{position:relative;z-index:1;text-align:center;align-self:center;justify-self:center;max-height:100%;padding:14px 30px;border-radius:48% 51% 13px 13px;color:#fbefd1;background:#50443165}
   @font-face{font-family:"Penpen Title Ink";src:url("assets/suzhou/title-brush-g078.woff2") format("woff2");font-display:swap}
-  #title.garden-title .logo h1{font-family:"Penpen Title Ink","Kaiti SC",KaiTi,serif;font-size:76px;line-height:1.05;text-shadow:0 2px 3px #4b372d}
-  #title.garden-title .logo p{color:#fff5d5}#title.garden-title .logo img{order:0;width:148px;height:155px;object-fit:contain;margin:0 auto;display:block;}
+  #title.garden-title .logo h1{
+    display:grid;grid-template:repeat(2,.96em)/repeat(3,1em);justify-content:center;
+    font-family:"Penpen Title Ink","Kaiti SC",KaiTi,serif;font-size:clamp(56px,16vh,76px);
+    line-height:.96;text-shadow:0 2px 3px #4b372d;
+  }
+  #title.garden-title .logo h1 span:nth-child(3){grid-area:2 / 2}
+  #title.garden-title .logo h1 span:nth-child(4){grid-area:2 / 3}
+  #title.garden-title .logo p{color:#fff5d5}#title.garden-title .logo img{order:0;width:148px;height:clamp(88px,29vh,146px);object-fit:contain;margin:0 auto;display:block;}
   .title-actions{display:none}#title.garden-title .title-actions{display:grid;justify-items:stretch;gap:7px;max-width:242px;margin:10px auto;position:relative;z-index:2}
   .title-actions button{background:#fbebd3;color:#5d3829;border:1px solid #be9873;border-radius:22px;font-size:25px;padding:6px 19px}
   #title.garden-title .saves-wrap{display:none}#title.garden-title.show-saves .saves-wrap{display:block;background:#f9efdbe8;padding:14px;border:1px solid #b89b83;border-radius:15px;max-height:85vh;overflow:auto}
@@ -552,7 +569,10 @@
   #order.garden-order .dcard .dt{display:flex}
   .garden-tops .tp:not(.on){text-decoration:none;color:#684a38}.garden-tops .tp:not(.on)::before{content:none}
   .garden-tops .tp{min-height:40px}.garden-actions{padding:2px 0 4px}
-  #market-tabs[hidden],#market-next[hidden]{display:none}#market-tabs button[aria-pressed=true]{background:#907155;color:#fff4df}#market-lesson b{color:#8b4e32;margin-right:7px}#market .market-stock{color:#566846}#market .market-short{background:#ecd7ae;color:#7e4d26;border-radius:5px;padding:1px 5px}#market-list[data-lesson=marketStock] .market-stock,#market-list[data-lesson=marketPlan] .market-recipe,#market-list[data-lesson=marketDiscount] .mp{background:#fff1ca;border-radius:4px;color:#654422}#market-next{margin:6px;background:#a77451;color:#fffdf5}
+  #market-tabs button:disabled{opacity:.53;cursor:default}
+  #market-list[data-locked=true][data-lesson=marketDiscount] .buy1:not(:disabled){background:#a14e3c;box-shadow:0 0 0 2px #e6b971}
+  #market-list[data-locked=true][data-lesson=marketDiscount] .mrow.out{opacity:1}
+  #market-tabs[hidden],#market-next[hidden],#market-ok[hidden]{display:none}#market-tabs button[aria-pressed=true]{background:#907155;color:#fff4df}#market-lesson b{color:#8b4e32;margin-right:7px}#market .market-stock{color:#566846}#market .market-short{background:#ecd7ae;color:#7e4d26;border-radius:5px;padding:1px 5px}#market-list[data-lesson=marketStock] .market-stock,#market-list[data-lesson=marketPlan] .market-recipe,#market-list[data-lesson=marketDiscount] .mp{background:#fff1ca;border-radius:4px;color:#654422}#market-next{margin:6px;background:#a77451;color:#fffdf5}
   .mrow.out b{text-decoration:line-through;text-decoration-color:#9d5343;text-decoration-thickness:2px}.prow.zero{opacity:1}.prow.zero>:is(b,.cnt){text-decoration:line-through;text-decoration-color:#9d5343;text-decoration-thickness:2px}
   #dex [hidden],#album-paper[hidden]{display:none!important}
 
@@ -579,7 +599,8 @@
   #creator.painted-creator .cr-name{color:#724e37;font-size:25px}
   #creator.painted-creator .cr-right{min-width:0;padding:11px 16px;background:#fbf3e6;border:1px solid #cfae8c;border-radius:13px}
   #creator.painted-creator header{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}#creator.painted-creator header h2{margin:0}
-  #creator.painted-creator .paint-row{display:grid;grid-template-columns:62px 1fr;align-items:center;gap:8px;margin:6px 0}
+  #creator.painted-creator .paint-row{display:grid;grid-template-columns:74px minmax(0,1fr);align-items:center;gap:8px;margin:6px 0}
+  #creator.painted-creator .paint-row>b{font-size:17px;word-break:keep-all}
   .paint-options{display:flex;gap:7px;flex-wrap:wrap}.paint-chip{display:inline-block;width:21px;height:21px;border-radius:50%;background:var(--swatch);border:1px solid #825d48}
   #creator .paint-options button{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;font:600 19px system-ui,sans-serif!important;min-height:44px;padding:5px 9px;color:#654633}
   #creator .paint-options button[aria-pressed=true]{border-color:#a75e50;background:#f8dece}
@@ -640,7 +661,7 @@
   <div id="ui">
     <section id="title" class="screen">
       <div class="logo">
-        <h1>盆盆餐厅</h1>
+        <h1 aria-label="盆盆餐厅"><span>盆</span><span>盆</span><span>餐</span><span>厅</span></h1>
         <p>苏式首店</p><div class="title-actions"><button id="title-start">回到茶社</button><button id="title-new">新开茶社</button><button id="saves-toggle" aria-expanded="false">存档</button></div>
         <img id="logo-cat" alt="盆盆">
       </div>
@@ -721,6 +742,7 @@
         <button id="p-fullscreen">全屏</button>
         <button id="p-help">玩法指引</button>
         <button id="p-audio">声音</button>
+        <button id="p-seat-mode" type="button" aria-pressed="true">带位 · 帅老头协助</button>
         <button id="p-look">捏脸 / 换衣服</button>
         <button id="p-quit">回到存档列表</button>
       </div>
