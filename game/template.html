@@ -101,11 +101,28 @@
   #hud-screen.mode-day.suzhou #b-open{background:#947353;color:#fff5e4}
 
 
-  #b-yard-more{display:none}
-  #yard-more-menu{display:contents}
+  #b-yard-more,.yard-menu-heading,#yard-menu-coins{display:none}
+  #yard-more-menu,.yard-menu-group{display:contents}
   #hud-screen.mode-day.suzhou #b-yard-more{display:inline-block}
   #hud-screen.mode-day.suzhou #yard-more-menu{display:none}
-  #hud-screen.mode-day.suzhou.yard-more-open #yard-more-menu{display:grid;grid-template-columns:repeat(2,max-content);gap:6px;position:absolute;right:0;top:50px;padding:7px;background:#f8edd8;border:1px solid #ac8e6a;border-radius:9px;box-shadow:0 4px 9px #4d362869}
+  #hud-screen.mode-day.suzhou.yard-more-open #yard-more-menu{
+    display:grid;gap:10px;position:absolute;right:0;top:calc(100% + 8px);width:min(376px,calc(var(--yard-ui-width,1280px) - 24px));
+    max-height:var(--yard-menu-height,420px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y;
+    padding:11px 12px 13px;background:#f8edd8;border:1px solid #ac8e6a;border-radius:12px;box-shadow:0 5px 18px #4d36284d;
+  }
+  #hud-screen.mode-day.suzhou .yard-menu-group{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  #hud-screen.mode-day.suzhou .yard-menu-heading{display:block;grid-column:1 / -1;color:#795e4b;font-size:16px;font-weight:700}
+  #hud-screen.mode-day.suzhou #yard-more-menu .hb{width:100%;white-space:normal;font-size:18px}
+  #hud-screen.mode-day.suzhou .hud.l{max-width:calc(100% - 300px);min-width:0}
+  #hud-screen.mode-day.suzhou .hud.l .chipbox{white-space:nowrap}
+  #hud-screen.mode-day.suzhou #h-day{display:flex;min-width:0;max-width:244px;gap:6px;align-items:center}
+  #hud-screen.mode-day.suzhou #h-day-name{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  #h-day-date{white-space:nowrap} #hud-screen.mode-shop #h-day-date::before{content:" · "}
+  #hud-screen.mode-day.suzhou #b-open,#hud-screen.mode-day.suzhou .hud.r{white-space:nowrap}
+  #hud-screen.mode-day.suzhou.yard-hud-compact #h-save{display:none}
+  #hud-screen.mode-day.suzhou.yard-hud-compact #yard-menu-coins{display:block;color:#795e4b;font:600 16px system-ui,sans-serif}
+  #hud-screen.mode-day.suzhou.yard-hud-narrow .hud.l{max-width:calc(100% - 265px)}
+  #hud-screen.mode-day.suzhou.yard-hud-narrow .hud .chipbox,#hud-screen.mode-day.suzhou.yard-hud-narrow .hud.r .hb{font-size:16px;padding-inline:6px;min-width:42px}
   /* 点单面板 */
   #hud-screen.mode-day .shop-only, #hud-screen.mode-shop .day-only { display: none !important; }
   .hb.primary { background: #b04a3c; color: #fff; }
@@ -444,6 +461,16 @@
   #yard-task-progress:empty,#yard-energy-tip:empty{display:none}#yard-energy-tip{display:block;color:#596449;font:600 16px/1.3 system-ui,sans-serif;margin-top:4px}#cottage-step,#cr-instruction{color:#645633;background:#f4e4be;padding:6px 10px;border-radius:7px;font:600 18px system-ui,sans-serif}#cr-instruction{margin:4px 0}
   #yard-task-text { font-size: 19px; line-height: 1.35; }
   #yard-task button { min-height: 48px; padding: 6px 9px; white-space: nowrap; }
+  #hud-screen.mode-day.suzhou #yard-task:not([hidden]){
+    left:50%;bottom:9px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 22px);
+    gap:10px;padding:7px 10px;
+  }
+  #hud-screen.mode-day.suzhou #yard-task-progress:not(:empty){display:inline;margin-right:8px;font-size:15px}
+  #hud-screen.mode-day.suzhou #yard-task-title{font-size:19px}
+  #hud-screen.mode-day.suzhou #yard-task-text{font-size:16px}
+  #hud-screen.mode-day.suzhou #yard-task button{min-height:43px;font-size:18px}
+  #hud-screen.mode-day.suzhou .yard-menu-group button[hidden]{display:none}
+
   .guide-card { width: 850px; text-align: left; }
   .guide-tabs { display:flex; gap: 8px; flex-wrap: wrap; }
   .guide-tabs button[aria-pressed="true"] { background:#936c4b; color:#fff7ea; }
@@ -632,7 +659,7 @@
 
     <section id="hud-screen" class="screen">
       <div id="note-scrim" aria-hidden="true"></div><div class="hud l">
-        <div class="chipbox" id="h-day"></div>
+        <div class="chipbox" id="h-day"><span id="h-day-name"></span><span id="h-day-date"></span></div>
         <div class="chipbox shop-only" id="h-coin"></div>
         <div class="chipbox shop-only" id="h-rep"></div>
         <div class="chipbox shop-only" id="h-q"></div>
@@ -643,15 +670,28 @@
         <div id="h-timebox" class="shop-only" title="今天剩余营业时间"><div id="h-time"></div></div>
         <button class="hb shop-only" id="b-dex2">笔记</button><div id="note-callout" role="status">发现新习惯了，点笔记看看</div>
         <button class="hb shop-only" id="b-dance">帅老头跳舞</button>
-        <button class="hb day-only" id="b-help">玩法</button><button class="hb day-only" id="b-mimi" hidden>咪咪</button>
-        <button class="hb day-only" id="b-yard-more" aria-expanded="false">备料</button>
-        <div id="yard-more-menu">        <button class="hb day-only" id="b-staff">安排店员</button>
-        <button class="hb day-only" id="b-menu">今日菜单</button>
-        <button class="hb day-only" id="b-pantry">储藏室</button>
-        <button class="hb day-only" id="b-decor" style="display:none">装修</button>
-        <button class="hb day-only" id="b-invent" style="display:none">试菜</button>
+        <button class="hb day-only" id="b-yard-more" type="button" aria-expanded="false" aria-controls="yard-more-menu">院务</button>
+        <div id="yard-more-menu" class="day-only" role="group" aria-label="院务">
+          <div id="yard-menu-coins"></div>
+          <div class="yard-menu-group">
+            <span class="yard-menu-heading">备料</span>
+            <button class="hb day-only" id="b-menu">今日菜单</button>
+            <button class="hb day-only" id="b-pantry">储藏室</button>
+            <button class="hb day-only" id="b-invent" style="display:none">试菜</button>
+          </div>
+          <div class="yard-menu-group">
+            <span class="yard-menu-heading">茶社</span>
+            <button class="hb day-only" id="b-decor" style="display:none">装修</button>
+            <button class="hb day-only" id="b-staff">安排店员</button>
+            <button class="hb day-only" id="b-mimi" hidden>咪咪</button>
+            <button class="hb day-only" id="b-shuai" type="button" hidden>帅老头</button>
+          </div>
+          <div class="yard-menu-group">
+            <span class="yard-menu-heading">查看</span>
+            <button class="hb day-only" id="b-dex">笔记</button>
+            <button class="hb day-only" id="b-help">玩法</button>
+          </div>
         </div>
-        <button class="hb day-only" id="b-dex">笔记</button>
         <button class="hb day-only primary" id="b-open">开店营业</button>
         <button class="hb" id="b-letters" aria-label="书信与收藏" title="书信与收藏" hidden></button><button class="hb" id="b-pause" aria-label="暂停">暂停</button>
       </div>
@@ -723,6 +763,11 @@
     </section>
 
 
+    <section id="shuai-yard" class="screen modal"><div class="card activity-card">
+      <h2>石桌小聚</h2><p id="shuai-yard-state"></p><p id="shuai-yard-mood"></p>
+      <div class="activity-options"><button id="shuai-tea" type="button">一起喝茶</button><button id="shuai-dumpling" type="button">一起包饺子</button></div>
+      <button id="shuai-yard-close" type="button">回院子</button>
+    </div></section>
     <section id="mimi-chores" class="screen modal"><div class="card activity-card"><h2>田边的咪咪</h2><p id="mimi-state"></p><progress id="mimi-energy" aria-label="咪咪体力" max="4" value="4"></progress><p>选一件想做的事。每次用咪咪自己的 1 点体力，明早恢复。</p><div id="mimi-options" class="activity-options"></div><button id="mimi-close">回农场</button></div></section>
     <section id="energy-guide" class="screen modal"><div class="card activity-card"><h2>清晨体力</h2><p id="energy-info"></p><b id="energy-jobs"></b><p>教学领取的三格播种免体力。往后，播种、收一畦菜、采茶、收蛋或收一次鱼各用 1 点。逐格点种按格算，整畦播种按次算。走路、逛早市、装修和营业不用体力。</p><p>体力和钓鱼次数每天早上重置。咪咪有自己的 4 点体力，每天最多钓两次鱼。</p><button id="energy-close">明白了</button></div></section>
     <section id="cottage-room" class="screen modal"><div class="card cottage-card"><h2>小屋</h2><div id="cottage-preview"><button id="cottage-wardrobe" aria-label="打开衣柜换装"><img id="cottage-wardrobe-img" alt="木衣柜"></button><span></span></div><p id="cottage-step"></p><div id="cottage-styles" class="activity-options"><button data-style="bamboo">竹垫</button><button data-style="jute">编织毯</button><button data-style="plum">梅花毯</button></div><button id="cottage-close">回农场</button></div></section>
