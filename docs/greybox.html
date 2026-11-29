@@ -608,17 +608,11 @@
   #creator .paint-options img{width:42px;height:54px;object-fit:contain}#creator .paint-options small{font-size:13px}
   #creator.painted-creator .go{min-height:46px;font-size:22px;margin-top:7px}
 
-  #note-scrim,#note-callout{display:none}
-  #hud-screen.note-gated #note-scrim{display:block;position:absolute;inset:0;background:#20152270;pointer-events:auto;z-index:19}
-  #hud-screen.note-gated .hud.r{z-index:20}#hud-screen.note-gated #coach{z-index:21}
-  #hud-screen.note-gated .hud.r button:not(#b-dex2){pointer-events:none;opacity:.65}
-  #hud-screen.note-gated #b-dex2{position:relative;background:#ffe7b3;color:#442e23;animation:note-flash 1.4s ease-in-out infinite}
-  #hud-screen.note-gated #note-callout{display:block;position:absolute;right:22px;top:56px;background:#fff1ce;color:#5b3b2f;font:700 20px system-ui,sans-serif;padding:9px 13px;border:1px solid #cfa36e;border-radius:10px;white-space:nowrap}
   #b-dex2.newdot,#b-dex.newdot{animation:note-flash 1.4s ease-in-out infinite}
   #b-dex2.newdot::after,#b-dex.newdot::after{animation:note-new 1.7s ease-in-out infinite}
   @keyframes note-new{50%{box-shadow:0 0 0 4px #ffc66d78}}
   @keyframes note-flash{0%,100%{box-shadow:0 0 0 2px #ffdc8b,0 0 8px #ffcb67}50%{box-shadow:0 0 0 7px #ffc3579a,0 0 21px #ffc357}}
-  @media(prefers-reduced-motion:reduce){#b-dex.newdot,#b-dex2.newdot,#b-dex.newdot::after,#b-dex2.newdot::after{animation:none}#hud-screen.note-gated #b-dex2{animation:none;box-shadow:0 0 0 4px #ffcc79}}
+  @media(prefers-reduced-motion:reduce){#b-dex.newdot,#b-dex2.newdot,#b-dex.newdot::after,#b-dex2.newdot::after{animation:none}}
   #dex-lesson{background:#f9e6b9;border:1px solid #c6a475;padding:8px 12px;margin:6px 0;color:#553526;border-radius:8px;font:600 18px system-ui,sans-serif}
   #dex .fresh-tab{box-shadow:inset 0 -3px #b5734d}#dex-list .fresh-taste{outline:2px solid #ae734c;outline-offset:2px;margin:0 7px 2px 1px}#dex-list.rare-list{grid-template-columns:repeat(2,minmax(0,1fr))}#dex-list.rare-list .dx:has(.rare-portrait){display:grid;min-height:170px;grid-template-columns:105px minmax(0,1fr);column-gap:10px;align-content:start}#dex-list.rare-list .rare-portrait{grid-column:1;grid-row:1/span 9;width:103px;height:149px;object-fit:contain;align-self:start}#dex-list.rare-list .dx:has(.rare-portrait)>:not(.rare-portrait){grid-column:2}#dex-list.rare-list .kind{justify-self:start}#dex-list .rare-story{font:17px/1.45 system-ui,sans-serif;color:#74563e;margin:4px 0 6px}#dex-list .rare-story p{margin:2px 0;color:#6f6350}
   #dex-lesson p{margin:3px 0;color:#634423}#dex-lesson span{font-size:16px}
@@ -679,7 +673,7 @@
     <section id="creator" class="screen"></section>
 
     <section id="hud-screen" class="screen">
-      <div id="note-scrim" aria-hidden="true"></div><div class="hud l">
+      <div class="hud l">
         <div class="chipbox" id="h-day"><span id="h-day-name"></span><span id="h-day-date"></span></div>
         <div class="chipbox shop-only" id="h-coin"></div>
         <div class="chipbox shop-only" id="h-rep"></div>
@@ -689,7 +683,7 @@
       </div>
       <div class="hud r">
         <div id="h-timebox" class="shop-only" title="今天剩余营业时间"><div id="h-time"></div></div>
-        <button class="hb shop-only" id="b-dex2">笔记</button><div id="note-callout" role="status">发现新习惯了，点笔记看看</div>
+        <button class="hb shop-only" id="b-dex2">笔记</button>
         <button class="hb shop-only" id="b-dance">帅老头跳舞</button>
         <button class="hb day-only" id="b-yard-more" type="button" aria-expanded="false" aria-controls="yard-more-menu">院务</button>
         <div id="yard-more-menu" class="day-only" role="group" aria-label="院务">
@@ -2305,7 +2299,7 @@ const PENPEN_SUZHOU_PREVIEW = false;
   const PREVIEW_SEASON = SUZHOU_PREVIEW && new URLSearchParams(window.location.search).get('season');
   let gardenMode = false;
   let yardMode = false;
-  const SUZHOU_RELEASE = 'G080';
+  const SUZHOU_RELEASE = 'G081';
   const DAY_LEN = SUZHOU ? 230 : 150; // 每天营业秒数
   const cv = document.getElementById('game');
   let ctx = cv.getContext('2d');
@@ -2622,6 +2616,25 @@ const PENPEN_SUZHOU_PREVIEW = false;
     calico_round_soft:{eye:[[149.5,73,5,3.5],[164,72.4,2.5,3.3]],paw:[173,131],legs:[128,188]},
     calico_round_point:{eye:[[147.4,80.3,5,3.6],[163.8,79.9,2.5,3.4]],paw:[169,135],legs:[128,190]},
   };
+  const PENPEN_STEP_EYES={
+    "silver_tabby_slim_soft":[[[146,73.1,4.8,3.6],[163.2,72.5,2.4,3.4]],[[146.9,73.2,4.8,3.6],[161.8,72.5,2.4,3.4]]],
+    "silver_tabby_slim_point":[[[147.1,79.1,4.9,3.4],[163.3,78.2,2.4,3.3]],[[149.1,80.3,4.9,3.4],[159.6,80.4,2.4,3.3]]],
+    "silver_tabby_round_soft":[[[149.7,73.6,5.1,3.7],[168.6,73.3,2.4,3.3]],[[149.9,73.7,5.1,3.7],[168.9,73.1,2.4,3.3]]],
+    "silver_tabby_round_point":[[[147,79.9,5,3.4],[164.9,79.7,2.4,3.2]],[[146.4,81.1,5,3.4],[162.8,80.4,2.4,3.2]]],
+    "orange_white_slim_soft":[[[148.1,72.3,4.9,3.4],[165.5,71.9,2.4,3.2]],[[144.8,73.9,4.9,3.4],[162.8,72.9,2.4,3.2]]],
+    "orange_white_slim_point":[[[149.1,77.8,4.7,3.5],[165.9,77.7,2.3,3.3]],[[143.8,78.3,4.7,3.5],[158.9,77.3,2.3,3.3]]],
+    "orange_white_round_soft":[[[148.7,75.1,5.1,3.5],[167.9,74.9,2.5,3.3]],[[145.4,75.4,5.1,3.5],[164.9,74.3,2.5,3.3]]],
+    "orange_white_round_point":[[[147.7,79.9,4.9,3.5],[165.4,80,2.3,3.3]],[[145.4,80.6,4.9,3.5],[162.6,80.1,2.3,3.3]]],
+    "cow_slim_soft":[[[145.9,72.7,4.9,3.5],[164.2,72.1,2.3,3.3]],[[147.3,73.2,4.9,3.5],[160.3,74.2,2.3,3.3]]],
+    "cow_slim_point":[[[147.8,78.1,5,3.6],[164.7,77.5,2.3,3.2]],[[146.4,78.1,5,3.6],[163.3,77.1,2.3,3.2]]],
+    "cow_round_soft":[[[149.4,73.1,4.9,3.6],[168.5,72.1,2.5,3.2]],[[149.1,73.5,4.9,3.6],[162.2,73.9,2.5,3.2]]],
+    "cow_round_point":[[[149,78.9,5,3.5],[166.1,78.5,2.4,3.2]],[[146.7,80.4,5,3.5],[167.3,79.4,2.4,3.2]]],
+    "calico_slim_soft":[[[150.4,72.5,4.7,3.3],[167.3,71.7,2.2,3.1]],[[147.5,73.2,4.7,3.3],[164,72.1,2.2,3.1]]],
+    "calico_slim_point":[[[148.8,78.6,4.9,3.5],[164.7,77.7,2.3,3.3]],[[144.5,80.1,4.9,3.5],[159.2,79.6,2.3,3.3]]],
+    "calico_round_soft":[[[148.9,74.4,5,3.5],[166.4,73.8,2.5,3.3]],[[146.8,73.9,5,3.5],[163.3,72.8,2.5,3.3]]],
+    "calico_round_point":[[[147,80.6,5,3.6],[165.4,79.5,2.5,3.4]],[[144.1,80.8,5,3.6],[160.4,79.6,2.5,3.4]]]
+  };
+  const PENPEN_MOTION_TILES={walk:[0,1],walkBack:[2,3],blink:[4],smile:[5],greet:[6],carry:[7,8]};
   const PENPEN_PAINT_CACHE=new Map();
   const paintChoice=(id,list,day)=>list.some(choice=>choice.id===id&&day>=(choice.day||1))?id:list[0].id;
   function penpenStyle(look,day) {
@@ -2643,32 +2656,48 @@ const PENPEN_SUZHOU_PREVIEW = false;
     if(!ok(image)||!anchors){
       const base=gardenArt('s_penpen_empty'+(pose==='stand'?'':'_'+pose));PAINTED.add(base);return base;
     }
-    if(pose==='idle')pose='stand';
+    const tiles=PENPEN_MOTION_TILES[pose];
+    const motion=tiles&&PENPEN_G080_ANCHORS[key]?gardenArt('penpen_motion_g081_'+key,'webp'):null;
+    if(motion&&!ok(motion))return penpenSprite(style);
+    const native=ok(motion);
+    if(!native)pose=['walk','walkBack','carry'].includes(pose)?'walk':'stand';
     if(pose==='stand'&&style.eye==='amber'&&style.apron==='rose')return image;
     const cacheKey=[key,style.eye,style.apron,pose].join('/');
     if(PENPEN_PAINT_CACHE.has(cacheKey))return PENPEN_PAINT_CACHE.get(cacheKey);
-    const frame=document.createElement('canvas');frame.width=frame.height=256;
-    const painter=frame.getContext('2d');painter.drawImage(image,0,0);
-    const pixels=painter.getImageData(0,0,256,256),data=pixels.data;
+    const cells=native?tiles.length:1;
+    const frame=document.createElement('canvas');frame.width=cells*256;frame.height=256;
+    const painter=frame.getContext('2d');
     const iris=PENPEN_EYES.find(i=>i.id===style.eye);
     const eyes=style.eye==='amber'?null:[hex(iris.color),hex(iris.other||iris.color)];
     const apron=style.apron==='rose'?null:hex(PENPEN_APRONS.find(o=>o.id===style.apron).color);
+    if(native)tiles.forEach((tile,i)=>{
+      painter.drawImage(motion,tile*256,0,256,256,i*256,0,256,256);
+      const placement=tile<2?PENPEN_STEP_EYES[key][tile]:tile<5?[]:anchors.eye;
+      if(eyes||apron)tintPenpenFrame(painter,i,placement,eyes,apron,true);
+    });
+    else{
+      painter.drawImage(image,0,0);
+      if(eyes||apron)tintPenpenFrame(painter,0,anchors.eye,eyes,apron,Boolean(PENPEN_G080_ANCHORS[key]));
+    }
+    const art=!native&&pose==='walk'?penpenWalkFrames(frame,anchors.legs):frame;
+    const result=new Image();result.src=art.toDataURL('image/png');PAINTED.add(result);
+    if(PENPEN_PAINT_CACHE.size>=40)PENPEN_PAINT_CACHE.delete(PENPEN_PAINT_CACHE.keys().next().value);
+    PENPEN_PAINT_CACHE.set(cacheKey,result);return result;
+  }
+  function tintPenpenFrame(painter,tile,placement,eyes,apron,patterned){
+    const pixels=painter.getImageData(tile*256,0,256,256),data=pixels.data;
     for(let y=36;y<210;y++)for(let x=48;x<224;x++){
       const i=(y*256+x)*4;
       if(data[i+3]<20)continue;
       const r=data[i],g=data[i+1],b=data[i+2],light=r*.299+g*.587+b*.114;
-      const j=eyes?anchors.eye.findIndex(([px,py,rx,ry])=>((x-px)/rx)**2+((y-py)/ry)**2<=1):-1;
+      const j=eyes?placement.findIndex(([px,py,rx,ry])=>((x-px)/rx)**2+((y-py)/ry)**2<=1):-1;
       const color=j>=0&&light>46&&light<205&&r-b>10?eyes[j]:
-        apron&&y>105&&y<205&&r-g>12&&g-b<25&&r-b>18&&(!PENPEN_G080_ANCHORS[key]||r-g>(g-b)*1.18+6)?apron:null;
+        apron&&y>105&&y<205&&r-g>12&&g-b<25&&r-b>18&&(!patterned||r-g>(g-b)*1.18+6)?apron:null;
       if(!color)continue;
       const tone=color[0]*.299+color[1]*.587+color[2]*.114;
       for(let c=0;c<3;c++)data[i+c]=data[i+c]*.13+(color[c]+(light-tone)*.76)*.87;
     }
-    painter.putImageData(pixels,0,0);
-    const art=pose==='walk'?penpenWalkFrames(frame,anchors.legs):frame;
-    const result=new Image();result.src=art.toDataURL('image/png');PAINTED.add(result);
-    if(PENPEN_PAINT_CACHE.size>=32)PENPEN_PAINT_CACHE.delete(PENPEN_PAINT_CACHE.keys().next().value);
-    PENPEN_PAINT_CACHE.set(cacheKey,result);return result;
+    painter.putImageData(pixels,tile*256,0);
   }
   function penpenWalkFrames(frame,[mid,hip]) {
     const sheet=document.createElement('canvas');sheet.width=1024;sheet.height=256;
@@ -2738,6 +2767,7 @@ const PENPEN_SUZHOU_PREVIEW = false;
   }
   function buildPlayerSprites(look) {
     SPR.pLook=SUZHOU?penpenStyle(look,save?.day||1):null;
+    if(SPR.pLook){const {key}=penpenModel(SPR.pLook);if(PENPEN_G080_ANCHORS[key])gardenArt('penpen_motion_g081_'+key,'webp');}
     SPR.pPaint = !!SPR.pLook||plainLook(look); // 没捏过的盆盆用画好的图；捏过的保留自己的样子
     SPR.pF = svgImg(catSVG(look, 'front', BIG));
     SPR.pB = svgImg(catSVG(look, 'back', BIG));
@@ -2861,20 +2891,8 @@ const PENPEN_SUZHOU_PREVIEW = false;
     if(!SUZHOU)return;
     const pending=(save.noteUnread||={});
     pending[id]=[...new Set([...(pending[id]||[]),...entries])];
-    if(G?.mode==='shop'&&!save.guestLesson&&(!save.did.guestLesson||required))save.guestLesson={id};
+    if(required)(save.requiredGuestNotes||={})[id]=true;
     persist();
-  }
-  function syncGuestLesson(){
-    const hud=$('#hud-screen');
-    if(G?.noteLessonGate&&!save?.guestLesson)G.noteLessonGate=false;
-    if(SUZHOU&&G?.mode==='shop'&&!G.paused&&!G.over&&save.guestLesson&&!G.orderOpen&&!G.teaOpen
-        &&hud.classList.contains('show')&&!$('#start-tip').classList.contains('show')&&!$('#ask').classList.contains('show'))G.noteLessonGate=true;
-    const gated=Boolean(G?.noteLessonGate&&hud.classList.contains('show'));
-    if(hud.classList.contains('note-gated')===gated)return;
-    hud.classList.toggle('note-gated',gated);
-    hud.querySelectorAll('.hud button:not(#b-dex2)').forEach(button=>{button.inert=gated;});
-    $('#b-dex2').setAttribute('aria-describedby',gated?'note-callout':'');
-    if(gated)$('#note-callout').textContent=save.did.guestLesson?'有新口味，翻开笔记':'发现新习惯，翻开笔记';
   }
   function learn(c, list, tags) {
     const d = dexOf(c.type.id), got = [];
@@ -3176,7 +3194,12 @@ const PENPEN_SUZHOU_PREVIEW = false;
     if (!s.farmLesson) s.farmLesson = s.day < 3 ? (s.did.plant ? 'wait' : s.did.seed ? 'plant' : 'seed')
       : (s.did.harvest && !s.did.fish && s.day === 3 ? 'fish' : 'done');
 
-    if(SUZHOU&&!s.noteUnread)s.noteUnread=s.noteNew?{[s.noteNew]:[]}:{};
+    if(SUZHOU&&!s.noteUnread)s.noteUnread=s.noteNew?{[s.noteNew]:[]}:{}; 
+    if(SUZHOU&&!s.requiredGuestNotes){
+      const rare=CT.filter(type=>type.kind==='omakase'&&Object.hasOwn(s.noteUnread,type.id));
+      s.requiredGuestNotes=Object.fromEntries(rare.map(type=>[type.id,true]));
+    }
+    if(SUZHOU&&s.guestLesson)delete s.guestLesson;
     s.dex = s.dex || {}; s.dishDex = s.dishDex || {}; s.fishDex = s.fishDex || {};
     if(SUZHOU&&!s.specialties){
       s.specialties={};
@@ -3309,7 +3332,6 @@ const PENPEN_SUZHOU_PREVIEW = false;
     if (staffIds().length && G.staffDay !== save.day) { G.staffDay = save.day; openStaff(true); return; } // 开店前先安排店员
     if (!(save.ck && save.ck.day === save.day)) save.ck = JSON.parse(JSON.stringify({ day: save.day, stock: save.stock, seeds: save.seeds, coins: save.coins, menu: save.menu, menuDay: save.menuDay, drinkMenu:save.drinkMenu, offerDesserts:save.offerDesserts, farm: save.farm, energy: G.D.energy })); // T-03：开店那一刻的存档点
     G.brief = briefNow();
-    if(SUZHOU&&!save.did.guestLesson&&!save.guestLesson&&save.noteNew)save.guestLesson={id:save.noteNew};
     if (SUZHOU) G.mischiefPlan = { prefer: save.day === 1 || Math.random() < 0.5 ? 'laoda' : 'laoer', earliest: save.day === 1 ? 66 : 32, deadline: save.day === 1 ? 124 : 67, idle: rand(4, 7) };
     if (regularDue() && G.tables.some(t=>t.size===4)) G.visit = { look: save.regular.look, table: save.prep?.day === save.day ? save.prep.table : null };
     buildShopGrid(G.tables); setMode('shop'); G.t = 0; G.spawnT = 3; G.script = save.day === 1 ? DAY1.map((x) => ({ ...x })) : null; G.omaAt = save.day <= 3 ? rand(50, 90) : null; persist(); did('open');
@@ -4180,6 +4202,7 @@ const stations = {};
   }
   function giveWater(c) {
     c.watered=true;addHeart(c,1);did('water');
+    if(SUZHOU)G.penpenSmileUntil=G.ambientTime+1.12;
     if(!SUZHOU){const a=anchor(c);float(a.x,a.y-20,'喝了茶水','#4a7fb5');}
     if (c.state === 'thirsty') { c.state = 'reading'; c.timer = SUZHOU ? 4 : 2; }
   }
@@ -4686,6 +4709,11 @@ const stations = {};
     renderOrder();
   }
   function openOrder(c) {
+    if(SUZHOU&&save.requiredGuestNotes?.[c.type.id]&&c.members.some(m=>m.st==='none')){
+      G.noteOrder={c,id:c.type.id};
+      openDex(guestNoteTab(c.type.id));
+      return;
+    }
     G.orderOpen = c; c.state = 'ordering-open';
     if (SUZHOU) { openGardenOrder(c); return; }
     const panel = $('#order');
@@ -4777,7 +4805,7 @@ const stations = {};
   }
   let drag = null;
   cv.addEventListener('pointerdown', (e) => {
-    if (!G || G.paused || G.noteLessonGate || G.orderOpen || G.over) return;
+    if (!G || G.paused || G.orderOpen || G.over) return;
     G.idle = 0;
     if (G.teaOpen) { closeTea(); return; }
     const p = toLogical(e);
@@ -5211,7 +5239,7 @@ const stations = {};
     G.mischief={who:'laoda',at:G.t};G.mischiefPlan=null;
   }
   function update(dt) {
-    if (!G || G.paused || G.noteLessonGate || G.over) return;
+    if (!G || G.paused || G.over) return;
     G.ambientTime = (G.ambientTime || 0) + dt;
     if (G.mode === 'day') { G.idle = (G.idle || 0) + dt; updateDay(dt); hud(); return; }
     dt *= G.orderOpen ? 0.5 : 1;
@@ -5879,13 +5907,13 @@ const stations = {};
     if (!SUZHOU) return null;
     const beats = G.crewIdleSince || (G.crewIdleSince = {});
     const tap=G.crewTaps?.[id]-(G.ambientTime||0);
-    if(tap>0)return {pose:true,lean:Math.sin(tap*12)*.08,stretch:1+Math.sin(tap*12)*.04};
+    if(tap>0)return {pose:id==='penpen'?(tap>.48?'greet':'smile'):true,lean:Math.sin(tap*12)*.045,stretch:1+Math.sin(tap*12)*.025};
     if (!active) { delete beats[id]; return null; }
     const clock = G.ambientTime || 0, spec = IDLE_BEATS[id];
     beats[id] ??= clock;
     const elapsed = clock - beats[id], phase = elapsed - spec.start;
     return {
-      pose: gesture && phase >= 0 && phase % spec.gap < spec.duration,
+      pose:id==='penpen'&&G.penpenSmileUntil>clock?'smile':gesture&&phase>=0&&phase%spec.gap<spec.duration?(id==='penpen'?'blink':true):false,
       lean: Math.sin(elapsed * 1.8) * spec.sway,
       stretch: 1 + 0.017 * Math.sin(elapsed * 2.5),
     };
@@ -6447,7 +6475,8 @@ const stations = {};
   function drawGardenWalk(name, x, y, size, flip, distance) {
     const im = typeof name === 'string' ? gardenArt(name) : name;
     if (!ok(im)) return false;
-    const cell = im.naturalWidth / 4, frame = Math.floor((distance || 0) / 22) % 4;
+    const count=Math.max(1,Math.round(im.naturalWidth/im.naturalHeight)),cell=im.naturalWidth/count;
+    const frame=Math.floor((distance||0)/(count===2?32:22))%count;
     ctx.save(); ctx.translate(x, y);
     if (flip) ctx.scale(-1, 1);
     ctx.drawImage(im, frame * cell, 0, cell, im.naturalHeight, -size / 2, -size * 0.875, size, size);
@@ -6806,17 +6835,17 @@ const stations = {};
     else if (c.state === 'eating') bubbleIcon(a.x, a.y - 8, 'eat', '好香', '#fbf6ec', 16);
     else if (c.state === 'queue' || c.state === 'enter') bubbleIcon(a.x, a.y + 4, 'wait', `${c.size}位`, '#fbf6ec', 14);
   }
-  function drawCat(img, x, y, face, walking, s = 1, gait = null, distance = 0, idle = null) {
+  function drawCat(img,x,y,face,walking,s=1,gait=null,distance=0,idle=null,motion='walk'){
     const t = performance.now() / 1000;
     const bob = walking ? -Math.abs(Math.sin(t * (SUZHOU ? 5 : 12))) * (SUZHOU ? 1 : 6) : 0;
     const rot = walking && !SUZHOU ? Math.sin(t * 12) * 0.06 : 0;
     ctx.fillStyle = '#00000020'; ctx.beginPath(); ctx.ellipse(x, y, 34 * s, 9 * s, 0, 0, 7); ctx.fill();
     const penpen=gait==='penpen_empty';
-    const steps=penpen?penpenSprite(SPR.pLook,'walk'):gait?'s_'+gait+'_walk':null;
-    if(SUZHOU&&steps&&walking&&drawGardenWalk(steps,x,y,146*s,face<0,distance))return 0;
+    const steps=walking&&gait?(penpen?penpenSprite(SPR.pLook,motion):'s_'+gait+'_walk'):null;
+    if(SUZHOU&&steps&&drawGardenWalk(steps,x,y,146*s,face<0,distance))return 0;
     ctx.save(); ctx.translate(x, y + bob); ctx.rotate(rot); ctx.scale((face < 0 ? -1 : 1) * s, s);
     if (idle) ctx.transform(1, 0, idle.lean, idle.stretch, 0, 0);
-    const pose=idle?.pose&&gait?(penpen?penpenSprite(SPR.pLook,'idle'):gardenArt('s_'+gait+'_idle')):null;
+    const pose=idle?.pose&&gait?(penpen?penpenSprite(SPR.pLook,typeof idle.pose==='string'?idle.pose:'blink'):gardenArt('s_'+gait+'_idle')):null;
     if (ok(pose)) ctx.drawImage(pose, -73, -128, 146, 146);
     else if (PAINTED.has(img)) {
       if (ok(img)) {
@@ -6898,7 +6927,9 @@ const stations = {};
     const frame = walking && SPR.pWalk && SPR.pWalk[w.back ? 1 : 0][Math.floor((w.walkDistance || 0) / 22) % 4];
     const idle = crewIdle('penpen', !walking && !w.busyAct && !w.wash && !w.brew && w.sinkDrop === undefined);
     const blink = SUZHOU ? idle?.pose : w.blinkT < 0;
-    const bob = drawCat(ok(frame) ? frame : penImg(w.back && walking, blink), w.x, w.y, w.face, walking, (SUZHOU ? 1.18 : 1.05) * k, SPR.pPaint ? (SUZHOU ? 'penpen_empty' : 'penpen') : null, w.walkDistance, idle);
+    const motion=w.hands.length||w.tickets.length?'carry':w.back?'walkBack':'walk';
+    const bob=drawCat(ok(frame)?frame:penImg(w.back&&walking,blink),w.x,w.y,w.face,walking,
+      (SUZHOU?1.18:1.05)*k,SPR.pPaint?(SUZHOU?'penpen_empty':'penpen'):null,w.walkDistance,idle,motion);
     if (w.sinkDrop === undefined) drawHands(w, k, bob);
     if(!SUZHOU&&w.tickets.length){ const im = icon('order'); if (im.complete) ctx.drawImage(im, w.x + 18 * k, w.y - 132 * k, 30, 30); label(`单×${w.tickets.length}`, w.x + 33 * k, w.y - 92 * k, 17, '#8a5a10', '#fbf6ec'); }
   }
@@ -7198,9 +7229,9 @@ const stations = {};
     }
     drawYardShuai(D);
     const walking=D.path.length>0,visit=D.shuaiVisit,band=visit?.t>0?Math.sin(visit.t*6):0;
-    const idle=visit?.t>0?{pose:band>.25,lean:band*.042,stretch:1}:crewIdle('penpen',!walking&&!D.fishing);
+    const idle=visit?.t>0?{pose:band>.25?'smile':'blink',lean:band*.042,stretch:1}:crewIdle('penpen',!walking&&!D.fishing);
     drawCat(penImg(D.back&&walking,false),D.x,D.y,visit?.t>0?1:D.face,walking,
-      YARD.actorScale,SPR.pPaint?'penpen_empty':null,D.walkDistance,idle);
+      YARD.actorScale,SPR.pPaint?'penpen_empty':null,D.walkDistance,idle,D.back?'walkBack':'walk');
     if(visit?.t>0){
       if(visit.kind==='tea')drawCup(D.x+18,D.y-36+band*4,'water',.40);
       else drawPlate(D.x+18,D.y-32+band*2,{dish:'xiajiao'},.21,false);
@@ -8095,14 +8126,24 @@ const stations = {};
   for(const id of ['#b-dex','#p-dex','#b-dex2'])$(id).addEventListener('click',()=>openDex(guestNoteTab(save?.noteNew)));
   for (const id of ['market-ok', 'pantry-ok']) $('#' + id).addEventListener('click', () => { G.paused = false; show('hud-screen'); });
   $('#dex-ok').addEventListener('click', () => {
+    const resumeOrder=G?.noteOrder;
     if(SUZHOU&&G?.readingGuestNotes){
-      for(const id of G.readingGuestNotes)delete save.noteUnread?.[id];
+      for(const id of G.readingGuestNotes){
+        delete save.noteUnread?.[id];
+        delete save.requiredGuestNotes?.[id];
+      }
       delete G.readingGuestNotes;
       save.noteNew=Object.keys(save.noteUnread||{}).at(-1)||null;
-      if(save.guestLesson&&G.noteLessonGate){delete save.guestLesson;G.noteLessonGate=false;did('guestLesson');}
-      persist();syncGuestLesson();
+      if(resumeOrder){delete G.noteOrder;did('guestLesson');}
+      persist();
     }
-    if (save) did('dexok'); if (G && !G.over) { G.paused = false; show('hud-screen'); } else show('result'); });
+    if(save)did('dexok');
+    if(G&&!G.over){
+      G.paused=false;show('hud-screen');
+      const c=resumeOrder?.c;
+      if(c?.state==='ordering'&&c.table?.cust===c)openOrder(c);
+    }else show('result');
+  });
   document.querySelectorAll('#dex .tabs button').forEach((b) => b.addEventListener('click', () => openDex(b.dataset.tab)));
 
   // 旅行收件、纸相簿和墙上装饰共用同一份收藏。
@@ -8345,14 +8386,14 @@ const stations = {};
   };
   const guestNoteTab=id=>SUZHOU&&RARE_NOTE[id]?'special':'cust';
   function openDex(tab) {
-    const lesson=SUZHOU&&G?.noteLessonGate?save.guestLesson:null;
+    const lesson=SUZHOU?G?.noteOrder:null;
     if(lesson)tab=guestNoteTab(lesson.id);
     const unread=new Set([...Object.keys(save.noteUnread||{}),...(save.noteNew?[save.noteNew]:[]),...(lesson?[lesson.id]:[])]);
     const onlySpecial=tab==='special',guestTab=tab==='cust'||onlySpecial;
-    const visibleIds=[...unread].filter(id=>guestNoteTab(id)===tab);
+    const visibleIds=lesson?[lesson.id]:[...unread].filter(id=>guestNoteTab(id)===tab);
     if(SUZHOU&&G&&guestTab)G.readingGuestNotes=[...new Set([...(G.readingGuestNotes||[]),...visibleIds])];
     const guide=$('#dex-lesson');guide.hidden=!lesson;
-    $('#dex-ok').textContent=lesson?'记住了':'关上';
+    $('#dex-ok').textContent=lesson?'继续本桌点单':'关上';
     $('#dex .tabs').inert=!!lesson;
     if(lesson){
       const first=!save.did.guestLesson;
@@ -8708,7 +8749,6 @@ const stations = {};
   }
   function currentHint() {
     if (!G || !save) return null;
-    if(G.noteLessonGate&&shown('#hud-screen.show'))return {type:'note-required',sel:shown('#b-dex2'),text:''};
     if (shown('#ask.show')) return need('ask') ? { type: 'ask', sel: shown('#ask .yes'), text: '好' } : null;
     if (shown('#fish-lesson.show')) return { type: 'reel', sel: shown('#fish-reel'), text: '收线' };
     if (shown('#plot.show')) {
@@ -8734,7 +8774,7 @@ const stations = {};
       if (sk && save.farm.some((f, i) => plotEmpty(i)) && need('seed')) return { type: 'seed', sel: shown(`#market .buy1[data-seed][data-k="${sk}"][data-n="${sn}"]`), text: '买种子' };
       return need('mok') ? { type: 'mok', sel: shown('#market-ok'), text: '买好了' } : null;
     }
-    if (shown('#dex.show')) return need('dexok')||G.noteLessonGate ? { type: 'dexok', sel: shown('#dex-ok'), text: G.noteLessonGate?'':'看完了' } : null;
+    if (shown('#dex.show')) return G.noteOrder||need('dexok') ? {type:'dexok',sel:shown('#dex-ok'),text:''}:null;
     if(shown('#decorate.show')&&!save.decorTaught){
       const choice=shown('#decor-choices [data-choice=natural]');
       return choice?.getAttribute('aria-pressed')==='true'?{type:'decor-save',sel:shown('#decor-apply'),text:''}:{type:'decor-try',sel:choice,text:''};
@@ -8798,7 +8838,7 @@ const stations = {};
   function updateCoach() {
     const el=$('#coach'),h=currentHint();HINT=h;
     const step=$('#guide-step'),stepType=h?.type==='catch'?'catch-'+G?.mischief?.who:h?.type||(!save?.did.seat?'auto-seat':''),info=LESSON_STEPS[stepType];
-    const teaching=Boolean(SUZHOU&&save?.day===1&&G?.mode==='shop'&&info&&!G.orderOpen&&!G.noteLessonGate&&$('#hud-screen').classList.contains('show'));
+    const teaching=Boolean(SUZHOU&&save?.day===1&&G?.mode==='shop'&&info&&!G.orderOpen&&$('#hud-screen').classList.contains('show'));
     step.hidden=!teaching;
     if(teaching&&step.dataset.type!==stepType){step.dataset.type=stepType;step.firstElementChild.textContent=info[0];step.lastElementChild.textContent=info[1];}
     el.classList.toggle('farm-finger',Boolean(h?.farmTarget));
@@ -8858,7 +8898,7 @@ const stations = {};
   function loop(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     requestAnimationFrame(loop);
-    try { syncGuestLesson();for (let i = 0; i < DBG.speed; i++) update(dt); render(); updateCoach(); } catch (e) { console.error(e); }
+    try { for (let i = 0; i < DBG.speed; i++) update(dt); render(); updateCoach(); } catch (e) { console.error(e); }
   }
   if (!SUZHOU) document.querySelectorAll('.suzhou-tab,#p-audio,#p-seat-mode,#dex [data-tab=special]').forEach(el=>el.hidden=true);
   $('#logo-cat').src = SUZHOU ? gardenArt('s_penpen_empty').src : 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(catSVG('penpen', 'front', { w: 400, h: 440 }));

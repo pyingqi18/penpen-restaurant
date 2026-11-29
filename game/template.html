@@ -608,17 +608,11 @@
   #creator .paint-options img{width:42px;height:54px;object-fit:contain}#creator .paint-options small{font-size:13px}
   #creator.painted-creator .go{min-height:46px;font-size:22px;margin-top:7px}
 
-  #note-scrim,#note-callout{display:none}
-  #hud-screen.note-gated #note-scrim{display:block;position:absolute;inset:0;background:#20152270;pointer-events:auto;z-index:19}
-  #hud-screen.note-gated .hud.r{z-index:20}#hud-screen.note-gated #coach{z-index:21}
-  #hud-screen.note-gated .hud.r button:not(#b-dex2){pointer-events:none;opacity:.65}
-  #hud-screen.note-gated #b-dex2{position:relative;background:#ffe7b3;color:#442e23;animation:note-flash 1.4s ease-in-out infinite}
-  #hud-screen.note-gated #note-callout{display:block;position:absolute;right:22px;top:56px;background:#fff1ce;color:#5b3b2f;font:700 20px system-ui,sans-serif;padding:9px 13px;border:1px solid #cfa36e;border-radius:10px;white-space:nowrap}
   #b-dex2.newdot,#b-dex.newdot{animation:note-flash 1.4s ease-in-out infinite}
   #b-dex2.newdot::after,#b-dex.newdot::after{animation:note-new 1.7s ease-in-out infinite}
   @keyframes note-new{50%{box-shadow:0 0 0 4px #ffc66d78}}
   @keyframes note-flash{0%,100%{box-shadow:0 0 0 2px #ffdc8b,0 0 8px #ffcb67}50%{box-shadow:0 0 0 7px #ffc3579a,0 0 21px #ffc357}}
-  @media(prefers-reduced-motion:reduce){#b-dex.newdot,#b-dex2.newdot,#b-dex.newdot::after,#b-dex2.newdot::after{animation:none}#hud-screen.note-gated #b-dex2{animation:none;box-shadow:0 0 0 4px #ffcc79}}
+  @media(prefers-reduced-motion:reduce){#b-dex.newdot,#b-dex2.newdot,#b-dex.newdot::after,#b-dex2.newdot::after{animation:none}}
   #dex-lesson{background:#f9e6b9;border:1px solid #c6a475;padding:8px 12px;margin:6px 0;color:#553526;border-radius:8px;font:600 18px system-ui,sans-serif}
   #dex .fresh-tab{box-shadow:inset 0 -3px #b5734d}#dex-list .fresh-taste{outline:2px solid #ae734c;outline-offset:2px;margin:0 7px 2px 1px}#dex-list.rare-list{grid-template-columns:repeat(2,minmax(0,1fr))}#dex-list.rare-list .dx:has(.rare-portrait){display:grid;min-height:170px;grid-template-columns:105px minmax(0,1fr);column-gap:10px;align-content:start}#dex-list.rare-list .rare-portrait{grid-column:1;grid-row:1/span 9;width:103px;height:149px;object-fit:contain;align-self:start}#dex-list.rare-list .dx:has(.rare-portrait)>:not(.rare-portrait){grid-column:2}#dex-list.rare-list .kind{justify-self:start}#dex-list .rare-story{font:17px/1.45 system-ui,sans-serif;color:#74563e;margin:4px 0 6px}#dex-list .rare-story p{margin:2px 0;color:#6f6350}
   #dex-lesson p{margin:3px 0;color:#634423}#dex-lesson span{font-size:16px}
@@ -679,7 +673,7 @@
     <section id="creator" class="screen"></section>
 
     <section id="hud-screen" class="screen">
-      <div id="note-scrim" aria-hidden="true"></div><div class="hud l">
+      <div class="hud l">
         <div class="chipbox" id="h-day"><span id="h-day-name"></span><span id="h-day-date"></span></div>
         <div class="chipbox shop-only" id="h-coin"></div>
         <div class="chipbox shop-only" id="h-rep"></div>
@@ -689,7 +683,7 @@
       </div>
       <div class="hud r">
         <div id="h-timebox" class="shop-only" title="今天剩余营业时间"><div id="h-time"></div></div>
-        <button class="hb shop-only" id="b-dex2">笔记</button><div id="note-callout" role="status">发现新习惯了，点笔记看看</div>
+        <button class="hb shop-only" id="b-dex2">笔记</button>
         <button class="hb shop-only" id="b-dance">帅老头跳舞</button>
         <button class="hb day-only" id="b-yard-more" type="button" aria-expanded="false" aria-controls="yard-more-menu">院务</button>
         <div id="yard-more-menu" class="day-only" role="group" aria-label="院务">
