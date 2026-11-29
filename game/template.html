@@ -39,10 +39,6 @@
   .logo h1 { font-size: 84px; margin: 40px 0 8px; color: #fbf3e2; letter-spacing: 6px; font-family: "ZCOOL KuaiLe", "Kaiti SC", serif; font-weight: 400; -webkit-text-stroke: 10px #4a3326; paint-order: stroke fill; }
   .logo p { font-size: 24px; margin: 0 0 32px; color: #8a6a50; }
   .logo img { width: 260px; }
-  #new-save { background: #fbf6ec; border-radius: 24px; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-  #new-save label { font-size: 22px; }
-  #new-save input, #new-save select { font: inherit; font-size: 24px; padding: 10px 14px; border-radius: 14px; border: 2px solid #e3c9a6; background: #fff; min-height: 56px; color: #2c2420; }
-  #new-save input { width: 220px; }
   .big { background: #b04a3c; color: #fff; font-size: 26px; font-weight: 700; padding: 12px 28px; border-radius: 18px; min-height: 60px; }
   .saves-wrap h2 { font-size: 30px; margin: 8px 0 14px; }
   #save-list { display: flex; flex-direction: column; gap: 12px; max-height: 560px; overflow-y: auto; padding-right: 6px; }
@@ -50,6 +46,7 @@
   .save .avatar { grid-row: span 2; width: 84px; height: 92px; }
   .sname { font-size: 26px; font-weight: 700; }
   .sinfo { grid-column: 2; font-size: 18px; color: #7b6352; }
+  .sinfo time { display: block; font-size: 14px; font-variant-numeric: tabular-nums; }
   .save button { grid-row: 1 / span 2; font-size: 20px; padding: 10px 16px; border-radius: 14px; min-height: 56px; }
   .save .play { background: #b04a3c; color: #fff; font-weight: 700; }
   .save .look { background: #f3dcc0; }
@@ -81,7 +78,6 @@
   .hud.l { left: 12px; } .hud.r { right: 12px; }
   .chipbox { background: #fbf6ecee; border-radius: 16px; padding: 8px 14px; font-size: 22px; font-weight: 700; box-shadow: 0 2px 0 #e3c9a6; }
   #h-timebox { width: 160px; height: 16px; background: #fbf6ec; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 0 #e3c9a6; }
-  #h-time-track { height: 100%; }
   #h-time { height: 100%; background: #f2a33a; width: 100%; transition: width 0.3s linear; }
   .hb { background: #fbf6ec; border-radius: 16px; font-size: 22px; font-weight: 700; padding: 8px 16px; min-height: 52px; min-width: 52px; box-shadow: 0 2px 0 #e3c9a6; }
   #b-dance { background: #b04a3c; color: #fff; }
@@ -377,7 +373,7 @@
   #plot-tip { margin: 2px 0; font-size: 20px; color: #3f5a2c; min-height: 28px; }
   #plot-fill, #plot-harvest, #plot-ok { font-size: 22px; min-height: 54px; border-radius: 16px; border: 0; }
   #plot-fill { background: #e2f3d6; color: #2c4a1c; } #plot-harvest { background: #f2c94c; color: #4a3010; } #plot-ok { background: #e0d3c2; }
-  #plot-fill:disabled, #plot-harvest:disabled, #plot-ok:disabled{opacity:.45}#plot-energy-intro:not([hidden]){background:#f4d493;border:1px solid #9d845c;border-radius:9px;min-height:46px;padding:5px 12px;color:#6f5133}
+  #plot-fill:disabled, #plot-harvest:disabled, #plot-ok:disabled{opacity:.45}
   .tiph { margin-top: 4px; font-size: 16px; color: #8a5a10; }
   .stk { display: inline-flex; align-items: center; gap: 2px; } .stk img { width: 28px; height: 28px; vertical-align: middle; }
   .wg { display: block; font-size: 15px; color: #8a5a10; font-weight: normal; } .wg img { width: 20px; height: 20px; vertical-align: middle; }
@@ -404,12 +400,9 @@
   #hud-screen.mode-shop.suzhou .hud.r{gap:7px}
   #hud-screen.mode-shop.suzhou .hb{background:#fbf2e2;color:#674e3d;border:1px solid #ba997b;border-radius:11px;box-shadow:0 2px 3px #5d442c26;padding:7px 11px;min-height:47px}
   #hud-screen.mode-shop.suzhou #b-dance:not(:disabled){background:#9d553c;color:#fff6e8}#hud-screen.mode-shop.suzhou #b-dance{white-space:nowrap}#hud-screen.mode-shop.suzhou #b-dance:disabled{color:#735949;background:#ede0cf}
-  #hud-screen.mode-shop.suzhou #h-timebox{width:clamp(49px,8.5vw,116px);height:auto;display:flex;flex-direction:column;align-items:stretch;gap:2px;background:none;box-shadow:none;overflow:visible}
-  #hud-screen.mode-shop.suzhou #h-time-track{height:6px;background:#fff4e4d9;box-shadow:0 0 0 1px #85695250;border-radius:4px;overflow:hidden}
+  #hud-screen.mode-shop.suzhou #h-timebox{width:clamp(49px,8.5vw,116px);height:8px;background:#fff4e4d9;box-shadow:0 0 0 1px #85695250;border-radius:4px}
   #hud-screen.mode-shop.suzhou #h-time{background:#b78343;border-radius:4px}
-  #h-countdown:not(:empty){align-self:center;min-width:38px;text-align:center;padding:1px 5px;border-radius:6px;background:#fbefdc;color:#694a35;font-size:13px;font-variant-numeric:tabular-nums;line-height:1.12}
   #hud-screen.mode-shop.suzhou #h-timebox.nearly-done #h-time{background:#a64c39}
-  #h-timebox.nearly-done #h-countdown{color:#8c3f2e}
   #hud-screen.suzhou #order{background:#fcf2e0;box-shadow:0 4px 20px #523a3266,0 0 0 1px #a986684c inset;border:1px solid #ac8c6c;border-radius:16px}
   #coach.paper-hint .ring{animation:none;box-shadow:none;border:1.5px solid #bc9671a8;border-radius:11px}
   #coach.paper-hint:not(.box) .ring,#coach.paper-hint.has-text .paw{display:none}
@@ -702,11 +695,6 @@
         <img id="logo-cat" alt="盆盆">
       </div>
       <div class="saves-wrap">
-        <form id="new-save">
-          <label for="new-name">取名</label>
-          <input id="new-name" maxlength="12" autocomplete="off">
-          <button class="big" type="submit">下一步</button>
-        </form>
         <h2>存档</h2>
         <div id="save-list"></div>
       </div>
@@ -724,7 +712,7 @@
         <div class="chipbox day-only" id="h-save"></div>
       </div>
       <div class="hud r">
-        <div id="h-timebox" class="shop-only" role="timer" aria-label="剩余营业时间"><span id="h-countdown"></span><div id="h-time-track"><div id="h-time"></div></div></div>
+        <div id="h-timebox" class="shop-only" role="progressbar" aria-label="剩余接客时间" aria-valuemin="0" aria-valuemax="100"><div id="h-time"></div></div>
         <button class="hb shop-only" id="b-dex2">笔记</button>
         <button class="hb shop-only" id="b-dance">老赤跳舞</button>
         <button class="hb day-only" id="b-yard-more" type="button" aria-expanded="false" aria-controls="yard-more-menu">院务</button>
@@ -828,7 +816,7 @@
       <button id="shuai-yard-close" type="button">回院子</button>
     </div></section>
     <section id="mimi-chores" class="screen modal"><div class="card activity-card"><h2>田边的咪咪</h2><p id="mimi-state"></p><progress id="mimi-energy" aria-label="咪咪体力" max="4" value="4"></progress><p>选一件想做的事。每次用咪咪自己的 1 点体力，明早恢复。</p><div id="mimi-options" class="activity-options"></div><button id="mimi-close">回农场</button></div></section>
-    <section id="energy-guide" class="screen modal"><div class="card activity-card"><h2>清晨体力</h2><p id="energy-info"></p><b id="energy-jobs"></b><p>播种、收一畦菜、采茶、收蛋或收一次鱼各用 1 点。逐格点种按格算，整畦播种按次算。走路、逛早市、装修和营业不用体力。</p><p>体力和钓鱼次数每天早上重置。咪咪有自己的 4 点体力，每天最多钓两次鱼。</p><button id="energy-close">明白了</button></div></section>
+    <section id="energy-guide" class="screen modal"><div class="card activity-card"><h2>清晨体力</h2><p id="energy-info"></p><b id="energy-jobs"></b><p>播种、收一畦菜、采茶、收蛋或收一次鱼各用 1 点。逐格点种按格算，整畦播种按次算。走路、逛早市、装修和营业不用体力。</p><p>体力和钓鱼次数每天早上重置。咪咪有自己的 4 点体力，每天最多钓两次鱼。</p><button id="energy-close">回农场</button></div></section>
     <section id="cottage-room" class="screen modal"><div class="card cottage-card"><h2>小屋</h2><div id="cottage-preview"><button id="cottage-wardrobe" aria-label="打开衣柜换装"><img id="cottage-wardrobe-img" alt="木衣柜"></button><span></span></div><p id="cottage-step"></p><div id="cottage-styles" class="activity-options"><button data-style="bamboo">竹垫</button><button data-style="jute">编织毯</button><button data-style="plum">梅花毯</button></div><button id="cottage-close">回农场</button></div></section>
     <section id="critic-station" class="screen modal"><div class="card"><h2>分店车站</h2><p id="critic-station-note"></p><button id="critic-book">约明天试菜</button><button id="critic-back">返回</button></div></section>
     <section id="critic-intro" class="screen modal"><div class="card critic-card"><img alt="" src="assets/suzhou/critic_intro_g082.webp"><div><h2>挑剔的美食评论员</h2><p>「……就这儿？」</p><p>本班结算三星<br>评论员这一桌满意</p><button id="critic-ready">开门营业</button></div></div></section>
@@ -968,7 +956,7 @@
       </div>
     </section>
 
-    <div id="plot" class="modal" role="dialog" aria-modal="true" aria-label="菜地"><div class="pbox"><h3>菜地 <small id="plot-no"></small></h3><div class="pmain"><div id="plot-grid"></div><div class="pside"><p class="plbl">选种子</p><div id="plot-seeds"></div><p id="plot-tip"></p><button type="button" id="plot-energy-intro" hidden>看看体力</button><button id="plot-fill">种满</button><button id="plot-harvest">收菜</button><button id="plot-ok">好了</button></div></div></div></div>
+    <div id="plot" class="modal" role="dialog" aria-modal="true" aria-label="菜地"><div class="pbox"><h3>菜地 <small id="plot-no"></small></h3><div class="pmain"><div id="plot-grid"></div><div class="pside"><p class="plbl">选种子</p><div id="plot-seeds"></div><p id="plot-tip"></p><button id="plot-fill">种满</button><button id="plot-harvest">收菜</button><button id="plot-ok">好了</button></div></div></div></div>
     <div id="choose" class="modal" role="dialog" aria-modal="true"><div class="cbox"><h3></h3><div class="opts"></div><button class="no">算了</button></div></div>
     <div id="ask" class="modal" role="alertdialog" aria-modal="true">
       <div class="card"><p style="font-size:24px;margin:0;text-align:center;line-height:1.5"></p>
