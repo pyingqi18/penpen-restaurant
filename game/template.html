@@ -23,7 +23,7 @@
     -webkit-user-select: none; user-select: none; }
   body { display: flex; align-items: center; justify-content: center;
     padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
-  #stage { position: fixed; inset: 0 auto auto 0; width: 100vw; height: 100vh; width: 100dvw; height: 100dvh; overflow: hidden; }
+  #stage { position: fixed; top: var(--visible-top, 0px); left: var(--visible-left, 0px); width: 100vw; height: 100vh; width: var(--visible-width, 100dvw); height: var(--visible-height, 100dvh); overflow: hidden; }
   #game { position: absolute; inset: 0; width: 100%; height: 100%; }
   #start-tip .tip-open { background: #b04a3c; color: #fff; border: 0; box-shadow: 0 5px 0 #7d2f25; font-size: 32px; padding: 14px 64px; border-radius: 20px; margin-top: 6px; } /* T-02：整张卡片都能点，按钮只是醒目 */
   #ui { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; pointer-events: none; z-index: 2; } /* T-01：界面层铺满安全区，大小由 resize() 算 */
@@ -272,6 +272,13 @@
   /* 暂停 / 结算 */
   .modal { pointer-events: auto; background: #2c242066; }
   .modal.show { display: flex; align-items: center; justify-content: center; }
+  #discard-dishes .card { width:min(680px,94%); padding:16px 20px; }
+  #discard-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .discard-choice { display:flex; align-items:center; gap:8px; min-height:55px; padding:6px 9px; border:1px solid #d8c3aa; border-radius:9px; background:#f6ead7; cursor:pointer; }
+  .discard-choice:has(:checked) { background:#f6decf; border-color:#a66050; }
+  .discard-choice input { width:20px; height:20px; accent-color:#a66050; }
+  .discard-choice img { width:47px; height:35px; object-fit:contain; }
+  .discard-choice b,.discard-choice small { display:block; }
   .card { background: #fbf6ec; border-radius: 30px; padding: 28px 40px; min-width: 520px; display: flex; flex-direction: column; gap: 14px; align-items: stretch; }
   .card h2 { margin: 0; font-size: 34px; text-align: center; }
   .card button { font-size: 24px; padding: 12px; border-radius: 18px; min-height: 60px; background: #f3dcc0; font-weight: 700; }
@@ -1019,6 +1026,12 @@
 
     <div id="plot" class="modal" role="dialog" aria-modal="true" aria-label="菜地"><div class="pbox"><h3>菜地 <small id="plot-no"></small></h3><div class="pmain"><div id="plot-grid"></div><div class="pside"><p class="plbl">选种子</p><div id="plot-seeds"></div><p id="plot-tip"></p><button id="plot-fill">种满</button><button id="plot-harvest">收菜</button><button id="plot-ok">好了</button></div></div></div></div>
     <div id="choose" class="modal" role="dialog" aria-modal="true"><div class="cbox"><h3></h3><div class="opts"></div><button class="no">算了</button></div></div>
+    <section id="discard-dishes" class="screen modal" role="dialog" aria-modal="true" aria-labelledby="discard-title">
+      <div class="card"><h2 id="discard-title">洗碗池 · 倒菜</h2><p class="goal">勾选做错的菜。其余放回出餐台，等补齐再一起上。</p>
+        <div id="discard-list"></div><p class="goal">倒掉后点原桌补单，重做会用新食材。</p>
+        <div class="inv-btns"><button id="discard-cancel" type="button">取消</button><button id="discard-confirm" class="primary" type="button" disabled>倒掉所选</button></div>
+      </div>
+    </section>
     <div id="ask" class="modal" role="alertdialog" aria-modal="true">
       <div class="card"><p style="font-size:24px;margin:0;text-align:center;line-height:1.5"></p>
         <button class="yes primary"></button><button class="no">取消</button></div>
