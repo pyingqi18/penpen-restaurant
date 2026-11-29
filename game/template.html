@@ -149,7 +149,7 @@
   .card .buy1:disabled { background: #d9c7b5; color: #7b6352; }
   .prow { grid-template-columns: 56px 90px 70px 1fr; } .prow .cnt { font-weight: 700; } .prow.zero { opacity: 0.55; }
 
-  @font-face{font-family:"Penpen Album Ink";src:url("assets/suzhou/album-brush.woff2") format("woff2");font-display:swap}
+  @font-face{font-family:"Penpen Album Ink";src:url("assets/suzhou/letter-ink-g091.woff2") format("woff2");font-display:swap}
   #travel-album .travel-book{width:min(1000px,94%);padding:12px 24px 17px;background:#cbb698;color:#624533;border:3px solid #aa8b66;border-radius:15px;box-shadow:0 13px 42px #39271869}
   .album-bar{display:flex;align-items:center;gap:12px;justify-content:space-between}
   .album-bar h2{margin:0 auto 0 0;font:33px "Penpen Album Ink","KaiTi",serif;color:#543c2c}
@@ -686,7 +686,10 @@
   .suzhou #start-tip{width:min(760px,92%);max-height:calc(100% - 112px);overflow:auto;padding:15px 20px}
   .suzhou #start-tip h3{font-size:27px}.day-next-task{text-align:center;margin:5px 0 12px}.day-more{margin-bottom:9px}.day-more summary{cursor:pointer;text-align:center}.day-more .nt{max-width:130px;padding:8px}.day-more .newrow{max-height:160px;overflow:auto;overscroll-behavior:contain}
   #mail.letter-book-mode :is(#mail-heading,.letter-gifts,.letter-gifts p,.letter-parcel,.reply-choices,.reply-photo-options,.reply-attach,#mail-ok,#letter-close){font-family:'Penpen Album Ink',KaiTi,serif!important}
-  .reply-photo-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:6px 0}.reply-photo-options button,.reply-attach{background:#fff0d5;border:1px solid #b49672;border-radius:7px;padding:5px 7px}
+  #mail.letter-book-mode :is(#mail-heading,#mail-body,#mail-reply,#letter-nav,button,select,option,small,.letter-action,.reply-sent){font-family:'Penpen Album Ink',KaiTi,serif!important}
+  .reply-photo-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:5px;margin:6px 0;max-height:125px;overflow:auto}.reply-photo-options button,.reply-attach{background:#fff0d5;border:1px solid #b49672;border-radius:7px;padding:5px 7px}
+  #mail-reply .reply-print{padding-bottom:24px}#mail-reply .reply-print img{object-fit:contain}#mail-reply figcaption{font-size:15px;text-align:center;line-height:1.35;margin-top:1px}.reply-sent{margin:7px 0;color:#615c45;font-size:18px}
+  #ui:has(#order.show) #b-host-call{display:none}
   #order .chef-note{margin-left:9px}.guest-seal{font:700 14px system-ui,sans-serif;border:1px solid #a67857;border-radius:5px;padding:2px 4px;color:#853d2a;background:#f4dfbc}
 </style>
 </head>
