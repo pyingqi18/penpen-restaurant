@@ -8,7 +8,7 @@
   const PREVIEW_SEASON = SUZHOU_PREVIEW && new URLSearchParams(window.location.search).get('season');
   let gardenMode = false;
   let yardMode = false;
-  const SUZHOU_RELEASE = 'G095';
+  const SUZHOU_RELEASE = 'G096';
   const BASE_SHIFT_SECONDS = 250;
   const DAY_ONE_LIGHT_RATIO = 155 / 230;
   const cv = document.getElementById('game');
@@ -1115,8 +1115,8 @@
     }
     if(G.D.mimiTask){toast('咪咪正在收最后一篮，稍等一下。');return;}
     if(YARD)cancelShuaiVisit();
-    if(hostOnDuty()&&save.hostRoleVersion!==2&&!G.resuming){
-      openHostChoice(()=>{G.paused=false;show('hud-screen');openShop();});
+    if(hostOnDuty()&&!G.hostAssigned&&!G.resuming){
+      openHostChoice(()=>{G.hostAssigned=true;closeActivity();openShop();},closeActivity);
       return;
     }
     if (staffIds().length && G.staffDay !== save.day) { G.staffDay = save.day; openStaff(true); return; } // 开店前先安排店员
@@ -3546,6 +3546,11 @@
     if(guest?.state!=='queue')return null;
     const compatible=free.filter(t=>t.size>=guest.size&&(!tableHeld(t)||guest.regular));
     let table=guest.regular?compatible.find(tableHeld)||compatible[0]:compatible[0];
+    if(!table&&guest.size===4){
+      const smallTable=free.find(t=>t.size===2&&!tableHeld(t));
+      const pair=smallTable&&G.customers.find(c=>c.size===2&&(c.state==='enter'||c.state==='queue'));
+      if(pair?.state==='queue'){guest=pair;table=smallTable;}
+    }
     if(!table){
       const reservedGuest=G.visit?.spawned;
       if(reservedGuest?.state!=='queue')return null;
@@ -7148,7 +7153,7 @@
     if (!G) return;
     G.paused = true;
     const pages = {
-      shop: ['营业','第二天可选阿福负责揽客或带位。手动带位时先点客人，再点合适的空桌。阿福带位时按候位顺序叫号。按人点菜，再去插单器送票。','每桌先倒免费茶水。点茶壶再点桌，额外饮品按客人的要求准备。','一桌菜齐后取餐。客人吃完结账，再收碗放进池子，点洗碗。老大做完菜偶尔会帮忙。','选带位或揽客都可以手动点「跳舞揽客」。按顺序点对三步，会招来一波客人，正在候位的客人也会更耐心。点错后要等一小会儿才能再试。接客时间到，候位客会离开。招待完已带位的客人，收碗洗净再打烊。'],
+      shop: ['营业','从第二天起，每局开店前都能选阿福负责揽客或带位。手动带位时先点客人，再点合适的空桌。阿福按候位顺序叫号。队首四位在等四人桌时，空的两人桌先给后面最早到的两位客人。按人点菜，再去插单器送票。','每桌先倒免费茶水。点茶壶再点桌，额外饮品按客人的要求准备。','一桌菜齐后取餐。客人吃完结账，再收碗放进池子，点洗碗。老大做完菜偶尔会帮忙。','选带位或揽客都可以手动点「跳舞揽客」。按顺序点对三步，会招来一波客人，正在候位的客人也会更耐心。点错后要等一小会儿才能再试。接客时间到，候位客会离开。招待完已带位的客人，收碗洗净再打烊。'],
       farm: ['农场','点右上角「今日菜单」，核对每道菜的库存和可做份数，再去收菜、补货。','点左上角体力条可查看剩余体力。体力每天早上恢复。','小屋里有衣柜和布置。茶铺采叶，鸡舍收蛋。咪咪在院里可独立选种植、收成或垂钓。','第三天可以在石桌找阿福。每天第一次一起喝茶或包饺子，心情加 1。'],
       decor: ['装修与收藏','农场点装修，先选桌面、墙面或门口的位置，再点一件藏品试摆。','保存才会换上布置并扣扩座费。四人客要四座桌。','旅行照片去旅行相簿，画和全家福在艺术品仓库。呆猫寄来的唱片可在唱片柜播放。'],
     };
@@ -7306,7 +7311,7 @@
     $('#host-choice-back').hidden=!back;
     $('#host-choice-back').onclick=back||null;
     for(const button of document.querySelectorAll('#host-choice [data-mode]')){
-      button.setAttribute('aria-pressed',String(save.seatMode===button.dataset.mode));
+      button.setAttribute('aria-pressed',String((save.seatMode||'assisted')===button.dataset.mode));
       button.onclick=()=>{
         save.seatMode=button.dataset.mode;save.hostRoleVersion=2;
         persist();renderSeatPreference();sfx.tap();done();
