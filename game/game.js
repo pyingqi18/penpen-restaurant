@@ -8,7 +8,7 @@
   const PREVIEW_SEASON = SUZHOU_PREVIEW && new URLSearchParams(window.location.search).get('season');
   let gardenMode = false;
   let yardMode = false;
-  const SUZHOU_RELEASE = 'G098';
+  const SUZHOU_RELEASE = 'G099';
   const BASE_SHIFT_SECONDS = 250;
   const DAY_ONE_LIGHT_RATIO = 155 / 230;
   const cv = document.getElementById('game');
@@ -2865,7 +2865,7 @@
     const stock=save.specialties||(save.specialties={});
     stock[id]=(stock[id]||0)+1;
   }
-  const GUEST_BUDGETS = { shiba: [28, 43], bunny: [22, 29], raccoon: [24, 38], neko: [29, 46], panda: [27, 43], fox: [40, 60] };
+  const GUEST_BUDGETS = { shiba: [28, 43], bunny: [30, 36], raccoon: [24, 38], neko: [29, 46], panda: [27, 43], fox: [40, 60] };
   const GUEST_TASTES={shiba:{likes:['辣','肉'],dislikes:['香菜']},bunny:{likes:['甜','面','蛋'],dislikes:['辣','麻']},raccoon:{likes:['蛋','米饭','面'],dislikes:['香菜']},neko:{likes:['海鲜','肉','清淡'],dislikes:['麻','香菜']}};
   const gardenTaste=type=>GUEST_TASTES[type.id]||type;
   function requestToppingIcon(req){
