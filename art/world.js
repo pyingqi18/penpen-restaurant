@@ -275,7 +275,7 @@ const POSTCARDS = [ // 呆猫的旅行路线：先走山河各处，寄回当地
   { id: 'autumn', n: '满山红叶', from: '红叶山', se: 'autumn', recipes: [], gift: { ing: 'peanut', n: 4 }, msg: '满山都是红叶，捡到好多山花生。下一站，我要坐船出海了！' },
   { id: 'sakura', selfie: 'left', n: '樱花大道', from: '樱花之国 · 古都', se: 'spring', recipes: [], gift: { ing: 'egg', n: 4 }, msg: '到樱花之国啦！整条路都是粉色的，这里的人也爱吃面。' },
   { id: 'hotspring', selfie: 'right', n: '山里的温泉', from: '樱花之国 · 温泉山谷', se: 'autumn', recipes: [], invite: 'japan', gift: { coins: 60 }, msg: '温泉旅馆的老板尝了我带的辣酱，问盆盆能不能来这儿开分店！' },
-  { id: 'aurora', n: '极光', from: '樱花之国 · 雪国', se: 'winter', recipes: [], gift: { coins: 40 }, msg: '半夜天上有绿色的光在跳舞，像老赤跳的广场舞！' },
+  { id: 'aurora', n: '极光', from: '樱花之国 · 雪国', se: 'winter', recipes: [], gift: { coins: 40 }, msg: '半夜天上有绿色的光在跳舞，像阿福跳的广场舞！' },
 ];
 function postcardSVG(key) {
   const id = 'pc' + (++_sid);

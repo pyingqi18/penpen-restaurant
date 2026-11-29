@@ -89,6 +89,7 @@
 
 
   #yard-task:not([hidden]),#yard-fishing:not([hidden]){display:flex;align-items:center;gap:12px;position:absolute;bottom:12px;left:14px;max-width:min(645px,90%);padding:9px 12px;background:#fcf1ddf3;border:1px solid #ab8c69;border-radius:10px;box-shadow:0 3px 10px #60442d38;color:#5c4534;pointer-events:auto;font-family:"PingFang SC",system-ui,sans-serif}
+  #yard-task:not([hidden]){pointer-events:none}#yard-task button{pointer-events:auto}
   #yard-task-title{font-size:20px}#yard-task-text{font-size:16px;line-height:1.35;margin-top:2px}
   #yard-task button,#yard-fishing button{height:43px;padding:0 12px;flex:none;border-radius:7px;background:#877c57;color:#fff3df;font-size:18px}
   #yard-fish-close{background:#e3d3b9!important;color:#594335!important}
@@ -445,7 +446,20 @@
   #menu-plan { margin: 5px 0 8px; }
   #menu.course-menu #menu-list{display:grid;grid-template-columns:repeat(2,minmax(0,230px));justify-content:center}#menu.course-menu .mcard.on:disabled{opacity:1}
   #pantry-egg-count{min-height:42px;padding:4px 9px;background:#ffedc8;outline:2px solid #a86d47;border-radius:7px}
-  #menu .mcard .need.lesson-focus{outline:2px solid #aa6744;outline-offset:2px;opacity:1;background:#fff0c9}
+  #menu.yard-menu-panel>.card{width:min(1010px,94%)!important;padding:14px 21px}
+  #menu.yard-menu-panel h2{margin:0 0 5px}#menu.yard-menu-panel .goal{margin:4px 0 8px}
+  #menu.yard-menu-panel #menu-ok{width:auto;min-width:185px;display:block;margin:10px auto 0}
+  #menu.yard-menu-panel #menu-ok:disabled{background:#ddcfba;color:#6c5747}
+  #menu .menu-overview{display:flex;justify-content:center;gap:8px 18px;flex-wrap:wrap}
+  #menu-stock-summary{color:#4b6249;font-weight:700}
+  #menu.yard-menu-panel:not(.course-menu) #menu-list{grid-template-columns:repeat(auto-fit,minmax(148px,1fr));max-height:300px;overflow:auto;overscroll-behavior:contain;padding:4px}
+  #menu .menu-yield{font:700 18px system-ui,sans-serif;color:#4b6249}
+  #menu.menu-readonly .mcard:disabled{opacity:1;cursor:default}
+  #menu .menu-yield.sold{color:#946254}
+  #menu-inspect:not([hidden]){display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:10px auto 2px}
+  #menu-inspect button{font:600 18px system-ui,sans-serif;padding:8px 12px;border:1px solid #bb9974;border-radius:8px;min-height:42px;background:#f8e7cd;color:#644a35}
+  #menu-inspect .lesson-focus{outline:2px solid #aa6744;outline-offset:2px;background:#fff0c9}
+  #menu-inspect button:disabled{opacity:.65}
   #menu-reserve:not([hidden]) { display: flex; align-items: center; gap: 10px; margin: 5px 0 12px; color: #685147; }
   #menu-reserve select, #decor-body select { font: inherit; padding: 5px 7px; border: 1px solid #c7a78b; border-radius: 6px; background: #fff9ee; color: #624739; }
   #decorate .card { width: 1080px; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 9px 26px; text-align: left; }
@@ -586,7 +600,7 @@
   #order.garden-order .dcard .dn,#order.garden-order .garden-tops,#order.garden-order .garden-cups,#order.garden-order .garden-request{font:600 19px system-ui,sans-serif}
   #order.garden-order .dcard .tg{font-size:13px}
   #order.garden-order .dcard .dn small{font-size:.7em;color:#92513c;white-space:nowrap}
-  .garden-request .request-meal{padding:5px 13px 5px 8px;min-height:51px;gap:9px;border:1px solid #c99262;background:#f3e0b9;border-radius:9px}.garden-request .request-meal img{width:56px;height:43px}.request-meal small{display:block;font-size:13px;line-height:1;color:#866246;margin-bottom:4px}.request-meal strong{font-size:22px;color:#674332;line-height:1.15}#order.garden-order .dcard.requested-match:not(.on){border-color:#bd9665;background:#f7ead1}
+  .garden-request .request-meal{padding:5px 13px 5px 8px;min-height:51px;gap:9px;border:1px solid #c99262;background:#f3e0b9;border-radius:9px}.garden-request .request-meal img{width:56px;height:43px}.request-meal small{display:block;font-size:13px;line-height:1;color:#866246;margin-bottom:4px}.request-meal strong{font-size:22px;color:#674332;line-height:1.15}
   #order.garden-order button:is(.pill,.tp){font-family:system-ui,sans-serif !important;min-height:44px}
   #order.garden-order .garden-actions{position:static;flex:none;border-top:1px solid #d6bda7;margin:0;padding:6px 0 0;gap:7px;flex-wrap:nowrap}
   #order.garden-order .garden-actions .go{width:auto;min-width:165px;min-height:47px;padding:5px 16px;font:700 22px system-ui,sans-serif!important}
@@ -688,6 +702,9 @@
   #mail.letter-book-mode :is(#mail-heading,.letter-gifts,.letter-gifts p,.letter-parcel,.reply-choices,.reply-photo-options,.reply-attach,#mail-ok,#letter-close){font-family:'Penpen Album Ink',KaiTi,serif!important}
   #mail.letter-book-mode :is(#mail-heading,#mail-body,#mail-reply,#letter-nav,button,select,option,small,.letter-action,.reply-sent){font-family:'Penpen Album Ink',KaiTi,serif!important}
   .reply-photo-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:5px;margin:6px 0;max-height:125px;overflow:auto}.reply-photo-options button,.reply-attach{background:#fff0d5;border:1px solid #b49672;border-radius:7px;padding:5px 7px}
+  #mail-reply .reply-choices label{display:flex;align-items:center;gap:6px;min-width:0;max-width:100%;font-size:21px}
+  #mail-reply .reply-choices select{min-width:0;max-width:100%;min-height:36px;padding:4px 9px;font-size:23px}
+  #mail-reply .album-letter{font-size:26px;line-height:1.25}
   #mail-reply .reply-print{padding-bottom:24px}#mail-reply .reply-print img{object-fit:contain}#mail-reply figcaption{font-size:15px;text-align:center;line-height:1.35;margin-top:1px}.reply-sent{margin:7px 0;color:#615c45;font-size:18px}
   #ui:has(#order.show) #b-host-call{display:none}
   #order .chef-note{margin-left:9px}.guest-seal{font:700 14px system-ui,sans-serif;border:1px solid #a67857;border-radius:5px;padding:2px 4px;color:#853d2a;background:#f4dfbc}
@@ -723,7 +740,7 @@
       <div class="hud r">
         <div id="h-timebox" class="shop-only" role="progressbar" aria-label="剩余接客时间" aria-valuemin="0" aria-valuemax="100"><div id="h-time"></div></div>
         <button class="hb shop-only" id="b-dex2">笔记</button>
-        <button class="hb shop-only" id="b-dance">老赤跳舞</button>
+        <button class="hb shop-only" id="b-dance">阿福跳舞</button>
         <button class="hb day-only" id="b-yard-more" type="button" aria-expanded="false" aria-controls="yard-more-menu">院务</button>
         <div id="yard-more-menu" class="day-only" role="group" aria-label="院务">
           <div id="yard-menu-coins"></div>
@@ -738,7 +755,7 @@
             <button class="hb day-only" id="b-decor" style="display:none">装修</button>
             <button class="hb day-only" id="b-staff">安排店员</button>
             <button class="hb day-only" id="b-mimi" hidden>咪咪</button>
-            <button class="hb day-only" id="b-shuai" type="button" hidden>老赤</button>
+            <button class="hb day-only" id="b-shuai" type="button" hidden>阿福</button>
           </div>
           <div class="yard-menu-group">
             <span class="yard-menu-heading">查看</span>
@@ -750,7 +767,7 @@
         <button class="hb" id="b-critic" hidden>去分店</button><button class="hb" id="b-letters" aria-label="书信与收藏" title="书信与收藏" hidden></button><button class="hb" id="b-pause" aria-label="暂停">暂停</button>
       </div>
 
-      <button type="button" id="b-host-call" class="shop-only" hidden aria-label="摇铃叫老赤"></button>
+      <button type="button" id="b-host-call" class="shop-only" hidden aria-label="摇铃叫阿福"></button>
       <aside id="guide-step" hidden aria-live="polite"><b></b><span></span></aside><section id="yard-task" class="day-only" hidden>
         <div aria-live="polite"><small id="yard-task-progress"></small><b id="yard-task-title"></b><div id="yard-task-text"></div><small id="yard-energy-tip"></small></div><button id="yard-task-go"></button>
       </section>
@@ -776,8 +793,7 @@
         <button id="p-fullscreen">全屏</button>
         <button id="p-help">玩法指引</button>
         <button id="p-audio">声音</button>
-        <button id="p-seat-mode" type="button" aria-pressed="true" hidden>老赤 · 带位</button>
-        <button id="p-look">捏脸 / 换衣服</button>
+        <button id="p-seat-mode" type="button" aria-pressed="true" hidden>阿福 · 带位</button>
         <button id="p-quit">回到存档列表</button>
       </div>
     </section>
@@ -829,8 +845,8 @@
     <section id="cottage-room" class="screen modal"><div class="card cottage-card"><h2>小屋</h2><div id="cottage-preview"><button id="cottage-wardrobe" aria-label="打开衣柜换装"><img id="cottage-wardrobe-img" alt="木衣柜"></button><span></span></div><p id="cottage-step"></p><div id="cottage-styles" class="activity-options"><button data-style="bamboo">竹垫</button><button data-style="jute">编织毯</button><button data-style="plum">梅花毯</button></div><button id="cottage-close">回农场</button></div></section>
     <section id="critic-station" class="screen modal"><div class="card"><h2>分店车站</h2><p id="critic-station-note"></p><button id="critic-book">约明天试菜</button><button id="critic-back">返回</button></div></section>
     <section id="critic-intro" class="screen modal"><div class="card critic-card"><img alt="" src="assets/suzhou/critic_intro_g082.webp"><div><h2>挑剔的美食评论员</h2><p>「……就这儿？」</p><p>本班结算三星<br>评论员这一桌满意</p><button id="critic-ready">开门营业</button></div></div></section>
-    <section id="host-choice" class="screen modal"><div class="card host-choice-card"><img alt="" src="assets/s_shuai.webp"><div><h2>老赤 · 分工</h2><div class="host-modes"><button data-mode="manual"><b>揽客 · 挑战</b><small>老赤帮你招客，增加人气，多赚营业额。盆盆亲自带位，忙起来更有挑战。</small></button><button data-mode="assisted"><b>带位 · 休闲</b><small>老赤帮客人安排空桌，盆盆可以慢慢招待，玩起来更休闲。</small></button></div><button type="button" id="host-choice-back" hidden>返回</button></div></div></section>
-    <section id="dance-steps" class="screen modal"><div class="card activity-card"><h2>老赤揽客</h2><p>按下面的顺序点三步。</p><ol id="dance-order" aria-label="这次的舞步顺序"></ol><div id="dance-options" class="activity-options"></div><button id="dance-close">稍后再跳</button></div></section>
+    <section id="host-choice" class="screen modal"><div class="card host-choice-card"><img alt="" src="assets/s_shuai.webp"><div><h2>阿福 · 分工</h2><div class="host-modes"><button data-mode="manual"><b>揽客 · 挑战</b><small>阿福帮你招客，增加人气，多赚营业额。盆盆亲自带位，忙起来更有挑战。</small></button><button data-mode="assisted"><b>带位 · 休闲</b><small>阿福帮客人安排空桌，盆盆可以慢慢招待，玩起来更休闲。</small></button></div><button type="button" id="host-choice-back" hidden>返回</button></div></div></section>
+    <section id="dance-steps" class="screen modal"><div class="card activity-card"><h2>阿福揽客</h2><p>按下面的顺序点三步。</p><ol id="dance-order" aria-label="这次的舞步顺序"></ol><div id="dance-options" class="activity-options"></div><button id="dance-close">稍后再跳</button></div></section>
     <section id="travel-album" class="screen modal" aria-label="旅行相簿">
       <div class="card travel-book">
         <header class="album-bar">
@@ -887,11 +903,12 @@
     <section id="menu" class="screen modal">
       <div class="card" style="width:1180px">
         <h2>今日菜单</h2>
-        <p class="goal"><span id="menu-count"></span>　客人只会点菜单上的菜。食材少的菜在地图上会亮起来提醒你去补。</p>
+        <p class="goal menu-overview"><span id="menu-count"></span><span id="menu-stock-summary" hidden></span></p>
         <p class="goal" id="menu-plan" aria-live="polite"></p>
         <div id="menu-offers" class="garden-cups" hidden></div>
         <label id="menu-reserve" hidden>熟客留桌 <select aria-label="四人桌安排"></select></label>
         <div id="menu-list"></div>
+        <div id="menu-inspect" hidden><b id="menu-inspect-name"></b><button id="menu-inspect-stock" type="button"></button><button id="menu-inspect-servings" type="button"></button></div>
         <button class="primary" id="menu-ok">定好了</button>
       </div>
     </section>
