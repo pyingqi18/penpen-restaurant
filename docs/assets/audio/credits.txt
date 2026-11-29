@@ -24,3 +24,17 @@ https://creativecommons.org/publicdomain/zero/1.0/
 guzheng.mp3  桃窗小调 — 盆盆餐厅原创，程序合成古筝式弹拨，无外部采样。
 
 G083 原创音频 · 石桥春早，以及斟茶、石板脚步、锅煮、炒菜、吃饭、聊天、钱币和揽客舞。由本项目生成，可随游戏分发。
+
+G086 · 通过试听的音效
+tea_pour_g086.wav  1A · FOSSarts · CC0 1.0
+https://freesound.org/people/FOSSarts/sounds/740116/
+pot_bubbles_g086.wav  2A · Euphrosyyn · CC0 1.0；同一录音片段交叠处理为循环。
+https://freesound.org/people/Euphrosyyn/sounds/370217/
+table_chat_g086.wav  3A · mamie.wilhelm · CC0 1.0
+https://freesound.org/people/mamie.wilhelm/sounds/541663/
+table_eat_g086.wav  4B · ezwa、thore · 公有领域；小口咀嚼与餐具录音混合。
+https://commons.wikimedia.org/wiki/File:Eating_pizza.ogg
+https://commons.wikimedia.org/wiki/File:Cutlery_on_table.ogg
+stone_step_0_g086.wav、stone_step_1_g086.wav  5A · niamhd00145229 · CC0 1.0；从同一录音提取的两次轻脚步。
+https://freesound.org/people/niamhd00145229/sounds/422686/
+炒锅沿用 G082 的 wok.mp3，出处见上。

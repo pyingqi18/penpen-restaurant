@@ -81,6 +81,7 @@
   .hud.l { left: 12px; } .hud.r { right: 12px; }
   .chipbox { background: #fbf6ecee; border-radius: 16px; padding: 8px 14px; font-size: 22px; font-weight: 700; box-shadow: 0 2px 0 #e3c9a6; }
   #h-timebox { width: 160px; height: 16px; background: #fbf6ec; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 0 #e3c9a6; }
+  #h-time-track { height: 100%; }
   #h-time { height: 100%; background: #f2a33a; width: 100%; transition: width 0.3s linear; }
   .hb { background: #fbf6ec; border-radius: 16px; font-size: 22px; font-weight: 700; padding: 8px 16px; min-height: 52px; min-width: 52px; box-shadow: 0 2px 0 #e3c9a6; }
   #b-dance { background: #b04a3c; color: #fff; }
@@ -403,8 +404,12 @@
   #hud-screen.mode-shop.suzhou .hud.r{gap:7px}
   #hud-screen.mode-shop.suzhou .hb{background:#fbf2e2;color:#674e3d;border:1px solid #ba997b;border-radius:11px;box-shadow:0 2px 3px #5d442c26;padding:7px 11px;min-height:47px}
   #hud-screen.mode-shop.suzhou #b-dance:not(:disabled){background:#9d553c;color:#fff6e8}#hud-screen.mode-shop.suzhou #b-dance{white-space:nowrap}#hud-screen.mode-shop.suzhou #b-dance:disabled{color:#735949;background:#ede0cf}
-  #hud-screen.mode-shop.suzhou #h-timebox{width:clamp(35px,9vw,116px);min-width:25px;height:7px;background:#fff4e4b3;box-shadow:0 0 0 1px #85695250;border-radius:4px}
-  #hud-screen.mode-shop.suzhou #h-time{background:#bc8e52;border-radius:4px}
+  #hud-screen.mode-shop.suzhou #h-timebox{width:clamp(49px,8.5vw,116px);height:auto;display:flex;flex-direction:column;align-items:stretch;gap:2px;background:none;box-shadow:none;overflow:visible}
+  #hud-screen.mode-shop.suzhou #h-time-track{height:6px;background:#fff4e4d9;box-shadow:0 0 0 1px #85695250;border-radius:4px;overflow:hidden}
+  #hud-screen.mode-shop.suzhou #h-time{background:#b78343;border-radius:4px}
+  #h-countdown:not(:empty){align-self:center;min-width:38px;text-align:center;padding:1px 5px;border-radius:6px;background:#fbefdc;color:#694a35;font-size:13px;font-variant-numeric:tabular-nums;line-height:1.12}
+  #hud-screen.mode-shop.suzhou #h-timebox.nearly-done #h-time{background:#a64c39}
+  #h-timebox.nearly-done #h-countdown{color:#8c3f2e}
   #hud-screen.suzhou #order{background:#fcf2e0;box-shadow:0 4px 20px #523a3266,0 0 0 1px #a986684c inset;border:1px solid #ac8c6c;border-radius:16px}
   #coach.paper-hint .ring{animation:none;box-shadow:none;border:1.5px solid #bc9671a8;border-radius:11px}
   #coach.paper-hint:not(.box) .ring,#coach.paper-hint.has-text .paw{display:none}
@@ -513,16 +518,13 @@
    .sound-field label { display:flex; align-items:center; gap:10px; min-height:44px; font-size:23px; }
    .sound-field input { width:24px; height:24px; accent-color:#9b6951; }
 
- #coach .tap-finger { display:none;position:absolute;width:34px;height:38px;pointer-events:none;filter:drop-shadow(0 2px 2px #56352364); }
- #coach.route-hand .tap-finger { display:block;animation:guide-touch 1.09s ease-in-out infinite; }
+ #coach .tap-finger { display:none;position:absolute;width:40px;height:47px;pointer-events:none;filter:drop-shadow(0 2px 2px #56352364); }
  #coach.route-hand .paw { opacity:0; }
  #coach.route-hand:not(.paper-hint) .ring { border-color:#a95a34;box-shadow:0 0 0 3px #fff2d3; }
- @keyframes guide-touch { 0%,100%{transform:translateY(-7px)} 52%{transform:translateY(6px)} }
  #yard-fishing[data-stage="bite"] #yard-fish-action { background:#a95239;box-shadow:0 0 0 3px #ffebba; }
  #yard-fishing button:disabled { opacity:.62; }
  #yard-catch-note:not([hidden]) { pointer-events:auto;display:flex;gap:10px;align-items:center;position:absolute;right:14px;bottom:12px;padding:9px;background:#eff4e8;border:1.5px solid #779480;border-radius:10px;font-size:20px;color:#465d49; }
  #yard-catch-note button { min-height:44px;padding:6px 11px;border-radius:6px;background:#68846e;color:white; }
- @media(prefers-reduced-motion:reduce){#coach.route-hand .tap-finger{animation:none}}
 
   #dex-list .fish-count{grid-column:1/-1;margin:0 0 6px;color:#526b5d;font-weight:700;text-align:left}
   #dex-list .fish{object-fit:contain;width:106px;height:76px}
@@ -642,16 +644,26 @@
   #guide-step[hidden]{display:none}#guide-step{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:13px;max-width:94%;padding:8px 14px;background:#fff0d9ee;border:1px solid #bc906a;border-radius:11px;color:#533b2f;font:600 17px system-ui,sans-serif;white-space:nowrap;pointer-events:none;z-index:6}
   #guide-step b{font-size:20px;color:#944a38}
   #coach.route-hand .ring,#coach.route-hand .paw,#coach.route-hand .cap{display:none!important}
-  #coach.route-hand .tap-finger{pointer-events:auto;cursor:pointer;width:40px;height:47px;animation:tap-down .96s ease-in-out infinite;transform:rotate(180deg)}
-  #coach.route-hand.dock-below .tap-finger{transform:none}
+  #coach.route-hand .tap-finger{
+    --finger-turn:180deg;--finger-raised:-13px;--finger-pressed:6px;
+    display:block;pointer-events:auto;cursor:pointer;transform-origin:center;
+    animation:tap-down 1s ease-in-out infinite;
+  }
+  #coach.route-hand.dock-below .tap-finger{--finger-turn:0deg;--finger-raised:13px;--finger-pressed:-6px}
+  @media(prefers-reduced-motion:reduce){
+    #coach.route-hand .tap-finger{--finger-raised:-5px;--finger-pressed:2px;animation-duration:1.45s}
+    #coach.route-hand.dock-below .tap-finger{--finger-raised:5px;--finger-pressed:-2px}
+  }
   #coach .tap-finger:focus{outline:none}#coach .tap-finger:focus-visible{filter:drop-shadow(0 0 3px #a15f36)}
-  @keyframes tap-down{0%,100%{translate:0 -8px}56%,72%{translate:0 5px}}
+  @keyframes tap-down{
+    0%,12%,100%{transform:translateY(var(--finger-raised)) rotate(var(--finger-turn))}
+    49%,62%{transform:translateY(var(--finger-pressed)) rotate(var(--finger-turn))}
+  }
   #coach.farm-finger .ring,#coach.visual-only .ring{display:none}
   #coach.farm-finger .paw,#coach.form-target .paw{pointer-events:auto}
   #coach.farm-finger .tap-finger{filter:drop-shadow(1px 3px 2px #4a332d88)}
   #coach.route-hand.form-target.box .ring{display:block!important;border:2px solid #ad602e;box-shadow:0 0 0 3px #ffe7ab70}
-  @media(prefers-reduced-motion:reduce){#coach.route-hand .tap-finger{animation:none}}
-
+ 
  #creator.painted-creator.show{grid-template-columns:minmax(150px,.85fr) minmax(0,1.85fr);padding:13px 4%}
  #creator.painted-creator .cr-right{max-height:100%;overflow:auto;overscroll-behavior:contain}
  #creator.painted-creator .paint-row{margin:4px 0}
@@ -712,7 +724,7 @@
         <div class="chipbox day-only" id="h-save"></div>
       </div>
       <div class="hud r">
-        <div id="h-timebox" class="shop-only" title="今天剩余营业时间"><div id="h-time"></div></div>
+        <div id="h-timebox" class="shop-only" role="timer" aria-label="剩余营业时间"><span id="h-countdown"></span><div id="h-time-track"><div id="h-time"></div></div></div>
         <button class="hb shop-only" id="b-dex2">笔记</button>
         <button class="hb shop-only" id="b-dance">老赤跳舞</button>
         <button class="hb day-only" id="b-yard-more" type="button" aria-expanded="false" aria-controls="yard-more-menu">院务</button>
@@ -767,7 +779,7 @@
         <button id="p-fullscreen">全屏</button>
         <button id="p-help">玩法指引</button>
         <button id="p-audio">声音</button>
-        <button id="p-seat-mode" type="button" aria-pressed="true">老赤 · 带位</button>
+        <button id="p-seat-mode" type="button" aria-pressed="true" hidden>老赤 · 带位</button>
         <button id="p-look">捏脸 / 换衣服</button>
         <button id="p-quit">回到存档列表</button>
       </div>
