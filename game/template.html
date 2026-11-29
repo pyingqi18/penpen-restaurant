@@ -669,6 +669,11 @@
   #title.garden-title .title-actions button{border-radius:10px}
   #title.garden-title .title-actions #title-start{background:#995241;color:#fff6df}
   .critic-card{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr;gap:18px;align-items:center}.critic-card img{width:100%;max-height:280px;object-fit:contain;border-radius:8px}
+  #dance-order{display:flex;justify-content:center;gap:8px;list-style:none;padding:0;margin:10px 0 14px}
+  #dance-order li{display:flex;align-items:center;gap:5px;padding:6px 9px;border:1px solid #c7a685;border-radius:8px;background:#fff2db;color:#6a4a37;font-size:17px;white-space:nowrap}
+  #dance-order li small{color:#7c604c;font-variant-numeric:tabular-nums}
+  #dance-order .ui-icon{width:24px;height:24px}
+  #dance-order li.done{background:#e6edd7;border-color:#9ca879;color:#48623e}
   #b-critic[hidden]{display:none}
   #host-choice.show{align-items:center;justify-content:center}#host-choice .host-choice-card{display:grid!important;grid-template-columns:122px minmax(0,1fr);align-items:center;gap:16px;width:min(730px,92%);padding:16px 22px}.host-choice-card img{width:122px;height:164px;object-fit:contain;transform:scale(1.35)}.host-choice-card h2{margin:0 0 8px;text-align:left}.host-modes{display:flex;gap:8px}.host-modes button{text-align:left;flex:1;margin:0;padding:8px 10px} #host-choice-back{margin:9px 0 0}.host-modes button[aria-pressed=true]{border:2px solid #97604b;background:#f7e2c4}.host-modes b,.host-modes small{display:block}.host-modes small{font:500 16px/1.3 system-ui,sans-serif;color:#685144;margin-top:3px}
   #b-host-call{position:absolute;transform:translate(-50%,-50%);z-index:3;pointer-events:auto;display:flex;align-items:center;gap:5px;min-height:42px;padding:5px 10px;background:#fff4d9;border:1px solid #b99568;box-shadow:0 2px 6px #5e422b38;color:#714c36;font-size:17px}#b-host-call[hidden]{display:none}#b-host-call img{width:22px;height:22px}#b-host-call:disabled{opacity:.64}
@@ -816,12 +821,12 @@
       <button id="shuai-yard-close" type="button">回院子</button>
     </div></section>
     <section id="mimi-chores" class="screen modal"><div class="card activity-card"><h2>田边的咪咪</h2><p id="mimi-state"></p><progress id="mimi-energy" aria-label="咪咪体力" max="4" value="4"></progress><p>选一件想做的事。每次用咪咪自己的 1 点体力，明早恢复。</p><div id="mimi-options" class="activity-options"></div><button id="mimi-close">回农场</button></div></section>
-    <section id="energy-guide" class="screen modal"><div class="card activity-card"><h2>清晨体力</h2><p id="energy-info"></p><b id="energy-jobs"></b><p>播种、收一畦菜、采茶、收蛋或收一次鱼各用 1 点。逐格点种按格算，整畦播种按次算。走路、逛早市、装修和营业不用体力。</p><p>体力和钓鱼次数每天早上重置。咪咪有自己的 4 点体力，每天最多钓两次鱼。</p><button id="energy-close">回农场</button></div></section>
+    <section id="energy-guide" class="screen modal"><div class="card activity-card"><h2>清晨体力</h2><p id="energy-info"></p><b id="energy-jobs"></b><p>每畦每天首次播种用 1 点体力，同一天在这畦补种免费。收一畦菜、采茶、收蛋或收一次鱼各用 1 点。走路、逛早市、装修和营业不用体力。</p><p>体力和钓鱼次数每天早上重置。咪咪有自己的 4 点体力，每天最多钓两次鱼。</p><button id="energy-close">回农场</button></div></section>
     <section id="cottage-room" class="screen modal"><div class="card cottage-card"><h2>小屋</h2><div id="cottage-preview"><button id="cottage-wardrobe" aria-label="打开衣柜换装"><img id="cottage-wardrobe-img" alt="木衣柜"></button><span></span></div><p id="cottage-step"></p><div id="cottage-styles" class="activity-options"><button data-style="bamboo">竹垫</button><button data-style="jute">编织毯</button><button data-style="plum">梅花毯</button></div><button id="cottage-close">回农场</button></div></section>
     <section id="critic-station" class="screen modal"><div class="card"><h2>分店车站</h2><p id="critic-station-note"></p><button id="critic-book">约明天试菜</button><button id="critic-back">返回</button></div></section>
     <section id="critic-intro" class="screen modal"><div class="card critic-card"><img alt="" src="assets/suzhou/critic_intro_g082.webp"><div><h2>挑剔的美食评论员</h2><p>「……就这儿？」</p><p>本班结算三星<br>评论员这一桌满意</p><button id="critic-ready">开门营业</button></div></div></section>
     <section id="host-choice" class="screen modal"><div class="card host-choice-card"><img alt="" src="assets/s_shuai.webp"><div><h2>老赤 · 分工</h2><div class="host-modes"><button data-mode="manual"><b>揽客 · 挑战</b><small>老赤帮你招客，增加人气，多赚营业额。盆盆亲自带位，忙起来更有挑战。</small></button><button data-mode="assisted"><b>带位 · 休闲</b><small>老赤帮客人安排空桌，盆盆可以慢慢招待，玩起来更休闲。</small></button></div><button type="button" id="host-choice-back" hidden>返回</button></div></div></section>
-    <section id="dance-steps" class="screen modal"><div class="card activity-card"><h2>老赤揽客</h2><p id="dance-instruction"></p><div id="dance-options" class="activity-options"></div><button id="dance-close">稍后再跳</button></div></section>
+    <section id="dance-steps" class="screen modal"><div class="card activity-card"><h2>老赤揽客</h2><p>按下面的顺序点三步。</p><ol id="dance-order" aria-label="这次的舞步顺序"></ol><div id="dance-options" class="activity-options"></div><button id="dance-close">稍后再跳</button></div></section>
     <section id="travel-album" class="screen modal" aria-label="旅行相簿">
       <div class="card travel-book">
         <header class="album-bar">

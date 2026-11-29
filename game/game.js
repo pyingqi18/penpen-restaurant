@@ -8,7 +8,7 @@
   const PREVIEW_SEASON = SUZHOU_PREVIEW && new URLSearchParams(window.location.search).get('season');
   let gardenMode = false;
   let yardMode = false;
-  const SUZHOU_RELEASE = 'G087';
+  const SUZHOU_RELEASE = 'G088';
   const BASE_SHIFT_SECONDS = 230;
   const cv = document.getElementById('game');
   let ctx = cv.getContext('2d');
@@ -930,6 +930,12 @@
     }
     // 菜地：每块 3×3 九格，每格种一颗种子（老存档：原来种着的算前三格）
     s.farm = (s.farm || []).concat([{}, {}, {}, {}]).slice(0, 4).map((f) => (f.cells ? f : { cells: Array.from({ length: 9 }, (_, j) => ((f.st === 'grow' || (!f.st && f.crop)) && j < 3 ? { k: f.crop, ready: f.ready || 1 } : null)) }));
+    if(SUZHOU&&!s.sowingRulesV2){
+      if(s.energyDay===s.day){
+        for(const plot of s.farm)if(plot.cells.some(cell=>cell?.ready===s.day+1))plot.sownEnergyDay=s.day;
+      }
+      s.sowingRulesV2=true;
+    }
     s.seeds = s.seeds || {}; s.did = s.did || {}; s.recipes = s.recipes || []; s.recipeDay = s.recipeDay || {}; s.history = s.history || [];
     s.decor = { tables: {}, linen: '', flowers: '', curtain: '', bench: false, qilinLamp: false, wallLeft: 'bamboo', wallRight: 'canal', ...(s.decor || {}) };
     s.decor.tables||={};s.decor.ownedTables||={};s.decorOwned||={};
@@ -1166,6 +1172,7 @@
   const cellRipe = (c) => !!c && c.ready <= save.day;
   const plotReady = (i) => plotOpen(i) && save.farm[i].cells.some(cellRipe);
   const plotEmpty = (i) => plotOpen(i) && save.farm[i].cells.some((c) => !c);
+  const plotSowingPaid = i => save.farm[i].sownEnergyDay === save.day;
   function harvestPlot(i) { // 收这块地里熟了的格子，返回 {辣椒: 5}
     const got = {}; save.farm[i].cells = save.farm[i].cells.map((c) => { if (!cellRipe(c)) return c; got[c.k] = (got[c.k] || 0) + 1; return null; });
     for (const k in got) save.stock[k] = stockOf(k) + got[k];
@@ -1182,7 +1189,7 @@
     'market-two':{site:'market',title:'对着食单买菜',msg:'种子买好了。接着看库存、还差多少和固定特价。'},
     seed:{site:'market',title:'去早市买种子',msg:'担担面要用花生。先去种子摊买花生种子。'},
     'market-intro':{site:'market',title:'去菜摊补货',msg:'看看豆腐和花生的库存，再把今天要用的食材买好。'},
-    plant:{site:'plot',title:'把种子种下去',msg:'到第一畦播种。每种一格用 1 点体力，花生明早成熟。'},
+    plant:{site:'plot',title:'把种子种下去',msg:'到第一畦播种。这一畦今天只用 1 点体力，花生明早成熟。'},
     harvest: { site: 'plot', title: '收昨天种的菜', msg: '先到第一畦收菜，收获会进储藏室。' },
     'seed-shop': {site:'market',title:'补一包种子',msg:'去早市的种子摊，买一包辣椒种子。'},
     replant: {site:'plot',title:'把空畦补种',msg:'点辣椒种子，再点一格空地。'},
@@ -1466,18 +1473,19 @@
     });
   }
   function farmEnergyJobs(){
-    if(G?.mode!=='day'||G.D.energy<=0)return [];
-    const jobs=[];
-    if(save.farm.some((_,i)=>plotReady(i)))jobs.push('收菜');
-    if(save.farm.some((_,i)=>plotEmpty(i))&&prog().seeds.some(key=>save.seeds[key]>0))jobs.push('播种');
-    if(spotOpen('pond')&&yardDaily().fish<FISH_LIMIT)jobs.push('钓鱼');
-    if(spotOpen('tea')&&save.teaDay!==save.day)jobs.push('采茶');
-    if(spotOpen('coop')&&save.coopDay!==save.day)jobs.push('收鸡蛋');
+    if(G?.mode!=='day')return [];
+    const jobs=[],hasEnergy=G.D.energy>0;
+    if(hasEnergy&&save.farm.some((_,i)=>plotReady(i)))jobs.push('收菜');
+    if(prog().seeds.some(key=>save.seeds[key]>0)
+      &&save.farm.some((_,i)=>plotEmpty(i)&&(hasEnergy||SUZHOU&&plotSowingPaid(i))))jobs.push(hasEnergy?'播种':'给今天种过的菜畦补种');
+    if(hasEnergy&&spotOpen('pond')&&yardDaily().fish<FISH_LIMIT)jobs.push('钓鱼');
+    if(hasEnergy&&spotOpen('tea')&&save.teaDay!==save.day)jobs.push('采茶');
+    if(hasEnergy&&spotOpen('coop')&&save.coopDay!==save.day)jobs.push('收鸡蛋');
     return jobs;
   }
   function farmOpeningQuestion(){
     const jobs=farmEnergyJobs();
-    if(!G.D.energy)return '今天的体力已用完。现在开门营业吗？';
+    if(!G.D.energy)return '今天的体力已用完。'+(jobs.length?'还可以'+jobs.join('、')+'。':'')+'现在开门营业吗？';
     return '体力还剩 '+G.D.energy+' 点。'+(jobs.length?'开店前还可以'+jobs.join('、')+'，也可以现在开门。':'今天可做的农活暂告一段落，可以开门营业。');
   }
   function openEnergy(){
@@ -4017,10 +4025,8 @@ const stations = {};
     G.paused = true; PLOT.i = i; PLOT.msg = '';
     const phase=farmPhase();
     PLOT.lesson=['plant','harvest','harvest-three','replant'].includes(phase)?phase:null;PLOT.seedChosen=false;
-    if(phase==='plant'||phase==='replant'){
-      const already=phase==='plant'?save.farmLessonSown||0:save.farmLessonReplanted||0;
-      const minimum=Math.min(3-already,save.farm[i].cells.filter(cell=>!cell).length);
-      if(G.D.energy<minimum){G.D.energy=minimum;save.energyDay=save.day;save.energy=minimum;persist();}
+    if((phase==='plant'||phase==='replant')&&!plotSowingPaid(i)&&G.D.energy<=0&&plotEmpty(i)){
+      G.D.energy=1;save.energyDay=save.day;save.energy=1;persist();
     }
     if (!(save.seeds[PLOT.seed] > 0)) PLOT.seed = prog().seeds.find((k) => save.seeds[k] > 0) || null;
     renderPlot(); $('#plot').classList.add('show'); sfx.tap();
@@ -4029,15 +4035,18 @@ const stations = {};
     const f = save.farm[PLOT.i], k = PLOT.seed;
     if (f.cells[j] || !k || !(save.seeds[k] > 0)) return false;
     if(PLOT.lesson&&(!['plant','replant'].includes(PLOT.lesson)||farmPhase()!==PLOT.lesson||!PLOT.seedChosen))return false;
-    if(SUZHOU&&!PLOT.bulk&&!spend())return false;
+    if(SUZHOU&&!plotSowingPaid(PLOT.i)){
+      if(!spend())return false;
+      f.sownEnergyDay=save.day;
+    }
     save.seeds[k]--; f.cells[j] = { k, ready: save.day + 1 }; did('plant');
     if(farmPhase()==='replant'){
       save.farmLessonReplanted=(save.farmLessonReplanted||0)+1;
-      if(save.farmLessonReplanted>=3||!plotEmpty(PLOT.i))setFarmPhase('done');else persist();
+      if(save.farmLessonReplanted>=3||!plotEmpty(PLOT.i))setFarmPhase('done');
     }
     if (farmPhase() === 'plant') {
       save.farmLessonSown = (save.farmLessonSown || 0) + 1;
-      if (save.farmLessonSown >= 3) setFarmPhase('wait'); else persist();
+      if (save.farmLessonSown >= 3) setFarmPhase('wait');
     }
     if (!(save.seeds[k] > 0)) PLOT.seed = prog().seeds.find((x) => save.seeds[x] > 0) || null;
     return true;
@@ -4048,7 +4057,9 @@ const stations = {};
     const planting=PLOT.lesson==='plant'||PLOT.lesson==='replant';
     const harvesting=PLOT.lesson==='harvest'||PLOT.lesson==='harvest-three';
     const finished=Boolean(PLOT.lesson&&farmPhase()!==PLOT.lesson);
-    const canPlant=!PLOT.lesson||planting&&!finished&&PLOT.seedChosen;
+    const canSow=!SUZHOU||plotSowingPaid(PLOT.i)||G.D.energy>0;
+    const canPlant=canSow&&(!PLOT.lesson||planting&&!finished&&PLOT.seedChosen);
+    const costHint=!SUZHOU?'':plotSowingPaid(PLOT.i)?'这畦今天可免费补种。':canSow?'这一畦首次播种用 1 点体力。':'体力已用完，明天再种这畦。';
     $('#plot-grid').innerHTML = f.cells.map((c, j) => {
       if (!c) return `<button class="pc empty" data-j="${j}" ${canPlant?'':'disabled'}>${PLOT.seed ? `<img class="ghost" alt="" src="${ingURL(PLOT.seed)}">` : ''}</button>`;
       const r = cellRipe(c);
@@ -4059,17 +4070,17 @@ const stations = {};
     const done=$('#plot-ok');done.disabled=Boolean(PLOT.lesson&&!finished);
     hb.disabled = !ripeN||Boolean(PLOT.lesson&&(!harvesting||finished)); hb.textContent = ripeN ? `收菜 ${ripeN} 格（用 1 体力）` : '还没熟';
     fb.hidden=Boolean(PLOT.lesson);
-    fb.disabled = !emptyN || !PLOT.seed||Boolean(PLOT.lesson); fb.textContent = PLOT.seed && emptyN ? `空地全种${ING[PLOT.seed].n}` : '种满';
+    fb.disabled = !emptyN || !PLOT.seed||!canSow||Boolean(PLOT.lesson); fb.textContent = PLOT.seed && emptyN ? `空地全种${ING[PLOT.seed].n}` : '种满';
     const firstSowingDone=SUZHOU&&save.day===1&&farmPhase()==='wait'&&PLOT.i===0;
-    $('#plot-tip').textContent = farmPhase() === 'plant' ? (ING[save.dayOneSeed||PLOT.seed]?.n||'种子')+'已种 '+(save.farmLessonSown||0) + ' / 3，明早一起收。' : firstSowingDone?'三格都种下了，明早来收。':PLOT.msg || (ripeN ? '熟了！点「收菜」一起收' : emptyN && PLOT.seed ? '先选种子，再点空地种下' : emptyN ? '没有种子了，去早市买' : '都种上了，明天来收');
+    $('#plot-tip').textContent = farmPhase() === 'plant' ? (ING[save.dayOneSeed||PLOT.seed]?.n||'种子')+'已种 '+(save.farmLessonSown||0) + ' / 3，明早一起收。' : firstSowingDone?'三格都种下了，明早来收。':PLOT.msg || (ripeN ? '熟了！点「收菜」一起收' : emptyN && PLOT.seed ? '先选种子，再点空地种下。'+costHint : emptyN ? '没有种子了，去早市买' : '都种上了，明天来收');
     if(PLOT.lesson&&!finished&&planting){
       const count=PLOT.lesson==='plant'?save.farmLessonSown||0:save.farmLessonReplanted||0;
-      $('#plot-tip').textContent=!PLOT.seedChosen?'先选刚买的种子。点种一格用 1 点体力，种下后第二天成熟。':'点空地播种 · '+count+' / 3 · 还剩 '+G.D.energy+' 点体力';
+      $('#plot-tip').textContent=!PLOT.seedChosen?'先选种子，明早成熟。'+costHint:'点空地播种 · '+count+' / 3。'+costHint;
     }
     $('#plot-grid').querySelectorAll('.pc').forEach((b) => { b.onclick = () => {
       if(b.disabled)return;
       const c = f.cells[+b.dataset.j]; PLOT.msg = '';
-      if (!c) { if (plantCell(+b.dataset.j)) sfx.tap(); else PLOT.msg = G.D.energy?'没有种子了，去早市买':'今天的体力用完了'; }
+      if (!c) { if (plantCell(+b.dataset.j)) { persist();sfx.tap(); } else PLOT.msg = '没有种子了，去早市买'; }
       else if (cellRipe(c)&&!hb.disabled) return plotHarvest();
       else PLOT.msg = `${ING[c.k].n}明天才熟`;
       renderPlot();
@@ -4086,8 +4097,15 @@ const stations = {};
     sfx.ding(); did('harvest'); updateFarmLesson(); persist(); renderPlot();
   }
   $('#plot-harvest').addEventListener('click', plotHarvest);
-  $('#plot-fill').addEventListener('click', () => { let n = 0; const teaching=farmPhase()==='plant',limit=teaching ? 3-(save.farmLessonSown||0):Infinity;
-  if(SUZHOU&&!spend())return;PLOT.bulk=true;save.farm[PLOT.i].cells.forEach((c,j)=>{if(n<limit&&plantCell(j))n++;});PLOT.bulk=false; PLOT.msg = n ? `种下 ${n} 格` : ''; if (n) sfx.ding(); renderPlot(); });
+  $('#plot-fill').addEventListener('click', () => {
+    if($('#plot-fill').disabled)return;
+    const limit=save.seeds[PLOT.seed]||0;
+    let count=0;
+    save.farm[PLOT.i].cells.forEach((cell,i)=>{if(!cell&&count<limit&&plantCell(i))count++;});
+    PLOT.msg=count?`种下 ${count} 格。`:'';
+    if(count){persist();sfx.ding();}
+    renderPlot();
+  });
   $('#plot-ok').addEventListener('click', () => { $('#plot').classList.remove('show'); did('plotok'); persist(); if (G) G.paused = false; });
   // 多个按钮的选择框（比如种什么）
   function choose(title, opts) {
@@ -5594,7 +5612,7 @@ const stations = {};
     button.hidden=goal.action==='open'||goal.action==='energy';
     button.textContent=travel?'正在前往':goal.place?'去'+goal.place.name:goal.action==='decorate'?'试试装修':goal.action==='visit'?'找老赤':'今日菜单';
     const jobs=['wait','pond-wait','free'].includes(goal.key)?farmEnergyJobs():[];
-    const energy=$('#yard-energy-tip'), tip=jobs.length?'体力还剩 '+G.D.energy+' 点 · 还能'+jobs.join('、'):'';
+    const energy=$('#yard-energy-tip'), tip=jobs.length?(G.D.energy?'体力还剩 '+G.D.energy+' 点':'体力已用完')+' · 还能'+jobs.join('、'):'';
     if(energy.textContent!==tip)energy.textContent=tip;
     if (button.dataset.step === goal.key) return;
     button.dataset.step = goal.key;
@@ -6785,7 +6803,7 @@ const stations = {};
     if (!G) return;
     G.paused = true;
     const pages = {
-      shop: ['营业','先点候位客人，再点坐得下的空桌。第二天开店前，可选老赤负责揽客或带位。按人点菜，再去插单器送票。','每桌先倒免费茶水。点茶壶再点桌，额外饮品按客人的要求准备。','一桌菜齐后取餐。客人吃完结账，再收碗放进池子，点洗碗。老大做完菜偶尔会帮忙。','老赤在门边，按招手、拍子、转身顺序跳舞，可招来一波客人。接客时间到，候位客会离开。招待完已带位的客人，收碗洗净再打烊。'],
+      shop: ['营业','先点候位客人，再点坐得下的空桌。第二天开店前，可选老赤负责揽客或带位。按人点菜，再去插单器送票。','每桌先倒免费茶水。点茶壶再点桌，额外饮品按客人的要求准备。','一桌菜齐后取餐。客人吃完结账，再收碗放进池子，点洗碗。老大做完菜偶尔会帮忙。','老赤在门边按当次提示跳舞，三步都对才会招来客人。点错要等一小会儿才能再试。接客时间到，候位客会离开。招待完已带位的客人，收碗洗净再打烊。'],
       farm: ['农场','先跟备料卡去早市领种，再到第一畦播种。','明早收菜与钓鱼。左上角体力可点开查看；睡一晚恢复。','小屋里有衣柜和布置。茶铺采叶，鸡舍收蛋。咪咪在院里可独立选种植、收成或垂钓。','第三天可以在石桌找老赤。每天第一次一起喝茶或包饺子，心情加 1。'],
       decor: ['装修与收藏','农场点装修，先选桌面、墙面或门口的位置，再点一件藏品试摆。','保存才会换上布置并扣扩座费。四人客要四座桌。','旅行照片去旅行相簿，画和全家福在艺术品仓库。呆猫寄来的唱片可在唱片柜播放。'],
     };
@@ -6958,8 +6976,9 @@ const stations = {};
   $('#p-look').style.display = 'none'; // 换样子改成在地图上照镜子
   $('#p-quit').addEventListener('click', () => { ask('回到存档列表？今天的进度不会保存。', '回去').then((ok) => { if (ok) { G = null; renderSaves(); show('title'); } }); });
   const danceUnlocked=()=>SUZHOU?hostOnDuty():prog().dance;
+  const DANCE_SUCCESS_CD=75;
   function finishDance(){
-    G.dancer={t:4,stepsOut:SUZHOU&&!G.hostWentOut&&G.t<G.shiftLength-26&&(G.t>=(G.hostOutAt||52)||Math.random()<.30)};G.danceCD=42;sfx.dance();
+    G.dancer={t:4,stepsOut:SUZHOU&&!G.hostWentOut&&G.t<G.shiftLength-26&&(G.t>=(G.hostOutAt||52)||Math.random()<.30)};G.danceCD=SUZHOU?DANCE_SUCCESS_CD:42;sfx.dance();
     if(SUZHOU){G.burstGuests=8;G.spawnT=.65;G.danceTaught=true;G.rep++;toast('人气 +1 · 客人正往茶社走');did('dance');}
     for(const c of G.customers.filter(inLine)){
       addHeart(c);
@@ -6967,19 +6986,37 @@ const stations = {};
       const a=anchor(c);float(a.x,a.y-20,'耐心回升','#bd6677','heart',1.7);
     }
   }
+  const DANCE_STEPS=[['dance-wave','招手'],['dance-beat','拍子'],['dance-turn','转身']];
+  const DANCE_ORDERS=['012','021','102','120','201','210'];
+  const DANCE_MISS_CD=10;
   function openDance(){
-    G.paused=true;show('dance-steps');
-    const steps=[['dance-wave','招手'],['dance-beat','拍子'],['dance-turn','转身']];let count=0;
-    const finish=()=>{G.paused=false;show('hud-screen');};
-    const draw=()=>{
-      $('#dance-instruction').textContent='照顺序点招手、拍子、转身。完成后，老赤会迎来一波新客。';
-      $('#dance-options').replaceChildren(...steps.map(([icon,label],i)=>{
-        const b=document.createElement('button');b.innerHTML=drawnIcon(icon)+' '+label;b.setAttribute('aria-pressed',String(i<count));b.onclick=()=>{
-          if(i!==count){count=0;sfx.bad();draw();return;}
-          count++;sfx.crew('shuai');if(count===steps.length){finish();finishDance();}else draw();
-        };return b;
-      }));
-    }; $('#dance-close').onclick=finish;draw();
+    const order=pick(DANCE_ORDERS.filter(candidate=>candidate!==save.lastDanceOrder));
+    save.lastDanceOrder=order;persist();
+    let count=0;
+    const sequence=[...order].map((step,index)=>{
+      const [icon,label]=DANCE_STEPS[Number(step)];
+      const item=document.createElement('li');
+      item.innerHTML=`<small>${index+1}</small>${drawnIcon(icon)}<span>${label}</span>`;
+      item.dataset.step=step;
+      return item;
+    });
+    $('#dance-order').replaceChildren(...sequence);
+    const finish=()=>{G.paused=false;show('hud-screen');hud();};
+    $('#dance-options').replaceChildren(...DANCE_STEPS.map(([icon,label],i)=>{
+      const button=document.createElement('button');button.type='button';
+      button.innerHTML=drawnIcon(icon)+' '+label;button.dataset.step=String(i);
+      button.onclick=()=>{
+        if(order[count]!==button.dataset.step){
+          G.danceCD=DANCE_MISS_CD;sfx.bad();finish();
+          toast('舞步点错了，稍后再试。',2400);return;
+        }
+        sequence[count].classList.add('done');count++;sfx.crew('shuai');
+        if(count===sequence.length){finishDance();finish();}
+      };
+      return button;
+    }));
+    $('#dance-close').onclick=finish;
+    G.paused=true;show('dance-steps');fitPanels();
   }
   $('#b-host-call').onclick=()=>{
     if(G?.mode==='shop'&&G.greeter.outing?.phase==='away'&&!callingHost()){
