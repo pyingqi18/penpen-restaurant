@@ -647,6 +647,21 @@
  #creator.painted-creator .cr-right{max-height:100%;overflow:auto;overscroll-behavior:contain}
  #creator.painted-creator .paint-row{margin:4px 0}
  #creator.painted-creator .paint-options button{min-height:38px;padding:4px 8px}
+
+  #title.garden-title.show{position:absolute;inset:0;width:100%;height:100%;background:url("assets/suzhou/cover_g082.webp") center / cover no-repeat;grid-template-columns:minmax(225px,30%) 1fr;padding:18px 6%;gap:18px}
+  #title.garden-title .logo{background:none;color:#654332;padding:0;text-shadow:none}
+  #title.garden-title .logo h1{text-shadow:none;color:#64432e;margin:0 auto 14px}
+  #title.garden-title .logo img{display:none}
+  #title.garden-title .title-actions button{border-radius:10px}
+  #title.garden-title .title-actions #title-start{background:#995241;color:#fff6df}
+  .critic-card{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr;gap:18px;align-items:center}.critic-card img{width:100%;max-height:280px;object-fit:contain;border-radius:8px}
+  #b-critic[hidden]{display:none}
+  .host-choice-card{display:flex;align-items:center;gap:28px}.host-choice-card img{width:122px;height:144px;object-fit:contain}.host-choice-card button{margin:5px}
+  #order .topping-exclusion{position:relative;display:inline-grid;place-items:center;width:32px;height:30px;border-radius:6px;background:#faecd9}
+  #order .topping-exclusion img{width:25px;height:22px;object-fit:contain}
+  #order .topping-exclusion::before,#order .topping-exclusion::after{content:"";position:absolute;left:1px;top:14px;width:29px;height:2px;border-radius:3px;background:#9a3b2d;box-shadow:0 0 0 1px #fff6e1}
+  #order .topping-exclusion::before{transform:rotate(43deg)}#order .topping-exclusion::after{transform:rotate(-43deg)}
+  #order .chef-note{margin-left:9px}.guest-seal{font:700 14px system-ui,sans-serif;border:1px solid #a67857;border-radius:5px;padding:2px 4px;color:#853d2a;background:#f4dfbc}
 </style>
 </head>
 <body>
@@ -656,7 +671,7 @@
     <section id="title" class="screen">
       <div class="logo">
         <h1 aria-label="盆盆餐厅"><span>盆</span><span>盆</span><span>餐</span><span>厅</span></h1>
-        <p>苏式首店</p><div class="title-actions"><button id="title-start">回到茶社</button><button id="title-new">新开茶社</button><button id="saves-toggle" aria-expanded="false">存档</button></div>
+        <div class="title-actions"><button id="title-start">回到茶社</button><button id="title-new">新开茶社</button><button id="saves-toggle" aria-expanded="false">存档</button></div>
         <img id="logo-cat" alt="盆盆">
       </div>
       <div class="saves-wrap">
@@ -684,7 +699,7 @@
       <div class="hud r">
         <div id="h-timebox" class="shop-only" title="今天剩余营业时间"><div id="h-time"></div></div>
         <button class="hb shop-only" id="b-dex2">笔记</button>
-        <button class="hb shop-only" id="b-dance">帅老头跳舞</button>
+        <button class="hb shop-only" id="b-dance">老赤跳舞</button>
         <button class="hb day-only" id="b-yard-more" type="button" aria-expanded="false" aria-controls="yard-more-menu">院务</button>
         <div id="yard-more-menu" class="day-only" role="group" aria-label="院务">
           <div id="yard-menu-coins"></div>
@@ -699,7 +714,7 @@
             <button class="hb day-only" id="b-decor" style="display:none">装修</button>
             <button class="hb day-only" id="b-staff">安排店员</button>
             <button class="hb day-only" id="b-mimi" hidden>咪咪</button>
-            <button class="hb day-only" id="b-shuai" type="button" hidden>帅老头</button>
+            <button class="hb day-only" id="b-shuai" type="button" hidden>老赤</button>
           </div>
           <div class="yard-menu-group">
             <span class="yard-menu-heading">查看</span>
@@ -708,7 +723,7 @@
           </div>
         </div>
         <button class="hb day-only primary" id="b-open">开店营业</button>
-        <button class="hb" id="b-letters" aria-label="书信与收藏" title="书信与收藏" hidden></button><button class="hb" id="b-pause" aria-label="暂停">暂停</button>
+        <button class="hb" id="b-critic" hidden>去分店</button><button class="hb" id="b-letters" aria-label="书信与收藏" title="书信与收藏" hidden></button><button class="hb" id="b-pause" aria-label="暂停">暂停</button>
       </div>
 
       <aside id="guide-step" hidden aria-live="polite"><b></b><span></span></aside><section id="yard-task" class="day-only" hidden>
@@ -736,7 +751,7 @@
         <button id="p-fullscreen">全屏</button>
         <button id="p-help">玩法指引</button>
         <button id="p-audio">声音</button>
-        <button id="p-seat-mode" type="button" aria-pressed="true">带位 · 帅老头协助</button>
+        <button id="p-seat-mode" type="button" aria-pressed="true">带位 · 老赤协助</button>
         <button id="p-look">捏脸 / 换衣服</button>
         <button id="p-quit">回到存档列表</button>
       </div>
@@ -787,7 +802,10 @@
     <section id="mimi-chores" class="screen modal"><div class="card activity-card"><h2>田边的咪咪</h2><p id="mimi-state"></p><progress id="mimi-energy" aria-label="咪咪体力" max="4" value="4"></progress><p>选一件想做的事。每次用咪咪自己的 1 点体力，明早恢复。</p><div id="mimi-options" class="activity-options"></div><button id="mimi-close">回农场</button></div></section>
     <section id="energy-guide" class="screen modal"><div class="card activity-card"><h2>清晨体力</h2><p id="energy-info"></p><b id="energy-jobs"></b><p>教学领取的三格播种免体力。往后，播种、收一畦菜、采茶、收蛋或收一次鱼各用 1 点。逐格点种按格算，整畦播种按次算。走路、逛早市、装修和营业不用体力。</p><p>体力和钓鱼次数每天早上重置。咪咪有自己的 4 点体力，每天最多钓两次鱼。</p><button id="energy-close">明白了</button></div></section>
     <section id="cottage-room" class="screen modal"><div class="card cottage-card"><h2>小屋</h2><div id="cottage-preview"><button id="cottage-wardrobe" aria-label="打开衣柜换装"><img id="cottage-wardrobe-img" alt="木衣柜"></button><span></span></div><p id="cottage-step"></p><div id="cottage-styles" class="activity-options"><button data-style="bamboo">竹垫</button><button data-style="jute">编织毯</button><button data-style="plum">梅花毯</button></div><button id="cottage-close">回农场</button></div></section>
-    <section id="dance-steps" class="screen modal"><div class="card activity-card"><h2>帅老头揽客</h2><p id="dance-instruction"></p><div id="dance-options" class="activity-options"></div><button id="dance-close">稍后再跳</button></div></section>
+    <section id="critic-station" class="screen modal"><div class="card"><h2>分店车站</h2><p id="critic-station-note"></p><button id="critic-book">约明天试菜</button><button id="critic-back">返回</button></div></section>
+    <section id="critic-intro" class="screen modal"><div class="card critic-card"><img alt="" src="assets/suzhou/critic_intro_g082.webp"><div><h2>挑剔的美食评论员</h2><p>「……就这儿？」</p><p>本班结算三星<br>评论员这一桌满意</p><button id="critic-ready">开门营业</button></div></div></section>
+    <section id="host-choice" class="screen modal"><div class="card host-choice-card"><img alt="" src="assets/s_shuai.webp"><div><h2>老赤 · 带位</h2><button data-mode="assisted">迎客并带位</button><button data-mode="manual">只迎客</button></div></div></section>
+    <section id="dance-steps" class="screen modal"><div class="card activity-card"><h2>老赤揽客</h2><p id="dance-instruction"></p><div id="dance-options" class="activity-options"></div><button id="dance-close">稍后再跳</button></div></section>
     <section id="travel-album" class="screen modal" aria-label="旅行相簿">
       <div class="card travel-book">
         <header class="album-bar">
