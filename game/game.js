@@ -8,7 +8,7 @@
   const PREVIEW_SEASON = SUZHOU_PREVIEW && new URLSearchParams(window.location.search).get('season');
   let gardenMode = false;
   let yardMode = false;
-  const SUZHOU_RELEASE = 'G094';
+  const SUZHOU_RELEASE = 'G095';
   const BASE_SHIFT_SECONDS = 250;
   const DAY_ONE_LIGHT_RATIO = 155 / 230;
   const cv = document.getElementById('game');
@@ -3542,17 +3542,20 @@
     if(G.selected)G.selected=null;
     const free=G.tables.filter(t=>!t.cust&&!t.dirty&&!t.reserved).sort((a,b)=>a.size-b.size||tableNumber(a.id)-tableNumber(b.id));
     if(!free.length)return null;
-    for(const c of G.customers){
-      if(c.state!=='queue')continue;
-      c.hostAt??=G.t+rand(4,8);
-      if(G.t<Math.max(c.seatRetryAt||0,c.hostAt))continue;
-      const compatible=free.filter(t=>t.size>=c.size&&(!tableHeld(t)||c.regular));
-      const table=c.regular?compatible.find(tableHeld)||compatible[0]:compatible[0];
-      if(!table)continue;
-      c.state='called';c.calledAt=G.t;table.reserved=c;
-      return {kind:'seat',cust:c,table,phase:1};
+    let guest=G.customers.find(inLine);
+    if(guest?.state!=='queue')return null;
+    const compatible=free.filter(t=>t.size>=guest.size&&(!tableHeld(t)||guest.regular));
+    let table=guest.regular?compatible.find(tableHeld)||compatible[0]:compatible[0];
+    if(!table){
+      const reservedGuest=G.visit?.spawned;
+      if(reservedGuest?.state!=='queue')return null;
+      table=free.find(t=>t.size>=reservedGuest.size&&tableHeld(t));
+      if(!table)return null;
+      guest=reservedGuest;
     }
-    return null;
+    if(G.t<Math.max(guest.seatRetryAt||0,guest.hostAt||0))return null;
+    guest.state='called';guest.calledAt=G.t;table.reserved=guest;
+    return {kind:'seat',cust:guest,table,phase:1};
   }
   function updateSeatGuide(dt){
     const guide=G.greeter;
@@ -3733,7 +3736,12 @@
         if(moveAlong(c,146,dt)){c.state='checkingMenu';c.timer=.85;c.face=1;}
       } else if(c.state==='checkingMenu') {
         c.timer-=dt;if(c.timer<=0)finishEntrance(c);
-      } else if (c.state === 'enter') { if (moveAlong(c, SUZHOU ? 146 : 170, dt)) c.state = 'queue'; }
+      } else if (c.state === 'enter') {
+        if(moveAlong(c,SUZHOU?146:170,dt)){
+          c.state='queue';
+          if(hostOnDuty()&&save.seatMode!=='manual')c.hostAt=G.t+rand(4,8);
+        }
+      }
       else if (c.state === 'browse') { // 门口看菜单 → 说一句 → 走
         c.timer -= dt;
         if(SUZHOU&&c.timer<=0){leave(c,false);continue;}
@@ -7140,7 +7148,7 @@
     if (!G) return;
     G.paused = true;
     const pages = {
-      shop: ['营业','先点候位客人，再点坐得下的空桌。第二天开店前，可选阿福负责揽客或带位。按人点菜，再去插单器送票。','每桌先倒免费茶水。点茶壶再点桌，额外饮品按客人的要求准备。','一桌菜齐后取餐。客人吃完结账，再收碗放进池子，点洗碗。老大做完菜偶尔会帮忙。','阿福在门边按当次提示跳舞，三步都对才会招来客人。点错要等一小会儿才能再试。接客时间到，候位客会离开。招待完已带位的客人，收碗洗净再打烊。'],
+      shop: ['营业','第二天可选阿福负责揽客或带位。手动带位时先点客人，再点合适的空桌。阿福带位时按候位顺序叫号。按人点菜，再去插单器送票。','每桌先倒免费茶水。点茶壶再点桌，额外饮品按客人的要求准备。','一桌菜齐后取餐。客人吃完结账，再收碗放进池子，点洗碗。老大做完菜偶尔会帮忙。','选带位或揽客都可以手动点「跳舞揽客」。按顺序点对三步，会招来一波客人，正在候位的客人也会更耐心。点错后要等一小会儿才能再试。接客时间到，候位客会离开。招待完已带位的客人，收碗洗净再打烊。'],
       farm: ['农场','点右上角「今日菜单」，核对每道菜的库存和可做份数，再去收菜、补货。','点左上角体力条可查看剩余体力。体力每天早上恢复。','小屋里有衣柜和布置。茶铺采叶，鸡舍收蛋。咪咪在院里可独立选种植、收成或垂钓。','第三天可以在石桌找阿福。每天第一次一起喝茶或包饺子，心情加 1。'],
       decor: ['装修与收藏','农场点装修，先选桌面、墙面或门口的位置，再点一件藏品试摆。','保存才会换上布置并扣扩座费。四人客要四座桌。','旅行照片去旅行相簿，画和全家福在艺术品仓库。呆猫寄来的唱片可在唱片柜播放。'],
     };
