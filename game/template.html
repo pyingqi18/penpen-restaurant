@@ -656,11 +656,16 @@
   #title.garden-title .title-actions #title-start{background:#995241;color:#fff6df}
   .critic-card{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr;gap:18px;align-items:center}.critic-card img{width:100%;max-height:280px;object-fit:contain;border-radius:8px}
   #b-critic[hidden]{display:none}
-  .host-choice-card{display:flex;align-items:center;gap:28px}.host-choice-card img{width:122px;height:144px;object-fit:contain}.host-choice-card button{margin:5px}
+  #host-choice.show{align-items:center;justify-content:center}#host-choice .host-choice-card{display:grid!important;grid-template-columns:122px minmax(0,1fr);align-items:center;gap:16px;width:min(730px,92%);padding:16px 22px}.host-choice-card img{width:122px;height:164px;object-fit:contain;transform:scale(1.35)}.host-choice-card h2{margin:0 0 8px;text-align:left}.host-modes{display:flex;gap:8px}.host-modes button{text-align:left;flex:1;margin:0;padding:8px 10px}.host-modes b,.host-modes small{display:block}.host-modes small{font:500 16px/1.3 system-ui,sans-serif;color:#685144;margin-top:3px}
+  @media(max-width:700px){.host-choice-card img{width:72px;height:105px}.host-modes small{font-size:14px}}
   #order .topping-exclusion{position:relative;display:inline-grid;place-items:center;width:32px;height:30px;border-radius:6px;background:#faecd9}
   #order .topping-exclusion img{width:25px;height:22px;object-fit:contain}
   #order .topping-exclusion::before,#order .topping-exclusion::after{content:"";position:absolute;left:1px;top:14px;width:29px;height:2px;border-radius:3px;background:#9a3b2d;box-shadow:0 0 0 1px #fff6e1}
   #order .topping-exclusion::before{transform:rotate(43deg)}#order .topping-exclusion::after{transform:rotate(-43deg)}
+  .suzhou #start-tip{width:min(760px,92%);max-height:calc(100% - 112px);overflow:auto;padding:15px 20px}
+  .suzhou #start-tip h3{font-size:27px}.day-next-task{text-align:center;margin:5px 0 12px}.day-more{margin-bottom:9px}.day-more summary{cursor:pointer;text-align:center}.day-more .nt{max-width:130px;padding:8px}.day-more .newrow{max-height:160px;overflow:auto;overscroll-behavior:contain}
+  #mail.letter-book-mode :is(#mail-heading,.letter-gifts,.letter-gifts p,.letter-parcel,.reply-choices,.reply-photo-options,.reply-attach,#mail-ok,#letter-close){font-family:'Penpen Album Ink',KaiTi,serif!important}
+  .reply-photo-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:6px 0}.reply-photo-options button,.reply-attach{background:#fff0d5;border:1px solid #b49672;border-radius:7px;padding:5px 7px}
   #order .chef-note{margin-left:9px}.guest-seal{font:700 14px system-ui,sans-serif;border:1px solid #a67857;border-radius:5px;padding:2px 4px;color:#853d2a;background:#f4dfbc}
 </style>
 </head>
@@ -732,7 +737,7 @@
       <section id="yard-fishing" class="day-only" hidden>
         <span id="yard-fish-text" aria-live="polite"></span><button id="yard-fish-action">抛竿</button><button id="yard-fish-close">离开钓台</button>
       </section>
-      <section id="yard-catch-note" class="day-only" hidden><b id="yard-catch-name"></b><button id="yard-fish-book">看水产图鉴</button></section>
+      <section id="yard-catch-note" class="day-only" hidden><b id="yard-catch-name"></b><button id="yard-fish-book">看水产图鉴</button><button id="yard-catch-ok">收好</button></section>
       <div id="start-tip">
         <div id="tip-body"></div>
         <p id="tip-close" style="margin:8px 0 0;color:#8a6a50;text-align:center">点这里关闭</p>
@@ -804,7 +809,7 @@
     <section id="cottage-room" class="screen modal"><div class="card cottage-card"><h2>小屋</h2><div id="cottage-preview"><button id="cottage-wardrobe" aria-label="打开衣柜换装"><img id="cottage-wardrobe-img" alt="木衣柜"></button><span></span></div><p id="cottage-step"></p><div id="cottage-styles" class="activity-options"><button data-style="bamboo">竹垫</button><button data-style="jute">编织毯</button><button data-style="plum">梅花毯</button></div><button id="cottage-close">回农场</button></div></section>
     <section id="critic-station" class="screen modal"><div class="card"><h2>分店车站</h2><p id="critic-station-note"></p><button id="critic-book">约明天试菜</button><button id="critic-back">返回</button></div></section>
     <section id="critic-intro" class="screen modal"><div class="card critic-card"><img alt="" src="assets/suzhou/critic_intro_g082.webp"><div><h2>挑剔的美食评论员</h2><p>「……就这儿？」</p><p>本班结算三星<br>评论员这一桌满意</p><button id="critic-ready">开门营业</button></div></div></section>
-    <section id="host-choice" class="screen modal"><div class="card host-choice-card"><img alt="" src="assets/s_shuai.webp"><div><h2>老赤 · 带位</h2><button data-mode="assisted">迎客并带位</button><button data-mode="manual">只迎客</button></div></div></section>
+    <section id="host-choice" class="screen modal"><div class="card host-choice-card"><img alt="" src="assets/s_shuai.webp"><div><h2>老赤 · 分工</h2><div class="host-modes"><button data-mode="manual"><b>迎客 · 挑战</b><small>老赤招来更多客人，盆盆亲手带位。</small></button><button data-mode="assisted"><b>带位 · 休闲</b><small>客流照常，老赤替你安排空桌。</small></button></div></div></div></section>
     <section id="dance-steps" class="screen modal"><div class="card activity-card"><h2>老赤揽客</h2><p id="dance-instruction"></p><div id="dance-options" class="activity-options"></div><button id="dance-close">稍后再跳</button></div></section>
     <section id="travel-album" class="screen modal" aria-label="旅行相簿">
       <div class="card travel-book">

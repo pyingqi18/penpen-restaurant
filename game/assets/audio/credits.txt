@@ -22,3 +22,5 @@ https://creativecommons.org/licenses/by-sa/3.0/
 https://creativecommons.org/publicdomain/zero/1.0/
 
 guzheng.mp3  桃窗小调 — 盆盆餐厅原创，程序合成古筝式弹拨，无外部采样。
+
+G083 原创音频 · 石桥春早，以及斟茶、石板脚步、锅煮、炒菜、吃饭、聊天、钱币和揽客舞。由本项目生成，可随游戏分发。
